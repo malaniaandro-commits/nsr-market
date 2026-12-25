@@ -992,8 +992,12 @@
         <input id="mSeller" type="text" placeholder="მაგ: @driver777" />
       </div>
       <div class="field">
-        <label class="field-label" for="mPhoto">ფოტო (მაქს. 850KB)</label>
+        <label class="field-label" for="mPhoto">ფოტო (მაქს. 3MB)</label>
         <input id="mPhoto" type="file" accept="image/*" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="mPhotoUrl">ან ფოტოს ლინკი (URL)</label>
+        <input id="mPhotoUrl" type="text" placeholder="https://..." />
       </div>
       <div class="grid-2" style="margin-top:16px;">
         <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
@@ -1076,6 +1080,7 @@
       // =========================================================================
       const ADMIN_PIN = 'No speed rules777';
       const DB_URL = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
+      const MAX_PHOTO_BYTES = 3000000;
       const KEYS = {
         approved: 'nsr_market_approved_v3',
         pending: 'nsr_market_pending_v3',
@@ -1394,7 +1399,7 @@
       });
 
       // =========================================================================
-      // ADD CAR MODAL (No image compression — direct FileReader)
+      // ADD CAR MODAL (No image compression — direct FileReader + optional URL)
       // =========================================================================
       const fileToDataUrl = (file) => new Promise((resolve) => {
         if (!file) return resolve('');
@@ -1414,17 +1419,18 @@
         const spec = $('mSpec').value.trim();
         const seller = $('mSeller').value.trim();
         const file = $('mPhoto').files && $('mPhoto').files[0];
+        const photoUrl = $('mPhotoUrl') ? $('mPhotoUrl').value.trim() : '';
 
         if (!model || !price || !seller) {
           toast('შეავსე მოდელი, ფასი და Discord / ID', true);
           return;
         }
-        if (file && file.size > 850000) {
-          toast('ფოტოს ზომა მაქსიმუმ 850KB უნდა იყოს', true);
+        if (file && file.size > MAX_PHOTO_BYTES) {
+          toast('ფოტოს ზომა მაქსიმუმ 3MB უნდა იყოს', true);
           return;
         }
 
-        const photo = await fileToDataUrl(file);
+        const photo = file ? await fileToDataUrl(file) : photoUrl;
         const carItem = {
           id: 'car_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           model,
@@ -1443,6 +1449,7 @@
         $('mSpec').value = '';
         $('mSeller').value = '';
         $('mPhoto').value = '';
+        if ($('mPhotoUrl')) $('mPhotoUrl').value = '';
         setModal('addModal', false);
         toast(ok ? 'გაიგზავნა Pending-ში (Firebase) ⏳' : 'გაიგზავნა ლოკალურად (ბაზის ერორი)', !ok);
         render();
@@ -1598,9 +1605,9 @@
           return '🔒 ადმინის PIN კონფიდენციალურია და ხელმისაწვდომია მხოლოდ: maln777, mikheil0., {NSR} bubu.';
         }
         if (/(დამატ|როგორ|მანქანა|pending|ფოტო|add car|upload|добавить|машин)/i.test(q)) {
-          if (botLang === 'en') return '🚗 Tap "+ მანქანის დამატება", fill model, price, specs, Discord/ID, and optional photo (max 850KB). It goes to Pending for admin approval!';
-          if (botLang === 'ru') return '🚗 Нажмите "+ მანქანის დამატება", заполните модель, цену, описание, Discord/ID и фото (до 850КБ). После проверки админом авто появится в маркете!';
-          return '🚗 დააჭირე "+ მანქანის დამატება", შეავსე მოდელი, ფასი, აღწერა, Discord/ID და ფოტო (მაქს. 850KB). ადმინის დადასტურების შემდეგ მანქანა მარკეტში გამოჩნდება!';
+          if (botLang === 'en') return '🚗 Tap "+ მანქანის დამატება", fill model, price, specs, Discord/ID, and optional photo (max 3MB) or URL. It goes to Pending for admin approval!';
+          if (botLang === 'ru') return '🚗 Нажмите "+ მანქანის დამატება", заполните модель, цену, описание, Discord/ID и фото (до 3МБ) или ссылку. После проверки админом авто появится в маркете!';
+          return '🚗 დააჭირე "+ მანქანის დამატება", შეავსე მოდელი, ფასი, აღწერა, Discord/ID და ფოტო (მაქს. 3MB) ან ლინკი. ადმინის დადასტურების შემდეგ მანქანა მარკეტში გამოჩნდება!';
         }
         if (/(გარანტ|10%|guarantee|fee|гарант|комисси)/i.test(q)) {
           if (botLang === 'en') return '💎 The NSR Guarantee fee is 10%. An admin acts as a trusted middleman for safe trades.';
