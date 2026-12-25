@@ -2,89 +2,1611 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSR 1-Photo Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NSR MARKET — CPM 2</title>
   <style>
-    body { background: #0f172a; color: #fff; font-family: sans-serif; padding: 20px; max-width: 500px; margin: 0 auto; }
-    input, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 10px; border: 0; font-size: 16px; }
-    button { background: #22c55e; color: #fff; font-weight: bold; cursor: pointer; }
-    .card { background: #1e293b; padding: 12px; border-radius: 12px; margin-top: 12px; }
-    img { width: 100%; border-radius: 8px; margin-top: 8px; }
+    /* =========================================================================
+       DESIGN TOKENS & RESET (Zero external dependencies, instant load)
+       ========================================================================= */
+    :root {
+      --bg: #05070e;
+      --bg-elevated: rgba(13, 18, 34, 0.88);
+      --bg-solid: #0d1222;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-1: #ff5733;
+      --accent-2: #e11d48;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 87, 51, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.10), transparent 45%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 12px 108px;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       NON-BLOCKING RGB / NEON GLOW (box-shadow only — never affects clicks!)
+       ========================================================================= */
+    @keyframes neonGlow {
+      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.72), 0 8px 26px rgba(255, 42, 133, 0.22); }
+      25%  { box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.75), 0 8px 28px rgba(168, 85, 247, 0.24); }
+      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.75),  0 8px 28px rgba(6, 182, 212, 0.24); }
+      75%  { box-shadow: 0 0 0 1px rgba(255, 87, 51, 0.75),  0 8px 26px rgba(255, 87, 51, 0.22); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.72), 0 8px 26px rgba(255, 42, 133, 0.22); }
+    }
+
+    @keyframes neonGlowSoft {
+      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.42), 0 6px 18px rgba(255, 42, 133, 0.14); }
+      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.45),  0 6px 18px rgba(6, 182, 212, 0.14); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.42), 0 6px 18px rgba(255, 42, 133, 0.14); }
+    }
+
+    @keyframes neonBtnPulse {
+      0%   { box-shadow: 0 0 14px rgba(255, 87, 51, 0.42), 0 0 0 1px rgba(255, 87, 51, 0.5); }
+      50%  { box-shadow: 0 0 20px rgba(236, 72, 153, 0.48), 0 0 0 1px rgba(168, 85, 247, 0.6); }
+      100% { box-shadow: 0 0 14px rgba(255, 87, 51, 0.42), 0 0 0 1px rgba(255, 87, 51, 0.5); }
+    }
+
+    @keyframes neonBotPulse {
+      0%   { box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 0 0 2px rgba(56, 189, 248, 0.5); }
+      50%  { box-shadow: 0 0 24px rgba(168, 85, 247, 0.65), 0 0 0 2px rgba(236, 72, 153, 0.6); }
+      100% { box-shadow: 0 0 18px rgba(56, 189, 248, 0.55), 0 0 0 2px rgba(56, 189, 248, 0.5); }
+    }
+
+    body.neon-on .neon-hero { animation: neonGlow 7s linear infinite; }
+    body.neon-on .neon-card { animation: neonGlowSoft 8s linear infinite; }
+    body.neon-on .neon-cta  { animation: neonBtnPulse 5s ease-in-out infinite; }
+    body.neon-on .neon-bot  { animation: neonBotPulse 4.5s ease-in-out infinite; }
+
+    /* =========================================================================
+       LAYOUT & GLASSMORPHISM COMPONENTS
+       ========================================================================= */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Hero Header */
+    .hero {
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(255, 87, 51, 0.12), rgba(99, 102, 241, 0.10)), var(--bg-elevated);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff5733, #e11d48, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-info {
+      flex: 1;
+      min-width: 190px;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .title-line h1 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 87, 51, 0.35);
+      background: rgba(255, 87, 51, 0.16);
+      color: #ffb4a2;
+    }
+
+    .pill-live {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .pill-neon {
+      border-color: rgba(168, 85, 247, 0.45);
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      cursor: pointer;
+    }
+
+    .pill-neon.off {
+      border-color: rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.8);
+      color: #94a3b8;
+    }
+
+    .owner-line {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .owner-line strong {
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: 0;
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff5733, #e11d48);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.sky   { color: var(--sky); }
+
+    /* Banner */
+    .banner {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92)), var(--bg-elevated);
+    }
+
+    .tag-fire {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 87, 51, 0.16);
+      color: #ffb4a2;
+      border: 1px solid rgba(255, 87, 51, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .banner h2 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.28;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .banner p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .btn-bot-banner {
+      margin-top: 14px;
+      width: 100%;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(14, 116, 144, 0.25);
+      color: #e0f2fe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-bot-banner:active { transform: scale(0.985); }
+
+    /* Info Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .info-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .info-icon.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.3); }
+    .info-icon.blue  { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.3); }
+
+    .info-title { font-size: 14px; font-weight: 800; color: #fff; }
+    .info-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h3 { font-size: 14px; font-weight: 800; color: #e2e8f0; }
+    .section-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* Market Grid & Empty State */
+    .market-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .market-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .empty-state h4 { font-size: 17px; font-weight: 900; color: #fff; }
+    .empty-state p  { font-size: 13px; color: var(--muted); max-width: 320px; line-height: 1.5; }
+
+    .car-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .car-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #070a12;
+      display: block;
+    }
+
+    .car-photo-placeholder {
+      width: 100%;
+      height: 180px;
+      background: #080c17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .car-photo-placeholder span { font-size: 30px; }
+
+    .car-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .car-model  { font-size: 16px; font-weight: 900; color: #fff; }
+    .car-spec   { font-size: 12.5px; color: var(--muted); margin-top: 4px; flex: 1; line-height: 1.45; }
+    .car-price  { font-size: 18px; font-weight: 900; color: var(--sky); margin-top: 12px; }
+    .car-seller { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .car-seller strong { color: #e2e8f0; }
+
+    /* Buttons */
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff5733, #e11d48);
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-sec { background: #1e293b; color: #e2e8f0; }
+    .btn-ok  { background: #16a34a; }
+    .btn-del { background: #dc2626; }
+    .btn-sky { background: linear-gradient(90deg, #0ea5e9, #4f46e5); }
+    .btn-full { width: 100%; margin-top: 10px; }
+
+    /* Panels */
+    .panel { padding: 16px; }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Live Chat */
+    .chat-box {
+      height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-right: 4px;
+    }
+
+    .chat-msg {
+      background: rgba(9, 13, 26, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .chat-msg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+    }
+
+    .chat-user { font-size: 12px; font-weight: 800; color: #ffb4a2; }
+    .chat-time { font-size: 10.5px; color: #64748b; }
+    .chat-text { font-size: 13.5px; color: #f1f5f9; word-break: break-word; }
+
+    .chat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .chat-form { flex-direction: row; }
+      .chat-name-inp { width: 160px; }
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* Pending List */
+    .pending-item {
+      background: rgba(9, 13, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .pending-item { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+
+    .pending-actions { display: flex; gap: 8px; }
+
+    /* Inputs */
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #090d1a;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+      border-color: #ff5733;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      border-radius: 22px;
+      background: #0f1629;
+      border: 1px solid var(--border);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 { font-size: 17px; font-weight: 900; color: #fff; }
+
+    .close-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 0;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Help Bot Modal */
+    .bot-modal-card {
+      width: 100%;
+      max-width: 440px;
+      height: 82vh;
+      max-height: 620px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #0f1629;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .bot-header {
+      padding: 14px;
+      background: #0b1120;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bot-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bot-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bot-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+
+    .bot-title { font-size: 14px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .bot-dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
+    .bot-sub { font-size: 11px; color: #7dd3fc; font-weight: 600; }
+
+    .bot-header-actions { display: flex; align-items: center; gap: 6px; }
+
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: rgba(14, 165, 233, 0.26);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+
+    .bot-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #070b16;
+    }
+
+    .bot-msg-wrap { display: flex; flex-direction: column; }
+    .bot-msg-wrap.bot  { align-items: flex-start; }
+    .bot-msg-wrap.user { align-items: flex-end; }
+
+    .bot-bubble {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .bot-msg-wrap.bot .bot-bubble {
+      background: #172036;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      border-top-left-radius: 4px;
+    }
+
+    .bot-msg-wrap.user .bot-bubble {
+      background: linear-gradient(90deg, #0ea5e9, #4f46e5);
+      color: #fff;
+      border-top-right-radius: 4px;
+    }
+
+    .bot-meta {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .bot-typing {
+      display: none;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: #070b16;
+      align-items: center;
+      gap: 6px;
+    }
+    .bot-typing.show { display: flex; }
+
+    .bot-chips {
+      padding: 8px 12px;
+      background: #0b1120;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .bot-chips::-webkit-scrollbar { display: none; }
+
+    .bot-chip {
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #172036;
+      color: #bae6fd;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bot-form {
+      padding: 10px 12px;
+      background: #0b1120;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Floating Bot Button */
+    .float-bot {
+      position: fixed;
+      right: 16px;
+      bottom: 88px;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      background: rgba(11, 16, 32, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      z-index: 900;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      border-radius: 13px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .nav-btn span.ico { font-size: 17px; line-height: 1; }
+
+    .nav-btn.active {
+      background: rgba(255, 87, 51, 0.2);
+      border-color: rgba(255, 87, 51, 0.45);
+      color: #ff9b85;
+    }
+
+    /* Toast */
+    .toast {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      max-width: 90vw;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: #16a34a;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      z-index: 2000;
+    }
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
   </style>
 </head>
-<body>
-  <h2>NSR — 1 ფოტოს ტესტი</h2>
-  <input id="carName" placeholder="მანქანის სახელი (მაგ: BMW M5)" />
-  <input id="carPhoto" type="file" accept="image/*" />
-  <button id="sendBtn">გაგზავნა ბაზაში</button>
-  <div id="status" style="margin:10px 0;color:#38bdf8;"></div>
-  <div id="list"></div>
+<body class="neon-on">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+
+    <!-- Top Hero Card -->
+    <header class="glass neon-hero hero">
+      <div class="brand-row">
+        <div class="brand-badge">NSR</div>
+        <div class="brand-info">
+          <div class="title-line">
+            <h1>NSR MARKET</h1>
+            <span class="pill">CPM 2</span>
+            <span class="pill pill-live">● LOCAL READY</span>
+            <button type="button" id="neonToggleBtn" class="pill pill-neon">🌈 ნეონი: ჩართულია</button>
+          </div>
+          <p class="owner-line">
+            Owner: <strong>maln777</strong> • Admins: <strong>mikheil0.</strong>, <strong>{NSR} bubu</strong>
+          </p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button type="button" id="openAddBtn" class="btn-primary neon-cta">+ მანქანის დამატება</button>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-grid">
+      <div class="glass stat-card">
+        <div class="stat-label">აქტიური</div>
+        <div id="activeCnt" class="stat-value">0</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-label">Pending</div>
+        <div id="pendingCnt" class="stat-value amber">0</div>
+      </div>
+      <div class="glass stat-card">
+        <div class="stat-label">გარანტია</div>
+        <div class="stat-value sky">10%</div>
+      </div>
+    </section>
+
+    <!-- MARKET TAB -->
+    <main id="tab-market" class="container" style="padding:0;">
+      <section class="glass neon-card banner">
+        <span class="tag-fire">🔥 საქართველოს #1 ავტო-ბაზარი</span>
+        <h2>იყიდე და გაყიდე CPM 2-ის მანქანები უსაფრთხოდ</h2>
+        <p>
+          ყველა განცხადება გადის ადმინის მოდერაციას. გამოიყენე NSR გარანტი სკამერებისგან დასაცავად — სუფთა მარკეტი, სწრაფი გარიგებები და 24/7 ბოტ-მხარდაჭერა.
+        </p>
+        <button type="button" id="openBotBtn" class="btn-bot-banner">🤖 დახმარების ბოტი</button>
+      </section>
+
+      <section class="info-grid">
+        <div class="glass neon-card info-card">
+          <div class="info-icon green">🛡️</div>
+          <div>
+            <div class="info-title">NSR Security Active</div>
+            <div class="info-sub">ადმინის მოდერაცია და PIN დაცვა</div>
+          </div>
+        </div>
+        <div class="glass neon-card info-card">
+          <div class="info-icon blue">💎</div>
+          <div>
+            <div class="info-title">Guarantee Fee: 10%</div>
+            <div class="info-sub">უსაფრთხო გადარიცხვა გარანტით</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h3>აქტიური განცხადებები</h3>
+          <span id="listingBadge">0 მანქანა</span>
+        </div>
+        <div id="marketList" class="market-grid"></div>
+      </section>
+    </main>
+
+    <!-- CHAT TAB -->
+    <section id="tab-chat" class="glass panel hidden">
+      <div class="panel-head">
+        <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი</h3>
+        <span style="font-size:12px;font-weight:700;color:#10b981;">● Online</span>
+      </div>
+      <div id="chatBox" class="chat-box"></div>
+      <form id="liveChatForm" class="chat-form">
+        <input id="chatName" type="text" class="chat-name-inp" placeholder="შენი სახელი" />
+        <div class="chat-input-row">
+          <input id="chatText" type="text" placeholder="დაწერე შეტყობინება..." />
+          <button type="submit" class="btn">გაგზავნა</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ADMIN TAB -->
+    <section id="tab-admin" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="glass panel">
+        <div class="panel-head" style="margin-bottom:0;">
+          <div>
+            <h3 style="font-size:16px;font-weight:900;">👑 ადმინ-პანელი</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">Admins: mikheil0., {NSR} bubu • Owner: maln777</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="logoutBtn" class="btn btn-sec">გასვლა</button>
+            <button type="button" id="clearAllBtn" class="btn btn-del">ყველას წაშლა</button>
+          </div>
+        </div>
+      </div>
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#e2e8f0;">Pending მოდერაცია</h4>
+        <div id="pendingList"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Help Bot Button -->
+  <button type="button" id="floatBotBtn" class="float-bot neon-bot" title="დახმარების ბოტი">🤖</button>
+
+  <!-- Bottom Sticky Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" id="navMarket" class="nav-btn active">
+      <span class="ico">🚗</span>
+      <span>მარკეტი</span>
+    </button>
+    <button type="button" id="navChat" class="nav-btn">
+      <span class="ico">💬</span>
+      <span>ჩატი</span>
+    </button>
+    <button type="button" id="navAdmin" class="nav-btn">
+      <span class="ico">👑</span>
+      <span>ადმინი</span>
+    </button>
+  </nav>
+
+  <!-- Add Car Modal -->
+  <div id="addModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>მანქანის დამატება</h3>
+        <button type="button" id="closeAddX" class="close-x">&times;</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="mModel">მოდელი *</label>
+        <input id="mModel" type="text" placeholder="მაგ: BMW M5 F90" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="mPrice">ფასი *</label>
+        <input id="mPrice" type="text" placeholder="მაგ: 1,200,000 Cr" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="mSpec">აღწერა / სვაპი / HP</label>
+        <textarea id="mSpec" rows="2" placeholder="მაგ: S63 V8, 1695 HP, სუფთა ვიზუალი"></textarea>
+      </div>
+      <div class="field">
+        <label class="field-label" for="mSeller">Discord ან ID *</label>
+        <input id="mSeller" type="text" placeholder="მაგ: @driver777" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="mPhoto">ფოტო (მაქს. 850KB)</label>
+        <input id="mPhoto" type="file" accept="image/*" />
+      </div>
+      <div class="grid-2" style="margin-top:16px;">
+        <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
+        <button type="button" id="saveAddBtn" class="btn">გაგზავნა</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="pinModal" class="modal">
+    <div class="modal-card" style="max-width:360px;">
+      <div class="modal-head">
+        <h3>👑 ადმინის PIN</h3>
+        <button type="button" id="closePinX" class="close-x">&times;</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">წვდომა მხოლოდ NSR ადმინებისთვის</p>
+      <div class="field">
+        <input id="pinInp" type="password" placeholder="შეიყვანე PIN კოდი" />
+      </div>
+      <div class="grid-2">
+        <button type="button" id="closePinBtn" class="btn btn-sec">გაუქმება</button>
+        <button type="button" id="okPinBtn" class="btn">შესვლა</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear All Modal (No native confirm/alert) -->
+  <div id="confirmClearModal" class="modal">
+    <div class="modal-card" style="max-width:360px;">
+      <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;">ყველას წაშლა</h3>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:18px;line-height:1.45;">
+        დარწმუნებული ხარ, რომ გინდა ყველა აქტიური და Pending განცხადების წაშლა?
+      </p>
+      <div class="grid-2">
+        <button type="button" id="cancelClearBtn" class="btn btn-sec">არა</button>
+        <button type="button" id="confirmClearBtn" class="btn btn-del">დიახ, წაშალე</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trilingual Help Bot Modal -->
+  <div id="botModal" class="modal">
+    <div class="bot-modal-card">
+      <div class="bot-header">
+        <div class="bot-header-top">
+          <div class="bot-identity">
+            <div class="bot-avatar">🤖</div>
+            <div>
+              <div id="botTitle" class="bot-title">NSR დახმარების ბოტი <span class="bot-dot"></span></div>
+              <div id="botSubtitle" class="bot-sub">24/7 ჭკვიანი ასისტენტი • ქართული</div>
+            </div>
+          </div>
+          <div class="bot-header-actions">
+            <button type="button" id="clearBotChatBtn" class="btn btn-sec" style="padding:6px 10px;font-size:11px;">გასუფთავება</button>
+            <button type="button" id="closeBotBtn" class="close-x">&times;</button>
+          </div>
+        </div>
+        <div class="lang-bar">
+          <button type="button" data-bot-lang="ka" class="lang-btn active">ქარ</button>
+          <button type="button" data-bot-lang="en" class="lang-btn">ENG</button>
+          <button type="button" data-bot-lang="ru" class="lang-btn">РУС</button>
+        </div>
+      </div>
+
+      <div id="botMessages" class="bot-messages"></div>
+      <div id="botTyping" class="bot-typing"><span id="botTypingText">🤖 ბოტი წერს...</span></div>
+      <div id="botQuickChips" class="bot-chips"></div>
+
+      <form id="botForm" class="bot-form">
+        <input id="botInput" type="text" autocomplete="off" placeholder="დაუსვი კითხვა ბოტს..." />
+        <button type="submit" id="botSendBtn" class="btn btn-sky" style="flex-shrink:0;">გაგზავნა</button>
+      </form>
+    </div>
+  </div>
 
   <script>
-    const DB = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app/test_cars.json';
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // CONSTANTS & SAFE STORAGE HELPERS
+      // =========================================================================
+      const ADMIN_PIN = 'No speed rules777';
+      const KEYS = {
+        approved: 'nsr_market_approved_v3',
+        pending: 'nsr_market_pending_v3',
+        chat: 'nsr_market_chat_v3',
+        neon: 'nsr_market_neon_v3'
+      };
 
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        if (!file) return resolve('');
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxW = 700;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.7));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
+      const $ = (id) => document.getElementById(id);
 
-    async function loadCars() {
-      try {
-        const res = await fetch(DB);
-        const data = await res.json();
-        const box = document.getElementById('list');
-        if (!data) { box.innerHTML = '<p>ჯერ ცარიელია</p>'; return; }
-        box.innerHTML = Object.values(data).reverse().map(c => `
-          <div class="card">
-            <b>${c.name}</b>
-            ${c.photo ? <img src="${c.photo}" /> : ''}
-          </div>
-        `).join('');
-      } catch (err) {
-        document.getElementById('status').textContent = 'წაკითხვის შეცდომა: ' + err.message;
-      }
-    }
+      const readLS = (key, fallback) => {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      };
 
-    document.getElementById('sendBtn').onclick = async () => {
-      const name = document.getElementById('carName').value.trim();
-      const file = document.getElementById('carPhoto').files[0];
-      if (!name) return alert('ჩაწერე მანქანის სახელი');
-      document.getElementById('status').textContent = 'იგზავნება...';
-      try {
-        const photo = await compressImage(file);
-        const res = await fetch(DB, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, photo })
+      const writeLS = (key, val) => {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (err) {
+          // Safe fallback if storage quota exceeded or disabled
+        }
+      };
+
+      const esc = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+
+      const nowTime = () => {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      };
+
+      // =========================================================================
+      // STATE (Empty start — NO pre-seeded demo cars)
+      // =========================================================================
+      let approved = readLS(KEYS.approved, []);
+      let pending = readLS(KEYS.pending, []);
+      let chat = readLS(KEYS.chat, []);
+      let adminOk = false;
+      let toastTimer = null;
+      let botLang = 'ka';
+      let botReady = false;
+      let botTimer = null;
+
+      if (!Array.isArray(approved)) approved = [];
+      if (!Array.isArray(pending)) pending = [];
+      if (!Array.isArray(chat)) chat = [];
+
+      // =========================================================================
+      // TOAST, MODALS, TABS, NEON TOGGLE
+      // =========================================================================
+      const toast = (msg, isErr = false) => {
+        const el = $('toast');
+        el.textContent = msg;
+        el.style.background = isErr ? '#dc2626' : '#16a34a';
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      };
+
+      const setModal = (id, open) => {
+        const el = $(id);
+        if (!el) return;
+        el.classList.toggle('open', open);
+      };
+
+      const showTab = (tab) => {
+        ['market', 'chat', 'admin'].forEach((name) => {
+          $('tab-' + name).classList.toggle('hidden', name !== tab);
+          const btnId = 'nav' + name.charAt(0).toUpperCase() + name.slice(1);
+          $(btnId).classList.toggle('active', name === tab);
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        document.getElementById('carName').value = '';
-        document.getElementById('carPhoto').value = '';
-        document.getElementById('status').textContent = '✅ გაიგზავნა!';
-        loadCars();
-      } catch (err) {
-        document.getElementById('status').textContent = '❌ შეცდომა: ' + err.message;
-      }
-    };
+        render();
+      };
 
-    loadCars();
+      // Neon RGB toggle (box-shadow animation only)
+      let neonOn = true;
+      try {
+        if (localStorage.getItem(KEYS.neon) === '0') neonOn = false;
+      } catch (err) {}
+
+      const applyNeon = (enabled) => {
+        document.body.classList.toggle('neon-on', enabled);
+        const btn = $('neonToggleBtn');
+        btn.textContent = enabled ? '🌈 ნეონი: ჩართულია' : '🌈 ნეონი: გამორთულია';
+        btn.classList.toggle('off', !enabled);
+      };
+      applyNeon(neonOn);
+
+      $('neonToggleBtn').addEventListener('click', () => {
+        neonOn = !neonOn;
+        try { localStorage.setItem(KEYS.neon, neonOn ? '1' : '0'); } catch (err) {}
+        applyNeon(neonOn);
+        toast(neonOn ? 'ნეონის განათება ჩაირთო 🌈' : 'ნეონის განათება გამოირთო');
+      });
+
+      // =========================================================================
+      // RENDER
+      // =========================================================================
+      const render = () => {
+        $('activeCnt').textContent = String(approved.length);
+        $('pendingCnt').textContent = String(pending.length);
+        $('listingBadge').textContent = approved.length + ' მანქანა';
+
+        // Market list
+        const marketList = $('marketList');
+        if (approved.length === 0) {
+          marketList.innerHTML =
+            '<div class="glass neon-card empty-state">' +
+              '<div class="empty-icon">🏎️</div>' +
+              '<h4>მარკეტი ჯერ ცარიელია — იყავი პირველი!</h4>' +
+              '<p>დაამატე შენი CPM 2 მანქანა და ადმინის მოდერაციის შემდეგ ის აქ გამოჩნდება.</p>' +
+              '<button type="button" data-open-add="1" class="btn" style="margin-top:6px;">+ მანქანის დამატება</button>' +
+            '</div>';
+        } else {
+          marketList.innerHTML = approved.map((c) => {
+            const media = c.photo
+              ? '<img class="car-photo" src="' + esc(c.photo) + '" alt="' + esc(c.model) + '" />'
+              : '<div class="car-photo-placeholder"><span>🏎️</span>NSR • CPM 2</div>';
+            const delBtn = adminOk
+              ? '<button type="button" data-del-col="approved" data-del-id="' + esc(c.id) + '" class="btn btn-del btn-full">წაშლა</button>'
+              : '';
+            return (
+              '<article class="glass neon-card car-card">' +
+                media +
+                '<div class="car-body">' +
+                  '<div class="car-model">' + esc(c.model) + '</div>' +
+                  '<div class="car-spec">' + esc(c.spec || 'CPM 2 Build') + '</div>' +
+                  '<div class="car-price">' + esc(c.price) + '</div>' +
+                  '<div class="car-seller">გამყიდველი: <strong>' + esc(c.seller) + '</strong></div>' +
+                  delBtn +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+        }
+
+        // Pending list
+        const pendingList = $('pendingList');
+        if (pending.length === 0) {
+          pendingList.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px 0;font-size:13px;">Pending სია ცარიელია</div>';
+        } else {
+          pendingList.innerHTML = pending.map((c) => (
+            '<div class="pending-item">' +
+              '<div>' +
+                '<div style="font-weight:800;font-size:14px;">' + esc(c.model) + '</div>' +
+                '<div style="font-size:12px;color:var(--sky);font-weight:700;margin-top:2px;">' + esc(c.price) + ' • <span style="color:var(--muted);">' + esc(c.seller) + '</span></div>' +
+              '</div>' +
+              '<div class="pending-actions">' +
+                '<button type="button" data-approve-id="' + esc(c.id) + '" class="btn btn-ok">დადასტურება</button>' +
+                '<button type="button" data-del-col="pending" data-del-id="' + esc(c.id) + '" class="btn btn-del">წაშლა</button>' +
+              '</div>' +
+            '</div>'
+          )).join('');
+        }
+
+        // Live chat
+        const chatBox = $('chatBox');
+        if (chat.length === 0) {
+          chatBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;font-size:13px;">ჩატი ჯერ ცარიელია — დაწერე პირველი შეტყობინება!</div>';
+        } else {
+          chatBox.innerHTML = chat.map((m) => (
+            '<div class="chat-msg">' +
+              '<div class="chat-msg-head">' +
+                '<span class="chat-user">' + esc(m.user) + '</span>' +
+                '<span class="chat-time">' + esc(m.time || '') + '</span>' +
+              '</div>' +
+              '<div class="chat-text">' + esc(m.text) + '</div>' +
+            '</div>'
+          )).join('');
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }
+      };
+
+      // =========================================================================
+      // DELEGATED ACTIONS (Dynamic buttons)
+      // =========================================================================
+      document.addEventListener('click', (ev) => {
+        if (ev.target.closest('[data-open-add]')) {
+          setModal('addModal', true);
+          return;
+        }
+        const approveBtn = ev.target.closest('[data-approve-id]');
+        if (approveBtn) {
+          const id = approveBtn.getAttribute('data-approve-id');
+          const idx = pending.findIndex((x) => x.id === id);
+          if (idx === -1) return;
+          const [item] = pending.splice(idx, 1);
+          approved.unshift(item);
+          writeLS(KEYS.approved, approved);
+          writeLS(KEYS.pending, pending);
+          toast('განცხადება დადასტურდა ✅');
+          render();
+          return;
+        }
+        const delBtn = ev.target.closest('[data-del-col][data-del-id]');
+        if (delBtn) {
+          const col = delBtn.getAttribute('data-del-col');
+          const id = delBtn.getAttribute('data-del-id');
+          if (col === 'approved') {
+            approved = approved.filter((x) => x.id !== id);
+            writeLS(KEYS.approved, approved);
+          } else {
+            pending = pending.filter((x) => x.id !== id);
+            writeLS(KEYS.pending, pending);
+          }
+          toast('წაიშალა 🗑️');
+          render();
+        }
+      });
+
+      // =========================================================================
+      // NAVIGATION
+      // =========================================================================
+      $('navMarket').addEventListener('click', () => showTab('market'));
+      $('navChat').addEventListener('click', () => showTab('chat'));
+      $('navAdmin').addEventListener('click', () => {
+        if (adminOk) {
+          showTab('admin');
+        } else {
+          $('pinInp').value = '';
+          setModal('pinModal', true);
+          setTimeout(() => $('pinInp').focus(), 80);
+        }
+      });
+
+      // =========================================================================
+      // ADD CAR MODAL
+      // =========================================================================
+      const fileToDataUrl = (file) => new Promise((resolve) => {
+        if (!file) return resolve('');
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ''));
+        r.onerror = () => resolve('');
+        r.readAsDataURL(file);
+      });
+
+      $('openAddBtn').addEventListener('click', () => setModal('addModal', true));
+      $('closeAddBtn').addEventListener('click', () => setModal('addModal', false));
+      $('closeAddX').addEventListener('click', () => setModal('addModal', false));
+
+      $('saveAddBtn').addEventListener('click', async () => {
+        const model = $('mModel').value.trim();
+        const price = $('mPrice').value.trim();
+        const spec = $('mSpec').value.trim();
+        const seller = $('mSeller').value.trim();
+        const file = $('mPhoto').files && $('mPhoto').files[0];
+
+        if (!model || !price || !seller) {
+          toast('შეავსე მოდელი, ფასი და Discord / ID', true);
+          return;
+        }
+        if (file && file.size > 850000) {
+          toast('ფოტოს ზომა მაქსიმუმ 850KB უნდა იყოს', true);
+          return;
+        }
+
+        const photo = await fileToDataUrl(file);
+        pending.unshift({
+          id: 'car_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          model,
+          price,
+          spec,
+          seller,
+          photo
+        });
+        writeLS(KEYS.pending, pending);
+
+        $('mModel').value = '';
+        $('mPrice').value = '';
+        $('mSpec').value = '';
+        $('mSeller').value = '';
+        $('mPhoto').value = '';
+        setModal('addModal', false);
+        toast('გაიგზავნა Pending-ში ⏳');
+        render();
+      });
+
+      // =========================================================================
+      // ADMIN PIN & CLEAR ALL
+      // =========================================================================
+      const tryLogin = () => {
+        if ($('pinInp').value.trim() === ADMIN_PIN) {
+          adminOk = true;
+          setModal('pinModal', false);
+          showTab('admin');
+          toast('ადმინ-პანელი გაიხსნა 👑');
+        } else {
+          toast('არასწორი PIN კოდი', true);
+        }
+      };
+
+      $('closePinBtn').addEventListener('click', () => setModal('pinModal', false));
+      $('closePinX').addEventListener('click', () => setModal('pinModal', false));
+      $('okPinBtn').addEventListener('click', tryLogin);
+      $('pinInp').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') tryLogin();
+      });
+
+      $('logoutBtn').addEventListener('click', () => {
+        adminOk = false;
+        showTab('market');
+        toast('გამოხვედი ადმინ-პანელიდან');
+      });
+
+      $('clearAllBtn').addEventListener('click', () => setModal('confirmClearModal', true));
+      $('cancelClearBtn').addEventListener('click', () => setModal('confirmClearModal', false));
+      $('confirmClearBtn').addEventListener('click', () => {
+        approved = [];
+        pending = [];
+        writeLS(KEYS.approved, approved);
+        writeLS(KEYS.pending, pending);
+        setModal('confirmClearModal', false);
+        toast('ყველა განცხადება წაიშალა 🧹');
+        render();
+      });
+
+      // =========================================================================
+      // LIVE CHAT
+      // =========================================================================
+      $('liveChatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = $('chatText').value.trim();
+        if (!text) return;
+        chat.push({
+          user: $('chatName').value.trim() || 'Guest',
+          text,
+          time: nowTime()
+        });
+        writeLS(KEYS.chat, chat);
+        $('chatText').value = '';
+        render();
+      });
+
+      // =========================================================================
+      // TRILINGUAL HELP BOT (Georgian default, English, Russian)
+      // =========================================================================
+      const BOT_UI = {
+        ka: {
+          title: 'NSR დახმარების ბოტი',
+          sub: '24/7 ჭკვიანი ასისტენტი • ქართული',
+          clear: 'გასუფთავება',
+          typing: '🤖 ბოტი წერს...',
+          placeholder: 'დაუსვი კითხვა ბოტს...',
+          send: 'გაგზავნა',
+          botName: 'NSR ბოტი',
+          userName: 'შენ',
+          welcome: 'გამარჯობა! 👋 მე ვარ NSR MARKET-ის დახმარების ბოტი.\nმკითხე ქართულად, ინგლისურად ან რუსულად — ენის შესაცვლელად მითხარი "english", "rusuli" ან "qartuli"!',
+          switched: '✅ ენა გადაირთო ქართულზე! რით შემიძლია დაგეხმარო?',
+          chips: ['როგორ დავამატო მანქანა?', 'რა არის გარანტი?', 'ვინ არიან ადმინები?', 'სკამისგან დაცვა', 'CPM 2 სვაპები']
+        },
+        en: {
+          title: 'NSR Support Bot',
+          sub: '24/7 Smart Assistant • English',
+          clear: 'Clear',
+          typing: '🤖 Bot is typing...',
+          placeholder: 'Ask the bot anything...',
+          send: 'Send',
+          botName: 'NSR Bot',
+          userName: 'You',
+          welcome: 'Hello! 👋 I am the NSR MARKET support bot.\nAsk about adding cars, the 10% guarantee, admins, or CPM 2 swaps. Type "qartuli" or "rusuli" to switch language!',
+          switched: '✅ Language switched to English! How can I help?',
+          chips: ['How to add a car?', 'What is Guarantee?', 'Who are the admins?', 'Scam protection', 'CPM 2 swaps']
+        },
+        ru: {
+          title: 'Бот поддержки NSR',
+          sub: 'Умный ассистент 24/7 • Русский',
+          clear: 'Очистить',
+          typing: '🤖 Бот печатает...',
+          placeholder: 'Задайте вопрос боту...',
+          send: 'Отправить',
+          botName: 'NSR Бот',
+          userName: 'Вы',
+          welcome: 'Привет! 👋 Я бот поддержки NSR MARKET.\nСпрашивай о добавлении авто, гаранте (10%), админах или свапах CPM 2. Напиши "qartuli" или "english" для смены языка!',
+          switched: '✅ Язык переключён на русский! Чем могу помочь?',
+          chips: ['Как добавить машину?', 'Что такое гарант?', 'Кто админы?', 'Защита от скама', 'Свапы CPM 2']
+        }
+      };
+
+      const detectLang = (text) => {
+        const q = text.toLowerCase().trim();
+        if (/(english|inglish|\beng\b|ინგლისურ|по-английски)/i.test(q)) return 'en';
+        if (/(rusuli|rusulad|russian|\brus\b|რუსულ|русский|по-русски)/i.test(q)) return 'ru';
+        if (/(qartuli|qartulad|georgian|\bgeo\b|ქართულ|грузинский)/i.test(q)) return 'ka';
+        return null;
+      };
+
+      const applyBotLang = (lang) => {
+        botLang = BOT_UI[lang] ? lang : 'ka';
+        const ui = BOT_UI[botLang];
+        $('botTitle').innerHTML = esc(ui.title) + ' <span class="bot-dot"></span>';
+        $('botSubtitle').textContent = ui.sub;
+        $('clearBotChatBtn').textContent = ui.clear;
+        $('botTypingText').textContent = ui.typing;
+        $('botInput').placeholder = ui.placeholder;
+        $('botSendBtn').textContent = ui.send;
+
+        document.querySelectorAll('[data-bot-lang]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-bot-lang') === botLang);
+        });
+
+        const chips = $('botQuickChips');
+        chips.innerHTML = ui.chips.map((label) => (
+          '<button type="button" class="bot-chip" data-bot-q="' + esc(label) + '">' + esc(label) + '</button>'
+        )).join('');
+        chips.querySelectorAll('[data-bot-q]').forEach((btn) => {
+          btn.addEventListener('click', () => sendBot(btn.getAttribute('data-bot-q')));
+        });
+      };
+
+      const getBotAnswer = (raw) => {
+        const q = raw.toLowerCase().trim();
+        if (/(pin|პინ|პაროლ|კოდ|password|парол)/i.test(q)) {
+          if (botLang === 'en') return '🔒 The Admin PIN is strictly confidential and only for: maln777, mikheil0., and {NSR} bubu.';
+          if (botLang === 'ru') return '🔒 PIN-код администратора конфиденциален и доступен только: maln777, mikheil0., {NSR} bubu.';
+          return '🔒 ადმინის PIN კონფიდენციალურია და ხელმისაწვდომია მხოლოდ: maln777, mikheil0., {NSR} bubu.';
+        }
+        if (/(დამატ|როგორ|მანქანა|pending|ფოტო|add car|upload|добавить|машин)/i.test(q)) {
+          if (botLang === 'en') return '🚗 Tap "+ მანქანის დამატება", fill model, price, specs, Discord/ID, and optional photo (max 850KB). It goes to Pending for admin approval!';
+          if (botLang === 'ru') return '🚗 Нажмите "+ მანქანის დამატება", заполните модель, цену, описание, Discord/ID и фото (до 850КБ). После проверки админом авто появится в маркете!';
+          return '🚗 დააჭირე "+ მანქანის დამატება", შეავსე მოდელი, ფასი, აღწერა, Discord/ID და ფოტო (მაქს. 850KB). ადმინის დადასტურების შემდეგ მანქანა მარკეტში გამოჩნდება!';
+        }
+        if (/(გარანტ|10%|guarantee|fee|гарант|комисси)/i.test(q)) {
+          if (botLang === 'en') return '💎 The NSR Guarantee fee is 10%. An admin acts as a trusted middleman for safe trades.';
+          if (botLang === 'ru') return '💎 Комиссия гаранта NSR — 10%. Админ выступает посредником для безопасной сделки.';
+          return '💎 NSR გარანტის საკომისიოა 10%. ადმინი შუამავლობს გარიგებას და იცავს ორივე მხარეს სკამისგან.';
+        }
+        if (/(სკამ|თაღლით|scam|fraud|скам|обман)/i.test(q)) {
+          if (botLang === 'en') return '🚨 Never trade without an NSR Guarantee! Send screenshots to maln777, mikheil0., or {NSR} bubu.';
+          if (botLang === 'ru') return '🚨 Не торгуйте без гаранта NSR! Скриншоты отправляйте админам: maln777, mikheil0., {NSR} bubu.';
+          return '🚨 არასდროს გადარიცხო გარანტის გარეშე! სქრინშოტით მიმართე ადმინებს: maln777, mikheil0., {NSR} bubu.';
+        }
+        if (/(ადმინ|owner|maln777|mikheil0|bubu|admin|админ)/i.test(q)) {
+          return '👑 Owner: maln777\n• Admin: mikheil0.\n• Admin: {NSR} bubu';
+        }
+        if (/(სვაპ|ძრავ|ტიუნინგ|w16|2jz|s63|swap|tune|cpm|свап|тюнинг)/i.test(q)) {
+          if (botLang === 'en') return '⚙️ CPM 2 Tip: W16 and S63 are great for drag HP builds; 2JZ and S54 VANOS shine for drift!';
+          if (botLang === 'ru') return '⚙️ Совет CPM 2: W16 и S63 хороши для драга, а 2JZ и S54 VANOS — для дрифта!';
+          return '⚙️ CPM 2 რჩევა: W16 და S63 საუკეთესოა დრაგისთვის, 2JZ და S54 VANOS — დრიფტისთვის!';
+        }
+        if (botLang === 'en') return '🤔 Ask me about: adding cars, 10% guarantee, scam protection, admins, or CPM 2 swaps!';
+        if (botLang === 'ru') return '🤔 Спроси про: добавление авто, гарант (10%), защиту от скама, админов или свапы CPM 2!';
+        return '🤔 მკითხე: მანქანის დამატება, 10% გარანტი, სკამისგან დაცვა, ადმინები ან CPM 2 სვაპები!';
+      };
+
+      const appendBot = (role, text) => {
+        const ui = BOT_UI[botLang];
+        const wrap = document.createElement('div');
+        wrap.className = 'bot-msg-wrap ' + role;
+        const bubble = document.createElement('div');
+        bubble.className = 'bot-bubble';
+        bubble.textContent = text;
+        const meta = document.createElement('div');
+        meta.className = 'bot-meta';
+        meta.textContent = (role === 'bot' ? ui.botName : ui.userName) + ' • ' + nowTime();
+        wrap.appendChild(bubble);
+        wrap.appendChild(meta);
+        const box = $('botMessages');
+        box.appendChild(wrap);
+        box.scrollTop = box.scrollHeight;
+      };
+
+      const sendBot = (text) => {
+        const clean = String(text || '').trim();
+        if (!clean) return;
+        appendBot('user', clean);
+        $('botTyping').classList.add('show');
+        const nextLang = detectLang(clean);
+        clearTimeout(botTimer);
+        botTimer = setTimeout(() => {
+          $('botTyping').classList.remove('show');
+          if (nextLang) {
+            applyBotLang(nextLang);
+            appendBot('bot', BOT_UI[nextLang].switched);
+          } else {
+            appendBot('bot', getBotAnswer(clean));
+          }
+        }, 320);
+      };
+
+      const initBot = () => {
+        if (botReady) return;
+        botReady = true;
+        applyBotLang(botLang);
+        appendBot('bot', BOT_UI[botLang].welcome);
+      };
+
+      const openBot = () => {
+        setModal('botModal', true);
+        initBot();
+        setTimeout(() => $('botInput').focus(), 80);
+      };
+
+      $('openBotBtn').addEventListener('click', openBot);
+      $('floatBotBtn').addEventListener('click', openBot);
+      $('closeBotBtn').addEventListener('click', () => setModal('botModal', false));
+
+      document.querySelectorAll('[data-bot-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-bot-lang');
+          if (lang === botLang) return;
+          applyBotLang(lang);
+          appendBot('bot', BOT_UI[lang].switched);
+        });
+      });
+
+      $('botForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = $('botInput').value.trim();
+        if (!val) return;
+        $('botInput').value = '';
+        sendBot(val);
+      });
+
+      $('clearBotChatBtn').addEventListener('click', () => {
+        clearTimeout(botTimer);
+        $('botTyping').classList.remove('show');
+        $('botMessages').innerHTML = '';
+        botReady = false;
+        initBot();
+      });
+
+      // Initial render
+      render();
+    });
   </script>
 </body>
 </html>
