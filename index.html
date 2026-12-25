@@ -2,830 +2,312 @@
 <html lang="ka">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSR MARKET — CPM 2</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans Georgian -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Georgian:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Noto Sans Georgian', 'Inter', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #070b14; --panel: #111827; --panel-2: #1a2338; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #ff5733; --accent-2: #00d2ff;
+      --border: rgba(255,255,255,0.1); --danger: #ef4444; --ok: #10b981;
     }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top right, #1a1744 0%, #070b14 55%);
-      color: #f1f5f9;
-      min-height: 100vh;
-      overflow-x: hidden;
-      padding-bottom: 92px;
+      margin: 0; background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 50%);
+      color: var(--text); min-height: 100vh; padding-bottom: 90px;
     }
-
-    .glass-card {
-      background: rgba(17, 24, 39, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 16px; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: rgba(17,24,39,0.85); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 14px 18px;
     }
-
-    .hero-banner {
-      background: linear-gradient(125deg, #0d1527 0%, #172038 48%, #2e1124 100%);
-      border: 1px solid rgba(255, 87, 51, 0.35);
-      position: relative;
-      overflow: hidden;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      background: linear-gradient(135deg, var(--accent), #ff8c00); color: #fff;
+      font-weight: 900; padding: 10px 14px; border-radius: 12px; letter-spacing: 1px;
     }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      right: -50px;
-      top: -50px;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(255, 87, 51, 0.28), transparent 70%);
-      pointer-events: none;
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: rgba(0,210,255,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3);
     }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      left: -40px;
-      bottom: -60px;
-      width: 190px;
-      height: 190px;
-      background: radial-gradient(circle, rgba(0, 210, 255, 0.2), transparent 70%);
-      pointer-events: none;
+    .banner {
+      margin-top: 14px; border-radius: 18px; padding: 22px 24px;
+      background: linear-gradient(120deg, #0f172a 0%, #1e293b 45%, #31102a 100%);
+      border: 1px solid rgba(255,87,51,0.35);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
     }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(1.25); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 0; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, var(--accent), #e11d48);
     }
-    .pulse-dot {
-      animation: pulseDot 1.8s infinite;
+    .btn.secondary { background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+    .btn.ok { background: var(--ok); color: #052e16; }
+    .btn.danger { background: var(--danger); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .car-img {
+      width: 100%; height: 155px; object-fit: cover; border-radius: 12px; background: #090e1a;
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px;
+      border: 1px solid var(--border);
     }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 16px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
+    .toast {
+      position: fixed; top: 16px; right: 16px; background: var(--ok); color: #052e16;
+      font-weight: 800; padding: 12px 16px; border-radius: 12px; display: none; z-index: 999;
     }
-    .toast-anim {
-      animation: toastIn 0.22s ease forwards;
+    .toast.err { background: var(--danger); color: #fff; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
-
-    .custom-scroll::-webkit-scrollbar {
-      width: 5px;
+    .modal {
+      width: 100%; max-width: 460px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
     }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #090e1a;
+    input, textarea {
+      width: 100%; margin-top: 6px; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #090e1a; color: var(--text); outline: none;
     }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #28354f;
-      border-radius: 999px;
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9,14,26,0.95);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 8px; z-index: 50;
     }
+    .nav button { background: none; border: 0; color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .nav button.active { color: var(--accent); }
+    .pill { background: var(--danger); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }
+    .lockdown {
+      display: none; position: fixed; inset: 0; background: #050811; z-index: 500;
+      align-items: center; justify-content: center; text-align: center; padding: 24px;
+    }
+    .empty { color: var(--muted); text-align: center; padding: 40px 16px; }
   </style>
 </head>
 <body>
+  <div id="toast" class="toast"></div>
 
-  <!-- ================= FULL-SCREEN LOCKDOWN OVERLAY ================= -->
-  <div id="lockdownOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-[#050811]/98 backdrop-blur-md">
-    <div class="w-full max-w-md rounded-3xl p-[1.5px] bg-gradient-to-br from-red-500 via-[#ff5733] to-amber-500 shadow-[0_0_50px_rgba(239,68,68,0.3)]">
-      <div class="bg-[#0d1322] rounded-[22px] p-7 text-center">
-        <div class="w-20 h-20 mx-auto mb-5 rounded-2xl bg-red-500/15 border border-red-500/40 flex items-center justify-center text-4xl">
-          🛠️
-        </div>
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-extrabold tracking-wide mb-3">
-          <span class="w-2 h-2 rounded-full bg-red-500 pulse-dot"></span>
-          NSR GUARD • LOCKDOWN ACTIVE
-        </span>
-        <h2 class="text-xl sm:text-2xl font-black text-white mb-2">
-          მიმდინარეობს ტექნიკური სამუშაოები
-        </h2>
-        <p class="text-sm text-slate-300 leading-relaxed mb-6">
-          <strong class="text-white">NSR MARKET</strong> დროებით დახურულია უსაფრთხოებისა და განახლების მიზნით. მალე დავბრუნდებით!
-        </p>
-        <div class="text-xs text-slate-400 mb-5">
-          ოფიციალური Owner: <strong class="text-[#00d2ff]">maln777</strong>
-        </div>
-        <button type="button" onclick="openPinModal()"
-          class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-extrabold text-sm active:scale-[0.98] transition">
-          🔓 ადმინის კოდით გახსნა
-        </button>
+  <div id="lockdownScreen" class="lockdown">
+    <div class="card" style="max-width:460px; border-color: rgba(239,68,68,0.5);">
+      <h2>NSR GUARD • LOCKDOWN ACTIVE</h2>
+      <p style="color:var(--muted);">მიმდინარეობს ტექნიკური სამუშაოები.</p>
+      <button class="btn secondary" onclick="openPinModal()">ადმინის კოდით გახსნა</button>
+    </div>
+  </div>
+
+  <div id="pinModalBg" class="modal-bg">
+    <div class="modal" style="max-width:360px;">
+      <h3 style="margin-top:0;">ადმინის შესვლა</h3>
+      <input id="pinInput" type="password" placeholder="ადმინის კოდი" onkeydown="if(event.key==='Enter') checkPin()" />
+      <div class="row">
+        <button class="btn secondary" onclick="closePinModal()">გაუქმება</button>
+        <button class="btn" onclick="checkPin()">შესვლა</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= ADMIN PASSWORD / CODE MODAL ================= -->
-  <div id="pinModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-sm glass-card rounded-2xl p-5 space-y-4 border-[#ff5733]/40 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+  <div class="wrap">
+    <div class="header">
+      <div class="brand">
+        <div class="logo">NSR</div>
         <div>
-          <h3 class="text-base font-black text-white">🔐 ადმინის შესვლა</h3>
-          <p class="text-[11px] text-slate-400">შეიყვანე ადმინის კოდი მოდერაციის გასახსნელად</p>
+          <div style="font-weight:800; font-size:18px;">NSR MARKET <span class="badge">CPM 2 • LIVE DB</span></div>
+          <div style="color:var(--muted); font-size:12.5px;">Owner: maln777 • Admins: mikheil0., {NSR} bubu</div>
         </div>
-        <button type="button" onclick="closePinModal()"
-          class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center font-bold">
-          ✕
-        </button>
       </div>
-      <div class="space-y-3">
-        <input id="pinInput" type="password" placeholder="შეიყვანე ადმინის კოდი..."
-          autocomplete="off"
-          onkeydown="if(event.key==='Enter') checkAdminPin()"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-[#090e1a] border border-white/15 text-white text-sm focus:outline-none focus:border-[#ff5733]" />
-        <div class="flex gap-2">
-          <button type="button" onclick="closePinModal()"
-            class="flex-1 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-bold text-sm hover:bg-white/10 transition">
-            გაუქმება
-          </button>
-          <button type="button" onclick="checkAdminPin()"
-            class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5733] to-rose-600 text-white font-black text-sm active:scale-[0.98] transition">
-            შესვლა
-          </button>
-        </div>
+      <button class="btn" onclick="openModal()">+ მანქანის დამატება</button>
+    </div>
+
+    <div class="banner">
+      <div>
+        <h1>იყიდე და გაყიდე CPM 2-ის მანქანები</h1>
+        <p style="margin:0; color:var(--muted);">დადასტურებული განცხადებები ყველასთან ჩნდება.</p>
       </div>
     </div>
-  </div>
 
-  <!-- ================= MAIN CONTAINER ================= -->
-  <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-6 pt-4 space-y-4">
+    <div class="stats">
+      <div class="card"><div style="color:var(--muted); font-size:12px;">აქტიური</div><div id="activeCount" style="font-size:22px; font-weight:800;">0</div></div>
+      <div class="card"><div style="color:var(--muted); font-size:12px;">Pending</div><div id="pendingCount" style="font-size:22px; font-weight:800;">0</div></div>
+      <div class="card"><div style="color:var(--muted); font-size:12px;">სტატუსი</div><div id="dbStatus" style="font-size:15px; font-weight:800; color:var(--ok); margin-top:4px;">● LIVE SYNC</div></div>
+    </div>
 
-    <!-- HEADER -->
-    <header class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#ff5733] to-orange-500 flex items-center justify-center font-black text-white text-base tracking-wider shadow-[0_6px_20px_rgba(255,87,51,0.35)] shrink-0">
-          NSR
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black text-white tracking-tight">NSR MARKET</h1>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/35">CPM 2</span>
-          </div>
-          <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
-            Owner: <strong class="text-slate-200">maln777</strong> • Admins: <span class="text-slate-300">mikheil0., {NSR} bubu</span>
-          </p>
-        </div>
-      </div>
+    <section id="tab-market"><div id="marketGrid" class="grid"></div></section>
 
-      <button type="button" onclick="openAddCarModal()"
-        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5733] to-rose-600 text-white font-black text-xs sm:text-sm shadow-[0_6px_20px_rgba(255,87,51,0.3)] hover:opacity-95 active:scale-[0.98] transition">
-        <span>➕</span> მანქანის დამატება
-      </button>
-    </header>
-
-    <!-- HERO BANNER -->
-    <section class="hero-banner rounded-2xl p-5 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-      <div class="relative z-10 max-w-xl">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ff5733]/15 border border-[#ff5733]/40 text-[#ff8266] text-xs font-extrabold mb-3">
-          🔥 საქართველოს #1 ავტო-ბაზარი
-        </span>
-        <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-white leading-snug mb-2">
-          იყიდე და გაყიდე CPM 2-ის მანქანები უსაფრთხოდ
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          ყველა განცხადება გადის ადმინის მოდერაციას. გამოიყენე NSR გარანტი სკამერებისგან დასაცავად — სუფთა მარკეტი, სწრაფი გარიგებები და 24/7 ბოტ-მხარდაჭერა.
-        </p>
-      </div>
-      <div class="relative z-10 shrink-0">
-        <button type="button" onclick="toggleBot(true)"
-          class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#00d2ff]/15 hover:bg-[#00d2ff]/25 border border-[#00d2ff]/45 text-[#00d2ff] font-extrabold text-sm active:scale-[0.98] transition">
-          <span>🤖</span> დახმარების ბოტი
-        </button>
-      </div>
-    </section>
-
-    <!-- 3 PROMO BANNERS -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-xl shrink-0">
-          🛡️
-        </div>
-        <div>
-          <div class="text-sm font-black text-white">NSR Security Active</div>
-          <div class="text-[11px] text-slate-400">ადმინის მოდერაცია და PIN დაცვა</div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-[#00d2ff]/15 border border-[#00d2ff]/30 flex items-center justify-center text-xl shrink-0">
-          💎
-        </div>
-        <div>
-          <div class="text-sm font-black text-white">Guarantee Fee: 10%</div>
-          <div class="text-[11px] text-slate-400">უსაფრთხო გადარიცხვა გარანტით</div>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-xl bg-[#ff5733]/15 border border-[#ff5733]/30 flex items-center justify-center text-xl shrink-0">
-          ✅
-        </div>
-        <div>
-          <div class="text-sm font-black text-white">140+ წარმატებული გარიგება</div>
-          <div class="text-[11px] text-slate-400">სანდო კლანი და აქტიური ადმინები</div>
+    <section id="tab-chat" style="display:none; margin-top:14px;">
+      <div class="card">
+        <h3 style="margin-top:0;">ლაივ-ჩატი</h3>
+        <div id="chatLog" style="max-height:260px; overflow:auto; margin-bottom:12px;"></div>
+        <div class="row">
+          <input id="chatAuthor" placeholder="სახელი / Discord" style="margin:0; max-width:190px;" />
+          <input id="chatInput" placeholder="შეტყობინება..." style="margin:0; flex:1;" onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn" onclick="sendChat()">გაგზავნა</button>
         </div>
       </div>
     </section>
 
-    <!-- STATS BAR -->
-    <section class="grid grid-cols-3 gap-3">
-      <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center sm:text-left">
-        <div class="text-[10px] sm:text-xs text-slate-400 font-bold">აქტიური განცხადებები</div>
-        <div id="activeCount" class="text-xl sm:text-2xl font-black text-white mt-0.5">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center sm:text-left">
-        <div class="text-[10px] sm:text-xs text-slate-400 font-bold">მოდერაციის რიგი</div>
-        <div id="pendingCount" class="text-xl sm:text-2xl font-black text-[#ff5733] mt-0.5">0</div>
-      </div>
-      <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center sm:text-left">
-        <div class="text-[10px] sm:text-xs text-slate-400 font-bold">სტატუსი</div>
-        <div class="text-sm sm:text-base font-black text-emerald-400 mt-1.5 flex items-center justify-center sm:justify-start gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-          ONLINE
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 1: MARKET ================= -->
-    <section id="tab-market" class="tab-content pt-1">
-      <div id="marketGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- ================= TAB 2: LIVE CHAT ================= -->
-    <section id="tab-chat" class="tab-content hidden pt-1">
-      <div class="glass-card rounded-2xl overflow-hidden flex flex-col h-[460px]">
-        <div class="px-4 py-3 bg-[#0a1020] border-b border-white/10 flex items-center justify-between">
-          <div class="flex items-center gap-2 font-black text-sm text-white">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
-            💬 ლაივ-ჩატი
-          </div>
-          <span class="text-[11px] text-slate-400">ლოკალური ტესტი</span>
-        </div>
-
-        <div class="p-3 bg-[#0a1020]/70 border-b border-white/10 flex items-center gap-2">
-          <span class="text-xs text-slate-400 font-bold whitespace-nowrap">შენი ნიკი:</span>
-          <input id="chatNick" type="text" placeholder="მაგ: maln777"
-            class="w-full px-3 py-1.5 rounded-lg bg-[#111827] border border-white/10 text-white text-xs sm:text-sm focus:outline-none focus:border-[#00d2ff]" />
-        </div>
-
-        <div id="chatLog" class="flex-1 p-4 overflow-y-auto custom-scroll space-y-2.5">
-          <!-- Rendered by JS -->
-        </div>
-
-        <div class="p-3 bg-[#0a1020] border-t border-white/10 flex items-center gap-2">
-          <input id="chatInput" type="text" placeholder="დაწერე შეტყობინება..."
-            onkeydown="if(event.key==='Enter') sendChat()"
-            class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#111827] border border-white/10 text-white text-sm focus:outline-none focus:border-[#00d2ff]" />
-          <button type="button" onclick="sendChat()"
-            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5733] to-rose-600 text-white font-black text-sm active:scale-95 transition">
-            გაგზავნა
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 3: ADMIN PANEL (PROTECTED) ================= -->
-    <section id="tab-admin" class="tab-content hidden pt-1 space-y-4">
-      <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <span>👑</span> ადმინ-პანელი — <span class="text-[#00d2ff]">maln777</span>
-          </h3>
-          <p class="text-xs text-slate-400 mt-0.5">დაცულია კოდით • მოდერაცია და Lockdown</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="setLockdown(true)"
-            class="px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-extrabold text-xs sm:text-sm active:scale-95 transition">
-            🔒 Lockdown
-          </button>
-          <button type="button" onclick="logoutAdmin()"
-            class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 font-extrabold text-xs sm:text-sm active:scale-95 transition">
-            🚪 გასვლა
-          </button>
-          <button type="button" onclick="clearAllListings()"
-            class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-400 font-extrabold text-xs sm:text-sm active:scale-95 transition">
-            🗑️ ყველას წაშლა
-          </button>
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm sm:text-base font-black text-white flex items-center gap-2">
-            <span>⏳</span> მოდერაციის რიგი (Pending)
-            <span id="pendingHeaderBadge" class="px-2 py-0.5 rounded-full bg-[#ff5733]/20 border border-[#ff5733]/40 text-[#ff8266] text-xs font-black">0</span>
-          </h4>
-        </div>
-        <div id="pendingList" class="space-y-3">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- ================= ADD CAR MODAL ================= -->
-  <div id="addCarModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll glass-card rounded-2xl p-5 space-y-4 border-[#00d2ff]/30">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <h3 class="text-base font-black text-white">➕ მანქანის დამატება</h3>
-          <p class="text-[11px] text-slate-400">განცხადება გაიგზავნება ადმინის მოდერაციაზე</p>
-        </div>
-        <button type="button" onclick="closeAddCarModal()"
-          class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center font-bold">
-          ✕
-        </button>
-      </div>
-
-      <form id="addCarForm" onsubmit="submitListing(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">მანქანის მოდელი *</label>
-          <input id="carModel" type="text" required placeholder="მაგ: BMW M5 F90"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090e1a] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00d2ff]" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">ფასი *</label>
-            <input id="carPrice" type="text" required placeholder="მაგ: 1,200,000 Cr"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#090e1a] border border-white/15 text-white text-sm focus:outline-none focus:border-[#ff5733]" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Discord / ID *</label>
-            <input id="carSeller" type="text" required placeholder="მაგ: maln777"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-[#090e1a] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00d2ff]" />
+    <section id="tab-admin" style="display:none; margin-top:14px;">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="row">
+          <h3 style="margin:0;">ადმინ-პანელი</h3>
+          <div class="row">
+            <button class="btn secondary" onclick="setLockdown(true)">Lockdown</button>
+            <button class="btn secondary" onclick="logoutAdmin()">გასვლა</button>
+            <button class="btn danger" onclick="clearAllListings()">ყველას წაშლა</button>
           </div>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">HP / ძრავი / აღწერა</label>
-          <textarea id="carSpec" rows="2" placeholder="მაგ: 1695 HP • Custom Vinyl • W16"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-[#090e1a] border border-white/15 text-white text-sm focus:outline-none focus:border-[#00d2ff]"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">ფოტოს ატვირთვა (არასავალდებულო)</label>
-          <label class="flex flex-col items-center justify-center w-full h-28 rounded-xl border-2 border-dashed border-white/20 bg-[#090e1a] hover:border-[#00d2ff]/60 cursor-pointer overflow-hidden transition">
-            <div id="photoPlaceholder" class="text-center p-2">
-              <span class="text-2xl">📸</span>
-              <p class="text-[11px] text-slate-400 mt-1">დააჭირე ფოტოს ასარჩევად</p>
-            </div>
-            <img id="photoPreview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
-            <input id="carPhoto" type="file" accept="image/*" class="hidden" onchange="previewPhoto(event)" />
-          </label>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeAddCarModal()"
-            class="flex-1 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-bold text-sm hover:bg-white/10 transition">
-            გაუქმება
-          </button>
-          <button type="submit"
-            class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5733] to-rose-600 text-white font-black text-sm active:scale-[0.98] transition">
-            🚀 გაგზავნა
-          </button>
-        </div>
-      </form>
-    </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Pending</h3>
+        <div id="pendingList"></div>
+      </div>
+    </section>
   </div>
 
-  <!-- ================= FLOATING ASSISTANT BOT ================= -->
-  <button type="button" onclick="toggleBot()" title="NSR ასისტენტ-ბოტი"
-    class="fixed right-4 bottom-20 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-[#00d2ff] to-blue-600 text-white text-2xl shadow-[0_8px_25px_rgba(0,210,255,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition">
-    🤖
-  </button>
-
-  <div id="botBox" class="fixed right-4 bottom-36 z-40 hidden flex-col w-80 max-w-[calc(100vw-2rem)] glass-card rounded-2xl overflow-hidden border-[#00d2ff]/40 shadow-2xl">
-    <div class="px-4 py-3 bg-gradient-to-r from-[#0d1527] to-[#1e3a8a] flex items-center justify-between">
-      <span class="font-black text-sm text-white">🤖 NSR ასისტენტ-ბოტი</span>
-      <button type="button" onclick="toggleBot(false)" class="text-slate-200 hover:text-white text-base font-bold">✕</button>
-    </div>
-    <div id="botMsgs" class="h-56 overflow-y-auto custom-scroll p-3 space-y-2 text-xs">
-      <div class="p-2.5 rounded-xl bg-[#1a2338] border border-white/10 text-slate-200 max-w-[88%] leading-relaxed">
-        გამარჯობა! მე ვარ <b>NSR Bot</b>. მკითხე: <i>მანქანის დამატება</i>, <i>გარანტი</i>, <i>ადმინები</i>, <i>Discord</i> ან <i>Lockdown</i>.
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <h3 style="margin-top:0;">მანქანის დამატება</h3>
+      <label>მოდელი <input id="carModel" placeholder="BMW M5 F90" /></label>
+      <label>ფასი <input id="carPrice" placeholder="1,200,000 Cr" /></label>
+      <label>აღწერა <textarea id="carSpec" rows="2" placeholder="1695 HP"></textarea></label>
+      <label>Discord / ID <input id="carSeller" placeholder="maln777" /></label>
+      <label>ფოტო <input id="carPhoto" type="file" accept="image/*" /></label>
+      <div class="row">
+        <button class="btn secondary" onclick="closeModal()">გაუქმება</button>
+        <button class="btn" onclick="submitListing()">გაგზავნა</button>
       </div>
     </div>
-    <div class="p-2.5 bg-[#090e1a] border-t border-white/10 flex items-center gap-2">
-      <input id="botInput" type="text" placeholder="დაწერე კითხვა..."
-        onkeydown="if(event.key==='Enter') sendBot()"
-        class="flex-1 px-3 py-2 rounded-lg bg-[#111827] border border-white/10 text-white text-xs focus:outline-none focus:border-[#00d2ff]" />
-      <button type="button" onclick="sendBot()"
-        class="px-3.5 py-2 rounded-lg bg-[#ff5733] text-white font-black text-xs active:scale-95 transition">
-        ➤
-      </button>
-    </div>
   </div>
 
-  <!-- ================= FIXED BOTTOM NAV ================= -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-[#070b14]/95 backdrop-blur-md border-t border-white/10">
-    <div class="max-w-5xl mx-auto grid grid-cols-3 px-2 py-2 gap-1">
-      <button type="button" onclick="switchTab('market')" data-tab="market"
-        class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-[#ff5733] bg-[#ff5733]/10 font-extrabold transition">
-        <span class="text-lg">🚗</span>
-        <span class="text-[11px] sm:text-xs mt-0.5">მარკეტი</span>
-      </button>
-
-      <button type="button" onclick="switchTab('chat')" data-tab="chat"
-        class="nav-btn flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-white font-bold transition">
-        <span class="text-lg">💬</span>
-        <span class="text-[11px] sm:text-xs mt-0.5">ჩატი</span>
-      </button>
-
-      <button type="button" onclick="switchTab('admin')" data-tab="admin"
-        class="nav-btn relative flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-white font-bold transition">
-        <span id="navBadge" class="hidden absolute top-1 right-6 sm:right-16 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-black flex items-center justify-center">0</span>
-        <span class="text-lg">👑</span>
-        <span class="text-[11px] sm:text-xs mt-0.5">ადმინი</span>
-      </button>
-    </div>
+  <nav class="nav">
+    <button id="nav-market" class="active" onclick="switchTab('market')">მარკეტი</button>
+    <button id="nav-chat" onclick="switchTab('chat')">ჩატი</button>
+    <button id="nav-admin" onclick="switchTab('admin')">ადმინი <span id="navBadge" class="pill" style="display:none;">0</span></button>
   </nav>
 
-  <!-- ================= TOAST ================= -->
-  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-[#052e16] font-black text-xs sm:text-sm shadow-lg whitespace-nowrap"></div>
-
-  <!-- ================= APP SCRIPT ================= -->
   <script>
+    const DB_URL = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
     const ADMIN_CODE = 'No speed rules777';
 
-    const KEY_APPROVED = 'nsr_market_approved_v3';
-    const KEY_PENDING  = 'nsr_market_pending_v3';
-    const KEY_CHAT     = 'nsr_market_chat_v3';
-    const KEY_LOCK     = 'nsr_market_lock_v3';
+    let approved = [], pending = [], chat = [], lockdown = false;
+    let isAdminUnlocked = sessionStorage.getItem('nsr_admin_ok') === '1';
 
-    let approved = JSON.parse(localStorage.getItem(KEY_APPROVED) || '[]');
-    let pending  = JSON.parse(localStorage.getItem(KEY_PENDING)  || '[]');
-    let chat     = JSON.parse(localStorage.getItem(KEY_CHAT)     || '[]');
-    let isAdminUnlocked = sessionStorage.getItem('nsr_admin_unlocked') === '1';
-    let uploadedPhoto = '';
-
-    function save() {
-      localStorage.setItem(KEY_APPROVED, JSON.stringify(approved));
-      localStorage.setItem(KEY_PENDING,  JSON.stringify(pending));
-      localStorage.setItem(KEY_CHAT,     JSON.stringify(chat));
+    function toast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.toggle('err', isErr);
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2400);
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, c => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[c]));
-    }
+    async function dbGet(p) { const r = await fetch(${DB_URL}/${p}.json); if (!r.ok) throw 0; return r.json(); }
+    async function dbPost(p, d) { const r = await fetch(${DB_URL}/${p}.json, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d) }); if (!r.ok) throw 0; return r.json(); }
+    async function dbPut(p, d) { const r = await fetch(${DB_URL}/${p}.json, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(d) }); if (!r.ok) throw 0; return r.json(); }
+    async function dbDelete(p) { const r = await fetch(${DB_URL}/${p}.json, { method:'DELETE' }); if (!r.ok) throw 0; }
 
-    let toastTimer;
-    function showToast(msg, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = isError
-        ? 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-red-500 text-white font-black text-xs sm:text-sm shadow-lg whitespace-nowrap toast-anim'
-        : 'fixed bottom-24 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-xl bg-emerald-500 text-[#052e16] font-black text-xs sm:text-sm shadow-lg whitespace-nowrap toast-anim';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
-    }
+    function toArr(o) { return (!o || typeof o !== 'object') ? [] : Object.entries(o).map(([id, v]) => ({ id, ...v })).reverse(); }
 
-    // ---- Admin Password / Code Modal ----
-    function openPinModal() {
-      const m = document.getElementById('pinModal');
-      document.getElementById('pinInput').value = '';
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-      setTimeout(() => document.getElementById('pinInput').focus(), 80);
-    }
-
-    function closePinModal() {
-      const m = document.getElementById('pinModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function checkAdminPin() {
-      const val = document.getElementById('pinInput').value.trim();
-      if (val === ADMIN_CODE) {
-        isAdminUnlocked = true;
-        sessionStorage.setItem('nsr_admin_unlocked', '1');
-        closePinModal();
-        if (localStorage.getItem(KEY_LOCK) === '1') {
-          setLockdown(false);
-        }
-        activateTab('admin');
-        showToast('🔓 ადმინ-პანელი გაიხსნა');
-      } else {
-        showToast('❌ არასწორი ადმინის კოდი!', true);
+    async function syncAll() {
+      try {
+        const [a, p, c, l] = await Promise.all([dbGet('approved'), dbGet('pending'), dbGet('chat'), dbGet('lockdown')]);
+        approved = toArr(a); pending = toArr(p); chat = toArr(c).reverse(); lockdown = Boolean(l);
+        document.getElementById('dbStatus').textContent = '● LIVE SYNC';
+        document.getElementById('dbStatus').style.color = 'var(--ok)';
+        document.getElementById('lockdownScreen').style.display = (lockdown && !isAdminUnlocked) ? 'flex' : 'none';
+        render();
+      } catch {
+        document.getElementById('dbStatus').textContent = '● CHECK RULES';
+        document.getElementById('dbStatus').style.color = 'var(--danger)';
       }
     }
 
-    function logoutAdmin() {
-      isAdminUnlocked = false;
-      sessionStorage.removeItem('nsr_admin_unlocked');
-      activateTab('market');
-      showToast('🚪 გახვედით ადმინ-პანელიდან');
+    function openPinModal() { document.getElementById('pinInput').value = ''; document.getElementById('pinModalBg').style.display = 'flex'; }
+    function closePinModal() { document.getElementById('pinModalBg').style.display = 'none'; }
+
+    async function checkPin() {
+      if (document.getElementById('pinInput').value.trim() === ADMIN_CODE) {
+        isAdminUnlocked = true; sessionStorage.setItem('nsr_admin_ok', '1');
+        closePinModal(); if (lockdown) await setLockdown(false);
+        toast('ადმინი გაიხსნა'); activateTab('admin');
+      } else toast('არასწორი კოდი', true);
     }
 
-    // ---- Tabs ----
-    function activateTab(tab) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tab).classList.remove('hidden');
+    function logoutAdmin() { isAdminUnlocked = false; sessionStorage.removeItem('nsr_admin_ok'); activateTab('market'); syncAll(); }
+    function activateTab(t) { ['market','chat','admin'].forEach(x => { document.getElementById('tab-'+x).style.display = x===t?'block':'none'; document.getElementById('nav-'+x).classList.toggle('active', x===t); }); render(); }
+    function switchTab(t) { if (t==='admin' && !isAdminUnlocked) return openPinModal(); activateTab(t); }
+    function openModal() { document.getElementById('modalBg').style.display = 'flex'; }
+    function closeModal() { document.getElementById('modalBg').style.display = 'none'; }
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-btn relative flex flex-col items-center justify-center py-2 rounded-xl text-[#ff5733] bg-[#ff5733]/10 font-extrabold transition'
-          : 'nav-btn relative flex flex-col items-center justify-center py-2 rounded-xl text-slate-400 hover:text-white font-bold transition';
-      });
-      render();
+    function toDataUrl(file) {
+      return new Promise(res => { if (!file) return res(''); const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
     }
 
-    function switchTab(tab) {
-      if (tab === 'admin' && !isAdminUnlocked) {
-        openPinModal();
-        return;
-      }
-      activateTab(tab);
-    }
-
-    // ---- Add Car Modal ----
-    function openAddCarModal() {
-      const m = document.getElementById('addCarModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeAddCarModal() {
-      const m = document.getElementById('addCarModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-      document.getElementById('addCarForm').reset();
-      uploadedPhoto = '';
-      document.getElementById('photoPreview').classList.add('hidden');
-      document.getElementById('photoPlaceholder').classList.remove('hidden');
-    }
-
-    function previewPhoto(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        uploadedPhoto = e.target.result;
-        const img = document.getElementById('photoPreview');
-        img.src = uploadedPhoto;
-        img.classList.remove('hidden');
-        document.getElementById('photoPlaceholder').classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function submitListing(event) {
-      event.preventDefault();
-      const model  = document.getElementById('carModel').value.trim();
-      const price  = document.getElementById('carPrice').value.trim();
+    async function submitListing() {
+      const model = document.getElementById('carModel').value.trim();
+      const price = document.getElementById('carPrice').value.trim();
+      const spec = document.getElementById('carSpec').value.trim();
       const seller = document.getElementById('carSeller').value.trim();
-      const spec   = document.getElementById('carSpec').value.trim();
-
-      if (!model || !price || !seller) return;
-
-      pending.unshift({
-        id: String(Date.now() + Math.random()),
-        model,
-        price,
-        seller,
-        spec,
-        photo: uploadedPhoto
-      });
-      save();
-      closeAddCarModal();
-      render();
-      showToast('⏳ განცხადება გაიგზავნა ადმინის მოდერაციაზე');
+      const file = document.getElementById('carPhoto').files[0];
+      if (!model || !price || !seller) return toast('შეავსე ველები', true);
+      if (file && file.size > 900*1024) return toast('ფოტო <= 900KB', true);
+      const photo = await toDataUrl(file);
+      await dbPost('pending', { model, price, spec, seller, photo, createdAt: Date.now() });
+      closeModal(); ['carModel','carPrice','carSpec','carSeller','carPhoto'].forEach(id => document.getElementById(id).value = '');
+      toast('გაიგზავნა Pending-ში'); await syncAll();
     }
 
-    // ---- Admin Actions ----
-    function approveListing(id) {
+    async function approveListing(id) {
       if (!isAdminUnlocked) return openPinModal();
-      const targetId = String(id);
-      const idx = pending.findIndex(item => String(item.id) === targetId);
-      if (idx === -1) return;
-      const [car] = pending.splice(idx, 1);
-      approved.unshift(car);
-      save();
-      render();
-      showToast('✅ განცხადება დადასტურდა და დაემატა მარკეტში!');
+      const item = pending.find(x => x.id === id); if (!item) return;
+      const { id: _, ...payload } = item;
+      await dbPost('approved', payload); await dbDelete(pending/${id});
+      toast('დადასტურდა'); await syncAll();
     }
 
-    function deletePending(id) {
-      if (!isAdminUnlocked) return openPinModal();
-      const targetId = String(id);
-      pending = pending.filter(item => String(item.id) !== targetId);
-      save();
-      render();
-      showToast('❌ განცხადება წაიშალა');
+    async function deletePending(id) { if (!isAdminUnlocked) return openPinModal(); await dbDelete(pending/${id}); await syncAll(); }
+    async function deleteApproved(id) { if (!isAdminUnlocked) return openPinModal(); await dbDelete(approved/${id}); await syncAll(); }
+    async function clearAllListings() { if (!isAdminUnlocked) return openPinModal(); await Promise.all([dbDelete('approved'), dbDelete('pending')]); await syncAll(); }
+    async function setLockdown(v) { if (v && !isAdminUnlocked) return openPinModal(); await dbPut('lockdown', Boolean(v)); await syncAll(); }
+
+    async function sendChat() {
+      const user = document.getElementById('chatAuthor').value.trim() || 'Guest';
+      const inp = document.getElementById('chatInput');
+      const text = inp.value.trim(); if (!text) return;
+      await dbPost('chat', { user, text, time: new Date().toLocaleTimeString().slice(0,5) });
+      inp.value = ''; await syncAll();
     }
 
-    function deleteApproved(id) {
-      if (!isAdminUnlocked) return openPinModal();
-      const targetId = String(id);
-      approved = approved.filter(item => String(item.id) !== targetId);
-      save();
-      render();
-      showToast('🗑️ მანქანა წაიშალა მარკეტიდან');
-    }
-
-    function clearAllListings() {
-      if (!isAdminUnlocked) return openPinModal();
-      approved = [];
-      pending = [];
-      save();
-      render();
-      showToast('🗑️ ყველა განცხადება გასუფთავდა');
-    }
-
-    function setLockdown(active) {
-      if (active && !isAdminUnlocked) return openPinModal();
-      localStorage.setItem(KEY_LOCK, active ? '1' : '0');
-      const el = document.getElementById('lockdownOverlay');
-      if (active) {
-        el.classList.remove('hidden');
-        el.classList.add('flex');
-      } else {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      }
-    }
-
-    // ---- Live Chat ----
-    function sendChat() {
-      const input = document.getElementById('chatInput');
-      const nick  = (document.getElementById('chatNick').value || '').trim() || 'Player';
-      const text  = input.value.trim();
-      if (!text) return;
-
-      chat.push({
-        nick,
-        text,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-      chat = chat.slice(-60);
-      input.value = '';
-      save();
-      renderChat();
-    }
-
-    function renderChat() {
-      const log = document.getElementById('chatLog');
-      if (!chat.length) {
-        log.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">ჩატი ცარიელია — დაწერე პირველი შეტყობინება!</div>`;
-        return;
-      }
-      log.innerHTML = chat.map(m => `
-        <div class="p-3 rounded-xl bg-[#111827] border border-white/5 text-xs sm:text-sm">
-          <div class="flex items-center justify-between mb-1">
-            <strong class="${m.nick.toLowerCase() === 'maln777' ? 'text-[#ff8266]' : 'text-[#00d2ff]'}">${escapeHtml(m.nick)}</strong>
-            <span class="text-[10px] text-slate-500">${escapeHtml(m.time)}</span>
-          </div>
-          <div class="text-slate-200">${escapeHtml(m.text)}</div>
-        </div>
-      `).join('');
-      log.scrollTop = log.scrollHeight;
-    }
-
-    // ---- Assistant Bot ----
-    function toggleBot(force) {
-      const box = document.getElementById('botBox');
-      if (typeof force === 'boolean') {
-        box.classList.toggle('hidden', !force);
-        box.classList.toggle('flex', force);
-      } else {
-        const isHidden = box.classList.contains('hidden');
-        box.classList.toggle('hidden', !isHidden);
-        box.classList.toggle('flex', isHidden);
-      }
-    }
-
-    function getBotReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes('დამატ') || s.includes('მანქანა') || s.includes('add')) {
-        return 'დააჭირე ზემოთ ღილაკს <b>➕ მანქანის დამატება</b>, შეავსე მოდელი, ფასი, Discord/ID და ფოტო. განცხადება ჯერ <b>ადმინში</b> გადავა და დადასტურების მერე გამოჩნდება მარკეტში.';
-      }
-      if (s.includes('გარანტ') || s.includes('10%') || s.includes('საკომისიო') || s.includes('fee')) {
-        return 'NSR გარანტის საკომისიოა <b>10%</b>. არასოდეს გადარიცხოთ თანხა გადამოწმებული ადმინის გარეშე!';
-      }
-      if (s.includes('ადმინ') || s.includes('admin') || s.includes('owner')) {
-        return 'ოფიციალური ადმინები არიან: <b>maln777</b> (Owner), <b>mikheil0.</b> და <b>{NSR} bubu</b>.';
-      }
-      if (s.includes('discord') || s.includes('დისკორდ') || s.includes('კონტაქტ')) {
-        return 'ოფიციალური Discord კონტაქტი: <b>maln777</b>.';
-      }
-      if (s.includes('lockdown') || s.includes('დახურ')) {
-        return 'Lockdown რეჟიმი ირთვება <b>ადმინის</b> პანელიდან კოდით ტექნიკური სამუშაოების დროს.';
-      }
-      return 'მკითხე: <b>მანქანის დამატება</b>, <b>გარანტი</b>, <b>ადმინები</b>, <b>Discord</b> ან <b>Lockdown</b>.';
-    }
-
-    function sendBot() {
-      const input = document.getElementById('botInput');
-      const text = input.value.trim();
-      if (!text) return;
-      const box = document.getElementById('botMsgs');
-      box.innerHTML += `<div class="p-2.5 rounded-xl bg-[#ff5733] text-white ml-auto max-w-[85%]">${escapeHtml(text)}</div>`;
-      input.value = '';
-      setTimeout(() => {
-        box.innerHTML += `<div class="p-2.5 rounded-xl bg-[#1a2338] border border-white/10 text-slate-200 max-w-[88%] leading-relaxed">${getBotReply(text)}</div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 220);
-      box.scrollTop = box.scrollHeight;
-    }
-
-    // ---- Render ----
     function render() {
       document.getElementById('activeCount').textContent = approved.length;
       document.getElementById('pendingCount').textContent = pending.length;
-      document.getElementById('pendingHeaderBadge').textContent = pending.length;
+      const b = document.getElementById('navBadge'); b.textContent = pending.length; b.style.display = pending.length ? 'inline-block' : 'none';
 
-      const navBadge = document.getElementById('navBadge');
-      if (pending.length > 0) {
-        navBadge.textContent = pending.length;
-        navBadge.classList.remove('hidden');
-      } else {
-        navBadge.classList.add('hidden');
-      }
+      document.getElementById('marketGrid').innerHTML = approved.length ? approved.map(c => `
+        <div class="card">
+          ${c.photo ? <img class="car-img" src="${c.photo}" /> : `<div class="car-img">NO PHOTO</div>`}
+          <h3 style="margin:10px 0 4px;">${c.model}</h3>
+          <div style="color:var(--muted); font-size:13px;">${c.spec || ''}</div>
+          <div style="margin-top:8px; font-weight:800; color:#38bdf8;">${c.price}</div>
+          <div style="color:var(--muted); font-size:12px; margin-top:4px;">გამყიდველი: ${c.seller}</div>
+          ${isAdminUnlocked ? <button class="btn danger" style="margin-top:10px; padding:6px 10px; font-size:12px;" onclick="deleteApproved('${c.id}')">წაშლა</button> : ''}
+        </div>
+      `).join('') : '<div class="card empty" style="grid-column:1/-1;">მარკეტი ცარიელია</div>';
 
-      const marketGrid = document.getElementById('marketGrid');
-      if (!approved.length) {
-        marketGrid.innerHTML = `
-          <div class="col-span-full glass-card rounded-2xl p-10 text-center space-y-2">
-            <div class="text-4xl mb-2">🚗</div>
-            <div class="text-base font-black text-white">მარკეტი ჯერ ცარიელია</div>
-            <p class="text-xs sm:text-sm text-slate-400">დაამატე პირველი მანქანა ღილაკით <strong class="text-[#ff8266]">„➕ მანქანის დამატება“</strong></p>
-          </div>
-        `;
-      } else {
-        marketGrid.innerHTML = approved.map(car => `
-          <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between">
-            <div>
-              ${car.photo
-                ? `<img src="${car.photo}" alt="${escapeHtml(car.model)}" class="w-full h-40 object-cover bg-[#090e1a]" />`
-                : `<div class="w-full h-40 bg-[#090e1a] border-b border-white/10 flex items-center justify-center text-xs font-extrabold text-slate-500 tracking-widest">NSR MARKET • NO PHOTO</div>`}
-              <div class="p-4">
-                <h3 class="text-base font-black text-white">${escapeHtml(car.model)}</h3>
-                <p class="text-xs text-slate-400 mt-1">${escapeHtml(car.spec || 'დეტალები მითითებული არ არის')}</p>
-                <div class="mt-3 flex items-center justify-between gap-2">
-                  <span class="text-base font-black text-[#00d2ff]">${escapeHtml(car.price)}</span>
-                  <span class="text-[11px] text-slate-400">Discord: <strong class="text-slate-200">${escapeHtml(car.seller)}</strong></span>
-                </div>
-              </div>
-            </div>
-            <div class="px-4 pb-4 flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">✅ დადასტურებული</span>
-              ${isAdminUnlocked ? `
-                <button type="button" onclick="deleteApproved('${String(car.id)}')"
-                  class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-400 text-xs font-extrabold active:scale-95 transition">
-                  🗑️ წაშლა
-                </button>` : ''}
+      document.getElementById('pendingList').innerHTML = pending.length ? pending.map(c => `
+        <div class="card" style="margin-top:10px;">
+          <div class="row">
+            <div><b>${c.model}</b> — ${c.price} (${c.seller})</div>
+            <div class="row">
+              <button class="btn ok" onclick="approveListing('${c.id}')">დადასტურება</button>
+              <button class="btn danger" onclick="deletePending('${c.id}')">წაშლა</button>
             </div>
           </div>
-        `).join('');
-      }
+        </div>
+      `).join('') : '<div class="empty">Pending ცარიელია</div>';
 
-      const pendingList = document.getElementById('pendingList');
-      if (!pending.length) {
-        pendingList.innerHTML = `<div class="p-6 rounded-xl bg-[#090e1a] border border-white/5 text-center text-xs text-slate-400">მოსალოდნელი განცხადებები ამჟამად არ არის.</div>`;
-      } else {
-        pendingList.innerHTML = pending.map(car => `
-          <div class="p-3.5 rounded-xl bg-[#090e1a] border border-[#ff5733]/35 flex flex-col sm:flex-row sm:items-center gap-3">
-            ${car.photo
-              ? `<img src="${car.photo}" alt="${escapeHtml(car.model)}" class="w-full sm:w-24 h-24 sm:h-16 rounded-lg object-cover shrink-0" />`
-              : `<div class="w-full sm:w-24 h-16 rounded-lg bg-[#111827] flex items-center justify-center text-[10px] font-bold text-slate-500 shrink-0">NO PHOTO</div>`}
-            <div class="flex-1 min-w-0">
-              <div class="font-black text-white text-sm truncate">${escapeHtml(car.model)}</div>
-              <div class="text-xs text-[#00d2ff] font-bold">${escapeHtml(car.price)} <span class="text-slate-400 font-normal">• ${escapeHtml(car.spec || '')}</span></div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Discord: <strong class="text-slate-200">${escapeHtml(car.seller)}</strong></div>
-            </div>
-            <div class="flex gap-2 shrink-0">
-              <button type="button" onclick="approveListing('${String(car.id)}')"
-                class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold active:scale-95 transition">
-                ✅ დადასტურება
-              </button>
-              <button type="button" onclick="deletePending('${String(car.id)}')"
-                class="flex-1 sm:flex-none px-3 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-400 text-xs font-extrabold active:scale-95 transition">
-                ❌ წაშლა
-              </button>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      renderChat();
+      document.getElementById('chatLog').innerHTML = chat.length ? chat.map(m => <div><b>${m.user}</b> <span style="color:var(--muted);font-size:12px;">${m.time}</span>: ${m.text}</div>).join('') : '<div style="color:var(--muted);">ცარიელია</div>';
     }
 
-    if (localStorage.getItem(KEY_LOCK) === '1') {
-      document.getElementById('lockdownOverlay').classList.remove('hidden');
-      document.getElementById('lockdownOverlay').classList.add('flex');
-    }
-    render();
+    syncAll();
+    setInterval(syncAll, 5000);
   </script>
 </body>
 </html>
