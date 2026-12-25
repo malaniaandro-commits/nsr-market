@@ -106,34 +106,44 @@
     const PIN = 'No speed rules777';
     let approved = [], pending = [], chat = [], adminOk = false;
 
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
     const notify = (t, err = false) => {
       const el = document.getElementById('msg');
       el.textContent = t;
       el.style.background = err ? '#dc2626' : '#16a34a';
       el.style.display = 'block';
-      setTimeout(() => el.style.display = 'none', 2200);
+      setTimeout(() => { el.style.display = 'none'; }, 2200);
     };
 
     const req = async (path, method = 'GET', body = null) => {
       const opts = { method };
-      if (body !== null) { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(body); }
+      if (body !== null) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
       const r = await fetch(${DB}/${path}.json, opts);
-      if (!r.ok) throw new Error(r.status);
+      if (!r.ok) throw new Error(String(r.status));
       return r.json();
     };
 
-    const arr = o => (!o || typeof o !== 'object') ? [] : Object.entries(o).map(([id, v]) => ({ id, ...v })).reverse();
+    const arr = o => (!o || typeof o !== 'object') ? [] : Object.entries(o).map(([id, v]) => ({ id, ...(v || {}) })).reverse();
 
     async function load() {
       try {
         const [a, p, c] = await Promise.all([req('approved'), req('pending'), req('chat')]);
-        approved = arr(a); pending = arr(p); chat = arr(c).reverse();
-        document.getElementById('statusTxt').textContent = '● LIVE SYNC';
-        document.getElementById('statusTxt').style.color = '#22c55e';
+        approved = arr(a);
+        pending = arr(p);
+        chat = arr(c).reverse();
+        const st = document.getElementById('statusTxt');
+        st.textContent = '● LIVE SYNC';
+        st.style.color = '#22c55e';
         render();
-      } catch {
-        document.getElementById('statusTxt').textContent = '● CHECK RULES';
-        document.getElementById('statusTxt').style.color = '#ef4444';
+      } catch (e) {
+        const st = document.getElementById('statusTxt');
+        st.textContent = '● CHECK RULES';
+        st.style.color = '#ef4444';
+        render();
       }
     }
 
@@ -146,70 +156,99 @@
     }
 
     function render() {
-      document.getElementById('activeCnt').textContent = approved.length;
-      document.getElementById('pendingCnt').textContent = pending.length;
+      document.getElementById('activeCnt').textContent = String(approved.length);
+      document.getElementById('pendingCnt').textContent = String(pending.length);
 
-      document.getElementById('marketList').innerHTML = approved.length ? approved.map(c => `
-        <div class="box">
-          ${c.photo ? <img class="img" src="${c.photo}" /> : `<div class="img">NO PHOTO</div>`}
-          <h4 style="margin:10px 0 4px;">${c.model || ''}</h4>
-          <div style="color:#94a3b8;font-size:13px;">${c.spec || ''}</div>
-          <div style="color:#38bdf8;font-weight:700;margin-top:6px;">${c.price || ''}</div>
-          <div style="color:#94a3b8;font-size:12px;">გამყიდველი: ${c.seller || ''}</div>
-          ${adminOk ? <button type="button" class="btn del" style="margin-top:8px;padding:6px 10px;" onclick="delItem('approved','${c.id}')">წაშლა</button> : ''}
-        </div>
-      `).join('') : '<div class="box" style="grid-column:1/-1;text-align:center;color:#94a3b8;">მარკეტი ცარიელია</div>';
+      document.getElementById('marketList').innerHTML = approved.length
+        ? approved.map(c => `
+            <div class="box">
+              ${c.photo ? <img class="img" src="${esc(c.photo)}" alt="" /> : `<div class="img">NO PHOTO</div>`}
+              <h4 style="margin:10px 0 4px;">${esc(c.model)}</h4>
+              <div style="color:#94a3b8;font-size:13px;">${esc(c.spec)}</div>
+              <div style="color:#38bdf8;font-weight:700;margin-top:6px;">${esc(c.price)}</div>
+              <div style="color:#94a3b8;font-size:12px;">გამყიდველი: ${esc(c.seller)}</div>
+              ${adminOk ? <button type="button" class="btn del" style="margin-top:8px;padding:6px 10px;" data-del-col="approved" data-del-id="${esc(c.id)}">წაშლა</button> : ''}
+            </div>
+          `).join('')
+        : '<div class="box" style="grid-column:1/-1;text-align:center;color:#94a3b8;">მარკეტი ცარიელია</div>';
 
-      document.getElementById('pendingList').innerHTML = pending.length ? pending.map(c => `
-        <div class="row" style="padding:8px 0;border-bottom:1px solid #1e293b;">
-          <div><b>${c.model}</b> — ${c.price} (${c.seller})</div>
-          <div class="row">
-            <button type="button" class="btn ok" onclick="approveItem('${c.id}')">დადასტურება</button>
-            <button type="button" class="btn del" onclick="delItem('pending','${c.id}')">წაშლა</button>
-          </div>
-        </div>
-      `).join('') : '<div style="color:#94a3b8;">Pending ცარიელია</div>';
+      document.getElementById('pendingList').innerHTML = pending.length
+        ? pending.map(c => `
+            <div class="row" style="padding:8px 0;border-bottom:1px solid #1e293b;">
+              <div><b>${esc(c.model)}</b> — ${esc(c.price)} (${esc(c.seller)})</div>
+              <div class="row">
+                <button type="button" class="btn ok" data-approve-id="${esc(c.id)}">დადასტურება</button>
+                <button type="button" class="btn del" data-del-col="pending" data-del-id="${esc(c.id)}">წაშლა</button>
+              </div>
+            </div>
+          `).join('')
+        : '<div style="color:#94a3b8;">Pending ცარიელია</div>';
 
-      document.getElementById('chatBox').innerHTML = chat.length ? chat.map(m => <div><b>${m.user}</b>: ${m.text}</div>).join('') : '<div style="color:#94a3b8;">ცარიელია</div>';
+      document.getElementById('chatBox').innerHTML = chat.length
+        ? chat.map(m => <div><b>${esc(m.user)}</b>: ${esc(m.text)}</div>).join('')
+        : '<div style="color:#94a3b8;">ცარიელია</div>';
     }
 
-    window.approveItem = async (id) => {
-      const item = pending.find(x => x.id === id);
-      if (!item) return;
-      const { id: _, ...data } = item;
-      await req('approved', 'POST', data);
-      await req('pending/' + id, 'DELETE');
-      notify('დადასტურდა');
-      load();
-    };
-
-    window.delItem = async (col, id) => {
-      await req(${col}/${id}, 'DELETE');
-      notify('წაიშალა');
-      load();
-    };
+    document.addEventListener('click', async (ev) => {
+      const appBtn = ev.target.closest('[data-approve-id]');
+      if (appBtn) {
+        const id = appBtn.getAttribute('data-approve-id');
+        const item = pending.find(x => x.id === id);
+        if (!item) return;
+        const { id: _, ...data } = item;
+        await req('approved', 'POST', data);
+        await req('pending/' + id, 'DELETE');
+        notify('დადასტურდა');
+        load();
+        return;
+      }
+      const delBtn = ev.target.closest('[data-del-col][data-del-id]');
+      if (delBtn) {
+        const col = delBtn.getAttribute('data-del-col');
+        const id = delBtn.getAttribute('data-del-id');
+        await req(${col}/${id}, 'DELETE');
+        notify('წაიშალა');
+        load();
+      }
+    });
 
     const fileToUrl = f => new Promise(res => {
       if (!f) return res('');
       const r = new FileReader();
-      r.onload = () => res(r.result);
+      r.onload = () => res(String(r.result || ''));
       r.readAsDataURL(f);
     });
+
+    const mModel = document.getElementById('mModel');
+    const mPrice = document.getElementById('mPrice');
+    const mSpec = document.getElementById('mSpec');
+    const mSeller = document.getElementById('mSeller');
+    const mPhoto = document.getElementById('mPhoto');
+    const pinInp = document.getElementById('pinInp');
+    const chatName = document.getElementById('chatName');
+    const chatText = document.getElementById('chatText');
 
     document.getElementById('openAddBtn').onclick = () => document.getElementById('addModal').classList.add('open');
     document.getElementById('closeAddBtn').onclick = () => document.getElementById('addModal').classList.remove('open');
 
     document.getElementById('saveAddBtn').onclick = async () => {
-      const model = mModel.value.trim(), price = mPrice.value.trim(), spec = mSpec.value.trim(), seller = mSeller.value.trim();
-      const file = mPhoto.files[0];
+      const model = mModel.value.trim();
+      const price = mPrice.value.trim();
+      const spec = mSpec.value.trim();
+      const seller = mSeller.value.trim();
+      const file = mPhoto.files && mPhoto.files[0];
       if (!model || !price || !seller) return notify('შეავსე ველები', true);
       if (file && file.size > 850000) return notify('ფოტო max 850KB', true);
-      const photo = await fileToUrl(file);
-      await req('pending', 'POST', { model, price, spec, seller, photo });
-      mModel.value = mPrice.value = mSpec.value = mSeller.value = mPhoto.value = '';
-      document.getElementById('addModal').classList.remove('open');
-      notify('გაიგზავნა Pending-ში');
-      load();
+      try {
+        const photo = await fileToUrl(file);
+        await req('pending', 'POST', { model, price, spec, seller, photo });
+        mModel.value = mPrice.value = mSpec.value = mSeller.value = mPhoto.value = '';
+        document.getElementById('addModal').classList.remove('open');
+        notify('გაიგზავნა Pending-ში');
+        load();
+      } catch (e) {
+        notify('ვერ გაიგზავნა (Rules)', true);
+      }
     };
 
     document.getElementById('navMarket').onclick = () => showTab('market');
@@ -226,7 +265,9 @@
         document.getElementById('pinModal').classList.remove('open');
         showTab('admin');
         notify('ადმინი გაიხსნა');
-      } else notify('არასწორი კოდი', true);
+      } else {
+        notify('არასწორი კოდი', true);
+      }
     };
     document.getElementById('logoutBtn').onclick = () => { adminOk = false; showTab('market'); };
     document.getElementById('clearAllBtn').onclick = async () => {
