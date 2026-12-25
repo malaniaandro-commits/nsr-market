@@ -845,7 +845,7 @@
           <div class="title-line">
             <h1>NSR MARKET</h1>
             <span class="pill">CPM 2</span>
-            <span class="pill pill-live">● LOCAL READY</span>
+            <span class="pill pill-live">● FIREBASE LIVE</span>
             <button type="button" id="neonToggleBtn" class="pill pill-neon">🌈 ნეონი: ჩართულია</button>
           </div>
           <p class="owner-line">
@@ -870,7 +870,7 @@
       </div>
       <div class="glass stat-card">
         <div class="stat-label">გარანტია</div>
-        <div class="stat-value sky">10%</div>
+        <div id="guaranteeVal" class="stat-value sky">10%</div>
       </div>
     </section>
 
@@ -1072,9 +1072,10 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // =========================================================================
-      // CONSTANTS & SAFE STORAGE HELPERS
+      // CONSTANTS & SAFE STORAGE + FIREBASE REST HELPERS
       // =========================================================================
       const ADMIN_PIN = 'No speed rules777';
+      const DB_URL = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
       const KEYS = {
         approved: 'nsr_market_approved_v3',
         pending: 'nsr_market_pending_v3',
@@ -1098,6 +1099,38 @@
           localStorage.setItem(key, JSON.stringify(val));
         } catch (err) {
           // Safe fallback if storage quota exceeded or disabled
+        }
+      };
+
+      const normalizeList = (data) => {
+        if (!data) return [];
+        if (Array.isArray(data)) return data.filter(Boolean);
+        if (typeof data === 'object') return Object.values(data).filter(Boolean);
+        return [];
+      };
+
+      const fbGet = async (node, fallback) => {
+        try {
+          const res = await fetch(${DB_URL}/${node}.json, { cache: 'no-store' });
+          if (!res.ok) return fallback;
+          const data = await res.json();
+          if (data == null) return [];
+          return normalizeList(data);
+        } catch (err) {
+          return fallback;
+        }
+      };
+
+      const fbPut = async (node, val) => {
+        try {
+          const res = await fetch(${DB_URL}/${node}.json, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(val)
+          });
+          return res.ok;
+        } catch (err) {
+          return false;
         }
       };
 
@@ -1125,6 +1158,7 @@
       let botLang = 'ka';
       let botReady = false;
       let botTimer = null;
+      let isSyncing = false;
 
       if (!Array.isArray(approved)) approved = [];
       if (!Array.isArray(pending)) pending = [];
@@ -1179,7 +1213,7 @@
       });
 
       // =========================================================================
-      // RENDER
+      // RENDER (Preserves chat input focus/value during polling)
       // =========================================================================
       const render = () => {
         $('activeCnt').textContent = String(approved.length);
@@ -1238,28 +1272,68 @@
           )).join('');
         }
 
-        // Live chat
+        // Live chat (only re-render inner HTML if count/last item changed)
         const chatBox = $('chatBox');
-        if (chat.length === 0) {
-          chatBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;font-size:13px;">ჩატი ჯერ ცარიელია — დაწერე პირველი შეტყობინება!</div>';
-        } else {
-          chatBox.innerHTML = chat.map((m) => (
-            '<div class="chat-msg">' +
-              '<div class="chat-msg-head">' +
-                '<span class="chat-user">' + esc(m.user) + '</span>' +
-                '<span class="chat-time">' + esc(m.time || '') + '</span>' +
-              '</div>' +
-              '<div class="chat-text">' + esc(m.text) + '</div>' +
-            '</div>'
-          )).join('');
-          chatBox.scrollTop = chatBox.scrollHeight;
+        const sig = chat.length + ':' + (chat[chat.length - 1]?.id || chat[chat.length - 1]?.text || '');
+        if (chatBox.dataset.sig !== sig) {
+          chatBox.dataset.sig = sig;
+          if (chat.length === 0) {
+            chatBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;font-size:13px;">ჩატი ჯერ ცარიელია — დაწერე პირველი შეტყობინება!</div>';
+          } else {
+            chatBox.innerHTML = chat.map((m) => (
+              '<div class="chat-msg">' +
+                '<div class="chat-msg-head">' +
+                  '<span class="chat-user">' + esc(m.user) + '</span>' +
+                  '<span class="chat-time">' + esc(m.time || '') + '</span>' +
+                '</div>' +
+                '<div class="chat-text">' + esc(m.text) + '</div>' +
+              '</div>'
+            )).join('');
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+        }
+      };
+
+      const syncFromFirebase = async (forceRender = false) => {
+        if (isSyncing) return;
+        isSyncing = true;
+        try {
+          const [remoteApproved, remotePending, remoteChat] = await Promise.all([
+            fbGet('cars_approved', approved),
+            fbGet('cars_pending', pending),
+            fbGet('chat_messages', chat)
+          ]);
+
+          const prevSig =
+            JSON.stringify(approved.map((x) => x.id)) +
+            JSON.stringify(pending.map((x) => x.id)) +
+            String(chat.length);
+
+          approved = remoteApproved;
+          pending = remotePending;
+          chat = remoteChat;
+
+          writeLS(KEYS.approved, approved);
+          writeLS(KEYS.pending, pending);
+          writeLS(KEYS.chat, chat);
+
+          const nextSig =
+            JSON.stringify(approved.map((x) => x.id)) +
+            JSON.stringify(pending.map((x) => x.id)) +
+            String(chat.length);
+
+          if (forceRender || prevSig !== nextSig) {
+            render();
+          }
+        } finally {
+          isSyncing = false;
         }
       };
 
       // =========================================================================
       // DELEGATED ACTIONS (Dynamic buttons)
       // =========================================================================
-      document.addEventListener('click', (ev) => {
+      document.addEventListener('click', async (ev) => {
         if (ev.target.closest('[data-open-add]')) {
           setModal('addModal', true);
           return;
@@ -1273,7 +1347,11 @@
           approved.unshift(item);
           writeLS(KEYS.approved, approved);
           writeLS(KEYS.pending, pending);
-          toast('განცხადება დადასტურდა ✅');
+          const ok = await Promise.all([
+            fbPut('cars_approved', approved),
+            fbPut('cars_pending', pending)
+          ]);
+          toast(ok.every(Boolean) ? 'განცხადება დადასტურდა ✅' : 'შეინახა ლოკალურად, ბაზის ერორი', !ok.every(Boolean));
           render();
           return;
         }
@@ -1284,9 +1362,11 @@
           if (col === 'approved') {
             approved = approved.filter((x) => x.id !== id);
             writeLS(KEYS.approved, approved);
+            await fbPut('cars_approved', approved);
           } else {
             pending = pending.filter((x) => x.id !== id);
             writeLS(KEYS.pending, pending);
+            await fbPut('cars_pending', pending);
           }
           toast('წაიშალა 🗑️');
           render();
@@ -1297,10 +1377,14 @@
       // NAVIGATION
       // =========================================================================
       $('navMarket').addEventListener('click', () => showTab('market'));
-      $('navChat').addEventListener('click', () => showTab('chat'));
+      $('navChat').addEventListener('click', () => {
+        showTab('chat');
+        syncFromFirebase(true);
+      });
       $('navAdmin').addEventListener('click', () => {
         if (adminOk) {
           showTab('admin');
+          syncFromFirebase(true);
         } else {
           $('pinInp').value = '';
           setModal('pinModal', true);
@@ -1309,7 +1393,7 @@
       });
 
       // =========================================================================
-      // ADD CAR MODAL
+      // ADD CAR MODAL (No image compression — direct FileReader)
       // =========================================================================
       const fileToDataUrl = (file) => new Promise((resolve) => {
         if (!file) return resolve('');
@@ -1340,15 +1424,18 @@
         }
 
         const photo = await fileToDataUrl(file);
-        pending.unshift({
+        const carItem = {
           id: 'car_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           model,
           price,
           spec,
           seller,
           photo
-        });
+        };
+
+        pending.unshift(carItem);
         writeLS(KEYS.pending, pending);
+        const ok = await fbPut('cars_pending', pending);
 
         $('mModel').value = '';
         $('mPrice').value = '';
@@ -1356,7 +1443,7 @@
         $('mSeller').value = '';
         $('mPhoto').value = '';
         setModal('addModal', false);
-        toast('გაიგზავნა Pending-ში ⏳');
+        toast(ok ? 'გაიგზავნა Pending-ში (Firebase) ⏳' : 'გაიგზავნა ლოკალურად (ბაზის ერორი)', !ok);
         render();
       });
 
@@ -1368,6 +1455,7 @@
           adminOk = true;
           setModal('pinModal', false);
           showTab('admin');
+          syncFromFirebase(true);
           toast('ადმინ-პანელი გაიხსნა 👑');
         } else {
           toast('არასწორი PIN კოდი', true);
@@ -1389,11 +1477,15 @@
 
       $('clearAllBtn').addEventListener('click', () => setModal('confirmClearModal', true));
       $('cancelClearBtn').addEventListener('click', () => setModal('confirmClearModal', false));
-      $('confirmClearBtn').addEventListener('click', () => {
+      $('confirmClearBtn').addEventListener('click', async () => {
         approved = [];
         pending = [];
         writeLS(KEYS.approved, approved);
         writeLS(KEYS.pending, pending);
+        await Promise.all([
+          fbPut('cars_approved', []),
+          fbPut('cars_pending', [])
+        ]);
         setModal('confirmClearModal', false);
         toast('ყველა განცხადება წაიშალა 🧹');
         render();
@@ -1402,18 +1494,23 @@
       // =========================================================================
       // LIVE CHAT
       // =========================================================================
-      $('liveChatForm').addEventListener('submit', (e) => {
+      $('liveChatForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const text = $('chatText').value.trim();
         if (!text) return;
-        chat.push({
+        const msg = {
+          id: 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           user: $('chatName').value.trim() || 'Guest',
           text,
           time: nowTime()
-        });
+        };
+        chat.push(msg);
+        if (chat.length > 200) chat = chat.slice(-200);
         writeLS(KEYS.chat, chat);
         $('chatText').value = '';
         render();
+        const ok = await fbPut('chat_messages', chat);
+        if (!ok) toast('ჩატი ვერ აიტვირთა ბაზაში', true);
       });
 
       // =========================================================================
@@ -1604,8 +1701,10 @@
         initBot();
       });
 
-      // Initial render
+      // Initial render + cloud sync + live polling
       render();
+      syncFromFirebase(true);
+      setInterval(() => syncFromFirebase(false), 3500);
     });
   </script>
 </body>
