@@ -1111,7 +1111,7 @@
 
       const fbGet = async (node, fallback) => {
         try {
-          const res = await fetch(${DB_URL}/${node}.json, { cache: 'no-store' });
+          const res = await fetch(DB_URL + '/' + node + '.json', { cache: 'no-store' });
           if (!res.ok) return fallback;
           const data = await res.json();
           if (data == null) return [];
@@ -1123,7 +1123,7 @@
 
       const fbPut = async (node, val) => {
         try {
-          const res = await fetch(${DB_URL}/${node}.json, {
+          const res = await fetch(DB_URL + '/' + node + '.json', {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(val)
@@ -1274,7 +1274,8 @@
 
         // Live chat (only re-render inner HTML if count/last item changed)
         const chatBox = $('chatBox');
-        const sig = chat.length + ':' + (chat[chat.length - 1]?.id || chat[chat.length - 1]?.text || '');
+        const lastMsg = chat[chat.length - 1];
+        const sig = chat.length + ':' + (lastMsg ? (lastMsg.id || lastMsg.text || '') : '');
         if (chatBox.dataset.sig !== sig) {
           chatBox.dataset.sig = sig;
           if (chat.length === 0) {
