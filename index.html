@@ -5,89 +5,269 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NSR MARKET — CPM 2</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0b1020; color: #f1f5f9; padding: 16px 16px 88px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; background: #131b31; padding: 14px 16px; border-radius: 14px; }
-    .btn { border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; color: #fff; background: #ff5733; }
-    .btn.sec { background: #24304f; }
+    :root {
+      --bg: #070a14;
+      --panel: rgba(16, 22, 39, 0.86);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent-1: #ff5733;
+      --accent-2: #e11d48;
+      --accent-3: #38bdf8;
+    }
+    @keyframes rgbShift {
+      0% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(180deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    @keyframes auraSpin {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 87, 51, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(99, 102, 241, 0.24), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.12), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      padding: 16px 14px 104px;
+    }
+    body.neon-on .neon-aura {
+      position: relative;
+    }
+    body.neon-on .neon-aura::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(120deg, rgba(255, 0, 128, 0.07), rgba(0, 229, 255, 0.07), rgba(168, 85, 247, 0.07));
+      background-size: 300% 300%;
+      animation: auraSpin 12s ease infinite;
+      z-index: 0;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+    body.neon-on .neon-border {
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(var(--panel), var(--panel)),
+        linear-gradient(90deg, #ff2a85, #00e5ff, #a855f7, #ff5733, #ff2a85);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      animation: rgbShift 7s linear infinite;
+    }
+    .hero { padding: 18px; }
+    .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand-badge {
+      width: 58px; height: 58px; border-radius: 17px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 18px; color: #fff;
+      box-shadow: 0 10px 26px rgba(255, 87, 51, 0.35);
+    }
+    body.neon-on .brand-badge { animation: rgbShift 5s linear infinite; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 87, 51, 0.16); color: #ffb4a2; border: 1px solid rgba(255, 87, 51, 0.35);
+    }
+    .pill.live { background: rgba(34, 197, 94, 0.15); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+    .pill.err { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .cta-main {
+      flex: 1; min-width: 210px; border: 0; border-radius: 15px; padding: 14px 16px;
+      font-size: 15px; font-weight: 800; color: #fff; cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.3);
+    }
+    body.neon-on .cta-main { animation: rgbShift 6s linear infinite; }
+    .neon-toggle {
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(15, 23, 42, 0.85); color: #e0f2fe;
+      border-radius: 15px; padding: 14px 16px; font-weight: 800; cursor: pointer;
+    }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .stat-box { padding: 12px 14px; border-radius: 16px; }
+    .banner { margin-top: 14px; padding: 22px; border-radius: 22px; }
+    .tag-fire {
+      display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(255, 87, 51, 0.16); color: #ffb4a2; margin-bottom: 10px;
+    }
+    .bot-btn {
+      margin-top: 14px; width: 100%; border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(14, 116, 144, 0.25); color: #e0f2fe; border-radius: 14px;
+      padding: 12px 14px; font-weight: 700; cursor: pointer;
+    }
+    .info-stack { display: grid; gap: 10px; margin-top: 12px; }
+    .info-card { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; }
+    .info-ico {
+      width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      background: rgba(99, 102, 241, 0.2);
+    }
+    .empty-state { margin-top: 14px; padding: 28px 20px; text-align: center; border-radius: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; margin-top: 14px; }
+    .car-card { overflow: hidden; border-radius: 20px; }
+    .car-img { width: 100%; height: 170px; object-fit: cover; background: #070a12; display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 800; }
+    .car-body { padding: 14px; }
+    .btn { border: 0; border-radius: 11px; padding: 9px 13px; font-weight: 700; color: #fff; cursor: pointer; background: var(--accent-1); }
+    .btn.sec { background: #1e293b; }
     .btn.ok { background: #16a34a; }
     .btn.del { background: #dc2626; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
-    .box { background: #131b31; border-radius: 14px; padding: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-    .img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; background: #090d1a; display: flex; align-items: center; justify-content: center; color: #94a3b8; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal.open { display: flex; }
-    .card { width: 100%; max-width: 440px; background: #131b31; border-radius: 16px; padding: 18px; }
-    input, textarea { width: 100%; margin: 6px 0 12px; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: #090d1a; color: #fff; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .nav { position: fixed; left: 0; right: 0; bottom: 0; background: #090d1a; border-top: 1px solid #1e293b; display: flex; justify-content: space-around; padding: 12px; }
-    .nav button { background: none; border: 0; color: #94a3b8; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .nav button.active { color: #ff5733; }
-    .msg { position: fixed; top: 14px; right: 14px; background: #16a34a; color: #fff; padding: 10px 14px; border-radius: 10px; font-weight: 700; display: none; z-index: 200; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.78); align-items: center; justify-content: center; padding: 16px; z-index: 300; }
+    .modal.open { display: flex; }
+    .modal-card { width: 100%; max-width: 480px; padding: 20px; border-radius: 22px; }
+    input, textarea { width: 100%; margin: 6px 0 12px; padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.28); background: #090d1a; color: #fff; }
+    .bot-msgs { max-height: 290px; overflow: auto; display: grid; gap: 8px; margin: 10px 0; }
+    .msg { padding: 10px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+    .msg.bot { background: rgba(14, 165, 233, 0.16); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .msg.user { background: rgba(255, 87, 51, 0.18); border: 1px solid rgba(255, 87, 51, 0.3); margin-left: 24px; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .chip { border: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); color: #e2e8f0; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn { border: 1px solid var(--border); background: #0f172a; color: #cbd5e1; border-radius: 9px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .lang-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .float-bot {
+      position: fixed; right: 16px; bottom: 84px; width: 56px; height: 56px; border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.22); background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 12px 28px rgba(14,165,233,0.45); z-index: 180;
+    }
+    body.neon-on .float-bot { animation: rgbShift 5s linear infinite; }
+    .nav {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 980px; margin: 0 auto;
+      background: rgba(11, 16, 32, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px; z-index: 200;
+    }
+    .nav button { background: transparent; border: 0; color: var(--muted); border-radius: 13px; padding: 10px 6px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 13px; }
+    .nav button.active { background: rgba(255, 87, 51, 0.18); color: #ff9b85; }
+    .toast { position: fixed; top: 14px; right: 14px; background: #16a34a; color: #fff; padding: 11px 15px; border-radius: 12px; font-weight: 800; display: none; z-index: 500; }
   </style>
 </head>
-<body>
-  <div id="msg" class="msg"></div>
+<body class="neon-on">
+  <div class="neon-aura"></div>
+  <div id="toast" class="toast"></div>
+
   <div class="wrap">
-    <div class="bar">
-      <div><b>NSR MARKET</b> <span style="color:#94a3b8;font-size:13px;">• maln777</span></div>
-      <button type="button" class="btn" id="openAddBtn">+ მანქანის დამატება</button>
-    </div>
+    <section class="glass neon-border hero">
+      <div class="brand-row">
+        <div class="brand-badge">NSR</div>
+        <div style="flex:1;min-width:200px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <b style="font-size:19px;">NSR MARKET</b>
+            <span class="pill">CPM 2</span>
+            <span id="syncPill" class="pill live">● LIVE SYNC</span>
+          </div>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px;">
+            Owner: <b>maln777</b> • Admins: <b>mikheil0.</b>, <b>{NSR} bubu</b>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="cta-main" id="openAddBtn">+ მანქანის დამატება</button>
+        <button type="button" class="neon-toggle" id="neonBtn">🌈 ნეონი: ჩართულია</button>
+      </div>
+    </section>
 
     <div class="stats">
-      <div class="box"><div style="color:#94a3b8;font-size:12px;">აქტიური</div><b id="activeCnt" style="font-size:22px;">0</b></div>
-      <div class="box"><div style="color:#94a3b8;font-size:12px;">Pending</div><b id="pendingCnt" style="font-size:22px;">0</b></div>
-      <div class="box"><div style="color:#94a3b8;font-size:12px;">სტატუსი</div><b id="statusTxt" style="font-size:14px;color:#22c55e;">● LIVE SYNC</b></div>
+      <div class="glass stat-box"><div style="color:var(--muted);font-size:12px;">აქტიური</div><b id="activeCnt" style="font-size:22px;">0</b></div>
+      <div class="glass stat-box"><div style="color:var(--muted);font-size:12px;">Pending</div><b id="pendingCnt" style="font-size:22px;">0</b></div>
+      <div class="glass stat-box"><div style="color:var(--muted);font-size:12px;">გარანტია</div><b style="font-size:18px;color:#38bdf8;">10%</b></div>
     </div>
 
-    <div id="tab-market"><div id="marketList" class="grid"></div></div>
+    <div id="tab-market">
+      <div class="glass neon-border banner">
+        <span class="tag-fire">🔥 საქართველოს #1 ავტო-ბაზარი</span>
+        <h1 style="margin:0 0 8px;font-size:24px;line-height:1.25;">იყიდე და გაყიდე CPM 2-ის მანქანები უსაფრთხოდ</h1>
+        <p style="margin:0;color:#cbd5e1;font-size:14px;line-height:1.55;">
+          ყველა განცხადება გადის ადმინის მოდერაციას. გამოიყენე NSR გარანტი სკამერებისგან დასაცავად — სუფთა მარკეტი, სწრაფი გარიგებები და 24/7 ბოტ-მხარდაჭერა.
+        </p>
+        <button type="button" class="bot-btn" id="openBotBtn">🤖 დახმარების ბოტი</button>
+      </div>
 
-    <div id="tab-chat" style="display:none;">
-      <div class="box">
-        <div id="chatBox" style="max-height:240px;overflow:auto;margin-bottom:10px;"></div>
+      <div class="info-stack">
+        <div class="glass info-card">
+          <div class="info-ico">🛡️</div>
+          <div><b>NSR Security Active</b><div style="color:var(--muted);font-size:13px;">ადმინის მოდერაცია და PIN დაცვა</div></div>
+        </div>
+        <div class="glass info-card">
+          <div class="info-ico">💎</div>
+          <div><b>Guarantee Fee: 10%</b><div style="color:var(--muted);font-size:13px;">უსაფრთხო გადარიცხვა გარანტით</div></div>
+        </div>
+      </div>
+
+      <div id="emptyState" class="glass empty-state">
+        <div style="font-size:32px;margin-bottom:8px;">🚗</div>
+        <b style="font-size:18px;">მარკეტი ჯერ ცარიელია</b>
+        <p style="color:var(--muted);margin:6px 0 14px;font-size:14px;">დაამატე პირველი CPM 2 მანქანა — მოდერაციის შემდეგ აქ გამოჩნდება.</p>
+        <button type="button" class="btn" id="emptyAddBtn">+ მანქანის დამატება</button>
+      </div>
+
+      <div id="marketList" class="grid"></div>
+    </div>
+
+    <div id="tab-chat" style="display:none;margin-top:14px;">
+      <div class="glass hero">
+        <h3 style="margin:0 0 10px;">NSR ლაივ ჩატი</h3>
+        <div id="chatBox" style="max-height:290px;overflow:auto;display:grid;gap:8px;margin-bottom:12px;"></div>
         <div class="row">
-          <input id="chatName" placeholder="სახელი" style="max-width:150px;margin:0;" />
-          <input id="chatText" placeholder="შეტყობინება..." style="flex:1;margin:0;" />
+          <input id="chatName" placeholder="შენი სახელი" style="max-width:170px;margin:0;" />
+          <input id="chatText" placeholder="დაწერე შეტყობინება..." style="flex:1;margin:0;" />
           <button type="button" class="btn" id="sendChatBtn">გაგზავნა</button>
         </div>
       </div>
     </div>
 
-    <div id="tab-admin" style="display:none;">
-      <div class="box" style="margin-bottom:12px;">
+    <div id="tab-admin" style="display:none;margin-top:14px;">
+      <div class="glass hero" style="margin-bottom:12px;">
         <div class="row">
-          <b>ადმინ-პანელი</b>
+          <div>
+            <b>ადმინ-პანელი</b>
+            <div style="color:var(--muted);font-size:12px;">Admins: mikheil0., {NSR} bubu</div>
+          </div>
           <div class="row">
             <button type="button" class="btn sec" id="logoutBtn">გასვლა</button>
             <button type="button" class="btn del" id="clearAllBtn">ყველას წაშლა</button>
           </div>
         </div>
       </div>
-      <div class="box"><div id="pendingList"></div></div>
+      <div class="glass hero"><div id="pendingList"></div></div>
     </div>
   </div>
 
+  <button type="button" class="float-bot" id="floatBotBtn" title="დახმარების ბოტი">🤖</button>
+
   <div id="addModal" class="modal">
-    <div class="card">
+    <div class="glass modal-card">
       <h3 style="margin:0 0 10px;">მანქანის დამატება</h3>
       <input id="mModel" placeholder="მოდელი (მაგ: BMW M5 F90)" />
       <input id="mPrice" placeholder="ფასი (მაგ: 1,200,000 Cr)" />
-      <textarea id="mSpec" rows="2" placeholder="აღწერა"></textarea>
-      <input id="mSeller" placeholder="Discord / ID" />
+      <textarea id="mSpec" rows="2" placeholder="აღწერა / სვაპი / დონე"></textarea>
+      <input id="mSeller" placeholder="Discord ან ID" />
       <input id="mPhoto" type="file" accept="image/*" />
       <div class="row">
         <button type="button" class="btn sec" id="closeAddBtn">გაუქმება</button>
-        <button type="button" class="btn" id="saveAddBtn">გაგზავნა</button>
+        <button type="button" class="btn" id="saveAddBtn">გაგზავნა Pending-ში</button>
       </div>
     </div>
   </div>
 
   <div id="pinModal" class="modal">
-    <div class="card" style="max-width:340px;">
-      <h3 style="margin:0 0 10px;">ადმინის კოდი</h3>
-      <input id="pinInp" type="password" placeholder="კოდი" />
+    <div class="glass modal-card" style="max-width:360px;">
+      <h3 style="margin:0 0 10px;">ადმინის PIN</h3>
+      <input id="pinInp" type="password" placeholder="შეიყვანე PIN კოდი" />
       <div class="row">
         <button type="button" class="btn sec" id="closePinBtn">გაუქმება</button>
         <button type="button" class="btn" id="okPinBtn">შესვლა</button>
@@ -95,33 +275,85 @@
     </div>
   </div>
 
+  <div id="botModal" class="modal">
+    <div class="glass modal-card">
+      <div class="row" style="margin-bottom:8px;">
+        <b id="botTitle" style="font-size:17px;">🤖 NSR დახმარების ბოტი</b>
+        <div class="lang-bar">
+          <button type="button" class="lang-btn active" data-lang="ka">ქარ</button>
+          <button type="button" class="lang-btn" data-lang="en">ENG</button>
+          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+        </div>
+      </div>
+      <div class="chips" id="botChips"></div>
+      <div id="botMsgs" class="bot-msgs"></div>
+      <div class="row">
+        <input id="botInput" placeholder="დაწერე კითხვა..." style="flex:1;margin:0;" />
+        <button type="button" class="btn" id="botSendBtn">გაგზავნა</button>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <button type="button" class="btn sec" id="botClearBtn">გასუფთავება</button>
+        <button type="button" class="btn" id="closeBotBtn">დახურვა</button>
+      </div>
+    </div>
+  </div>
+
   <nav class="nav">
-    <button type="button" id="navMarket" class="active">მარკეტი</button>
-    <button type="button" id="navChat">ჩატი</button>
-    <button type="button" id="navAdmin">ადმინი</button>
+    <button type="button" id="navMarket" class="active">🚗<span>მარკეტი</span></button>
+    <button type="button" id="navChat">💬<span>ჩატი</span></button>
+    <button type="button" id="navAdmin">👑<span>ადმინი</span></button>
   </nav>
 
   <script>
     const DB = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
     const PIN = 'No speed rules777';
     let approved = [], pending = [], chat = [], adminOk = false;
+    let botLang = 'ka';
+    let botHistory = [];
 
-    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const BOT_UI = {
+      ka: {
+        title: '🤖 NSR დახმარების ბოტი',
+        placeholder: 'დაწერე კითხვა...',
+        send: 'გაგზავნა',
+        clear: 'გასუფთავება',
+        close: 'დახურვა',
+        welcome: 'გამარჯობა! მე ვარ NSR MARKET-ის ბოტი. მკითხე გარანტზე, მანქანის დამატებაზე, ადმინებზე ან სვაპებზე. ენის შესაცვლელად მომწერე "english" ან "rusuli".',
+        chips: ['10% გარანტი', 'მანქანის დამატება', 'ადმინები', 'CPM 2 სვაპი']
+      },
+      en: {
+        title: '🤖 NSR Help Bot',
+        placeholder: 'Ask a question...',
+        send: 'Send',
+        clear: 'Clear',
+        close: 'Close',
+        welcome: 'Hello! I am the NSR MARKET assistant. Ask about the 10% guarantee, adding cars, admins, or CPM 2 swaps. Type "qartuli" or "rusuli" to switch language.',
+        chips: ['10% Guarantee', 'Add Car', 'Admins', 'CPM 2 Swaps']
+      },
+      ru: {
+        title: '🤖 Помощник NSR',
+        placeholder: 'Задайте вопрос...',
+        send: 'Отправить',
+        clear: 'Очистить',
+        close: 'Закрыть',
+        welcome: 'Привет! Я бот NSR MARKET. Спроси про гаранта 10%, добавление авто, админов или свапы CPM 2. Напиши "qartuli" или "english" для смены языка.',
+        chips: ['Гарант 10%', 'Добавить авто', 'Админы', 'Свапы CPM 2']
+      }
+    };
 
-    const notify = (t, err = false) => {
-      const el = document.getElementById('msg');
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const toast = (t, err = false) => {
+      const el = document.getElementById('toast');
       el.textContent = t;
       el.style.background = err ? '#dc2626' : '#16a34a';
       el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 2200);
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => { el.style.display = 'none'; }, 2400);
     };
 
     const req = async (path, method = 'GET', body = null) => {
       const opts = { method };
-      if (body !== null) {
-        opts.headers = { 'Content-Type': 'application/json' };
-        opts.body = JSON.stringify(body);
-      }
+      if (body !== null) { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(body); }
       const r = await fetch(${DB}/${path}.json, opts);
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
@@ -130,21 +362,17 @@
     const arr = o => (!o || typeof o !== 'object') ? [] : Object.entries(o).map(([id, v]) => ({ id, ...(v || {}) })).reverse();
 
     async function load() {
+      const pill = document.getElementById('syncPill');
       try {
         const [a, p, c] = await Promise.all([req('approved'), req('pending'), req('chat')]);
-        approved = arr(a);
-        pending = arr(p);
-        chat = arr(c).reverse();
-        const st = document.getElementById('statusTxt');
-        st.textContent = '● LIVE SYNC';
-        st.style.color = '#22c55e';
-        render();
-      } catch (e) {
-        const st = document.getElementById('statusTxt');
-        st.textContent = '● CHECK RULES';
-        st.style.color = '#ef4444';
-        render();
+        approved = arr(a); pending = arr(p); chat = arr(c).reverse();
+        pill.textContent = '● LIVE SYNC';
+        pill.className = 'pill live';
+      } catch {
+        pill.textContent = '● CHECK RULES';
+        pill.className = 'pill err';
       }
+      render();
     }
 
     function showTab(name) {
@@ -158,38 +386,105 @@
     function render() {
       document.getElementById('activeCnt').textContent = String(approved.length);
       document.getElementById('pendingCnt').textContent = String(pending.length);
+      document.getElementById('emptyState').style.display = approved.length ? 'none' : 'block';
 
-      document.getElementById('marketList').innerHTML = approved.length
-        ? approved.map(c => `
-            <div class="box">
-              ${c.photo ? <img class="img" src="${esc(c.photo)}" alt="" /> : `<div class="img">NO PHOTO</div>`}
-              <h4 style="margin:10px 0 4px;">${esc(c.model)}</h4>
-              <div style="color:#94a3b8;font-size:13px;">${esc(c.spec)}</div>
-              <div style="color:#38bdf8;font-weight:700;margin-top:6px;">${esc(c.price)}</div>
-              <div style="color:#94a3b8;font-size:12px;">გამყიდველი: ${esc(c.seller)}</div>
-              ${adminOk ? <button type="button" class="btn del" style="margin-top:8px;padding:6px 10px;" data-del-col="approved" data-del-id="${esc(c.id)}">წაშლა</button> : ''}
-            </div>
-          `).join('')
-        : '<div class="box" style="grid-column:1/-1;text-align:center;color:#94a3b8;">მარკეტი ცარიელია</div>';
+      document.getElementById('marketList').innerHTML = approved.map(c => `
+        <div class="glass car-card">
+          ${c.photo ? <img class="car-img" src="${esc(c.photo)}" alt="" /> : `<div class="car-img">NSR • CPM 2</div>`}
+          <div class="car-body">
+            <b style="font-size:16px;">${esc(c.model)}</b>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px;">${esc(c.spec)}</div>
+            <div style="color:#38bdf8;font-weight:800;margin-top:8px;">${esc(c.price)}</div>
+            <div style="color:var(--muted);font-size:12px;margin-top:3px;">გამყიდველი: ${esc(c.seller)}</div>
+            ${adminOk ? <button type="button" class="btn del" style="margin-top:10px;" data-del-col="approved" data-del-id="${esc(c.id)}">წაშლა</button> : ''}
+          </div>
+        </div>
+      `).join('');
 
       document.getElementById('pendingList').innerHTML = pending.length
         ? pending.map(c => `
-            <div class="row" style="padding:8px 0;border-bottom:1px solid #1e293b;">
-              <div><b>${esc(c.model)}</b> — ${esc(c.price)} (${esc(c.seller)})</div>
+            <div class="row" style="padding:10px 0;border-bottom:1px solid var(--border);">
+              <div><b>${esc(c.model)}</b> — ${esc(c.price)} <span style="color:var(--muted);">(${esc(c.seller)})</span></div>
               <div class="row">
                 <button type="button" class="btn ok" data-approve-id="${esc(c.id)}">დადასტურება</button>
                 <button type="button" class="btn del" data-del-col="pending" data-del-id="${esc(c.id)}">წაშლა</button>
               </div>
             </div>
           `).join('')
-        : '<div style="color:#94a3b8;">Pending ცარიელია</div>';
+        : '<div style="color:var(--muted);">Pending ცარიელია</div>';
 
       document.getElementById('chatBox').innerHTML = chat.length
-        ? chat.map(m => <div><b>${esc(m.user)}</b>: ${esc(m.text)}</div>).join('')
-        : '<div style="color:#94a3b8;">ცარიელია</div>';
+        ? chat.map(m => <div style="background:#090d1a;padding:10px 12px;border-radius:12px;"><b>${esc(m.user)}</b>: ${esc(m.text)}</div>).join('')
+        : '<div style="color:var(--muted);">ჩატი ცარიელია</div>';
+    }
+
+    function setBotLang(lang, announce = false) {
+      botLang = BOT_UI[lang] ? lang : 'ka';
+      const ui = BOT_UI[botLang];
+      document.getElementById('botTitle').textContent = ui.title;
+      document.getElementById('botInput').placeholder = ui.placeholder;
+      document.getElementById('botSendBtn').textContent = ui.send;
+      document.getElementById('botClearBtn').textContent = ui.clear;
+      document.getElementById('closeBotBtn').textContent = ui.close;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === botLang));
+      document.getElementById('botChips').innerHTML = ui.chips.map(ch => <button type="button" class="chip" data-chip="${esc(ch)}">${esc(ch)}</button>).join('');
+      if (!botHistory.length) botHistory.push({ role: 'bot', text: ui.welcome });
+      else if (announce) {
+        const msg = botLang === 'en' ? 'Switched to English.' : botLang === 'ru' ? 'Язык переключён на русский.' : 'გადავედი ქართულზე.';
+        botHistory.push({ role: 'bot', text: msg });
+      }
+      renderBot();
+    }
+
+    function renderBot() {
+      const box = document.getElementById('botMsgs');
+      box.innerHTML = botHistory.map(m => <div class="msg ${m.role}">${esc(m.text)}</div>).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function replyBot(raw) {
+      const q = raw.toLowerCase().trim();
+      if (/\b(english|inglish|ინგლისურ)\b/.test(q)) { setBotLang('en', true); return; }
+      if (/\b(rusuli|russian|русск|რუსულ)\b/.test(q)) { setBotLang('ru', true); return; }
+      if (/\b(qartuli|georgian|ქართულ)\b/.test(q)) { setBotLang('ka', true); return; }
+
+      let ans = '';
+      if (/10|გარანტ|guarantee|гарант/.test(q)) {
+        ans = botLang === 'en' ? 'NSR guarantee fee is 10%. Always deal through approved admins to avoid scams.'
+          : botLang === 'ru' ? 'Комиссия гаранта NSR — 10%. Проводите сделки только через проверенных админов.'
+          : 'NSR გარანტის საკომისიო 10%-ია. სკამერებისგან დასაცავად გარიგება ყოველთვის ადმინით გააკეთე.';
+      } else if (/add|დამატ|pending|авто|მანქან/.test(q)) {
+        ans = botLang === 'en' ? 'Click "+ მანქანის დამატება", fill model, price, seller, and submit to Pending for admin approval.'
+          : botLang === 'ru' ? 'Нажмите "+ მანქანის დამატება", укажите модель, цену и контакт — объявление уйдёт в Pending на проверку.'
+          : 'დააჭირე "+ მანქანის დამატება", შეავსე მოდელი, ფასი და კონტაქტი — განცხადება Pending-ში წავა ადმინის დადასტურებამდე.';
+      } else if (/admin|maln|mikheil|bubu|ადმინ/.test(q)) {
+        ans = botLang === 'en' ? 'Owner: maln777. Admins: mikheil0. and {NSR} bubu.'
+          : botLang === 'ru' ? 'Владелец: maln777. Админы: mikheil0. и {NSR} bubu.'
+          : 'Owner: maln777. ადმინები: mikheil0. და {NSR} bubu.';
+      } else if (/swap|cpm|tuning|სვაპ|свап/.test(q)) {
+        ans = botLang === 'en' ? 'Mention engine swap, HP, body kit, and title status clearly in the listing description.'
+          : botLang === 'ru' ? 'В описании авто чётко укажите свап, ЛС, обвес и статус документов.'
+          : 'განცხადების აღწერაში მიუთითე სვაპი, ცხენის ძალები, ვიზუალი და სტატუსი.';
+      } else {
+        ans = botLang === 'en' ? 'Got it. Ask about 10% guarantee, adding cars, admins, or CPM 2 swaps.'
+          : botLang === 'ru' ? 'Понял. Спроси про гаранта 10%, добавление авто, админов или свапы CPM 2.'
+          : 'გასაგებია. შეგიძლია მკითხო 10% გარანტზე, მანქანის დამატებაზე, ადმინებზე ან CPM 2 სვაპებზე.';
+      }
+      botHistory.push({ role: 'bot', text: ans });
+      renderBot();
     }
 
     document.addEventListener('click', async (ev) => {
+      const langBtn = ev.target.closest('.lang-btn');
+      if (langBtn) return setBotLang(langBtn.dataset.lang, true);
+      const chip = ev.target.closest('[data-chip]');
+      if (chip) {
+        const t = chip.getAttribute('data-chip');
+        botHistory.push({ role: 'user', text: t });
+        renderBot();
+        replyBot(t);
+        return;
+      }
       const appBtn = ev.target.closest('[data-approve-id]');
       if (appBtn) {
         const id = appBtn.getAttribute('data-approve-id');
@@ -198,16 +493,14 @@
         const { id: _, ...data } = item;
         await req('approved', 'POST', data);
         await req('pending/' + id, 'DELETE');
-        notify('დადასტურდა');
+        toast('დადასტურდა');
         load();
         return;
       }
       const delBtn = ev.target.closest('[data-del-col][data-del-id]');
       if (delBtn) {
-        const col = delBtn.getAttribute('data-del-col');
-        const id = delBtn.getAttribute('data-del-id');
-        await req(${col}/${id}, 'DELETE');
-        notify('წაიშალა');
+        await req(${delBtn.getAttribute('data-del-col')}/${delBtn.getAttribute('data-del-id')}, 'DELETE');
+        toast('წაიშალა');
         load();
       }
     });
@@ -219,35 +512,48 @@
       r.readAsDataURL(f);
     });
 
-    const mModel = document.getElementById('mModel');
-    const mPrice = document.getElementById('mPrice');
-    const mSpec = document.getElementById('mSpec');
-    const mSeller = document.getElementById('mSeller');
-    const mPhoto = document.getElementById('mPhoto');
-    const pinInp = document.getElementById('pinInp');
-    const chatName = document.getElementById('chatName');
-    const chatText = document.getElementById('chatText');
+    const addModal = document.getElementById('addModal');
+    const pinModal = document.getElementById('pinModal');
+    const botModal = document.getElementById('botModal');
 
-    document.getElementById('openAddBtn').onclick = () => document.getElementById('addModal').classList.add('open');
-    document.getElementById('closeAddBtn').onclick = () => document.getElementById('addModal').classList.remove('open');
+    document.getElementById('openAddBtn').onclick = () => addModal.classList.add('open');
+    document.getElementById('emptyAddBtn').onclick = () => addModal.classList.add('open');
+    document.getElementById('closeAddBtn').onclick = () => addModal.classList.remove('open');
+
+    document.getElementById('neonBtn').onclick = () => {
+      const on = document.body.classList.toggle('neon-on');
+      document.getElementById('neonBtn').textContent = on ? '🌈 ნეონი: ჩართულია' : '🌈 ნეონი: გამორთულია';
+    };
+
+    const openBot = () => { setBotLang(botLang, false); botModal.classList.add('open'); };
+    document.getElementById('openBotBtn').onclick = openBot;
+    document.getElementById('floatBotBtn').onclick = openBot;
+    document.getElementById('closeBotBtn').onclick = () => botModal.classList.remove('open');
+    document.getElementById('botClearBtn').onclick = () => { botHistory = []; setBotLang(botLang, false); };
+    document.getElementById('botSendBtn').onclick = () => {
+      const inp = document.getElementById('botInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      botHistory.push({ role: 'user', text: v });
+      inp.value = '';
+      renderBot();
+      replyBot(v);
+    };
 
     document.getElementById('saveAddBtn').onclick = async () => {
-      const model = mModel.value.trim();
-      const price = mPrice.value.trim();
-      const spec = mSpec.value.trim();
-      const seller = mSeller.value.trim();
+      const model = mModel.value.trim(), price = mPrice.value.trim(), spec = mSpec.value.trim(), seller = mSeller.value.trim();
       const file = mPhoto.files && mPhoto.files[0];
-      if (!model || !price || !seller) return notify('შეავსე ველები', true);
-      if (file && file.size > 850000) return notify('ფოტო max 850KB', true);
+      if (!model || !price || !seller) return toast('შეავსე ველები', true);
+      if (file && file.size > 850000) return toast('ფოტო max 850KB', true);
       try {
         const photo = await fileToUrl(file);
         await req('pending', 'POST', { model, price, spec, seller, photo });
         mModel.value = mPrice.value = mSpec.value = mSeller.value = mPhoto.value = '';
-        document.getElementById('addModal').classList.remove('open');
-        notify('გაიგზავნა Pending-ში');
+        addModal.classList.remove('open');
+        toast('გაიგზავნა Pending-ში');
         load();
-      } catch (e) {
-        notify('ვერ გაიგზავნა (Rules)', true);
+      } catch {
+        toast('ვერ გაიგზავნა (Rules)', true);
       }
     };
 
@@ -256,23 +562,23 @@
     document.getElementById('navAdmin').onclick = () => {
       if (adminOk) return showTab('admin');
       pinInp.value = '';
-      document.getElementById('pinModal').classList.add('open');
+      pinModal.classList.add('open');
     };
-    document.getElementById('closePinBtn').onclick = () => document.getElementById('pinModal').classList.remove('open');
+    document.getElementById('closePinBtn').onclick = () => pinModal.classList.remove('open');
     document.getElementById('okPinBtn').onclick = () => {
       if (pinInp.value.trim() === PIN) {
         adminOk = true;
-        document.getElementById('pinModal').classList.remove('open');
+        pinModal.classList.remove('open');
         showTab('admin');
-        notify('ადმინი გაიხსნა');
+        toast('ადმინი გაიხსნა');
       } else {
-        notify('არასწორი კოდი', true);
+        toast('არასწორი კოდი', true);
       }
     };
     document.getElementById('logoutBtn').onclick = () => { adminOk = false; showTab('market'); };
     document.getElementById('clearAllBtn').onclick = async () => {
       await Promise.all([req('approved', 'DELETE'), req('pending', 'DELETE')]);
-      notify('გასუფთავდა');
+      toast('გასუფთავდა');
       load();
     };
     document.getElementById('sendChatBtn').onclick = async () => {
