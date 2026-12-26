@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NSR MARKET" />
   <title>NSR MARKET — CPM 2 • 2027</title>
+  <link id="pwaManifest" rel="manifest" href="" />
   <style>
     :root {
       --bg: #05070e;
@@ -142,6 +147,38 @@
     .btn-primary { width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #ff5733, #e11d48, #9333ea); }
     .btn-primary:active { transform: scale(0.985); }
 
+    /* NEW: FEATURE BANNERS (Ad Banner, Deal of the Day, Meetup Board) */
+    .feat-banner { padding: 15px 18px; border-radius: var(--radius-md); border: 1px solid var(--border); display: none; }
+    .feat-banner.show { display: block; }
+    .ad-purple { background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(15,23,42,0.94)); border-color: rgba(168,85,247,0.75); box-shadow: 0 0 18px rgba(168,85,247,0.3); }
+    .ad-gold   { background: linear-gradient(135deg, rgba(250,204,21,0.24), rgba(20,16,8,0.94)); border-color: rgba(250,204,21,0.75); box-shadow: 0 0 18px rgba(250,204,21,0.28); }
+    .ad-green  { background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(8,24,18,0.94)); border-color: rgba(16,185,129,0.75); box-shadow: 0 0 18px rgba(16,185,129,0.28); }
+
+    .deal-gold  { background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(15,15,26,0.96)); border: 2px solid #facc15; box-shadow: 0 0 24px rgba(250,204,21,0.32); }
+    .deal-fire  { background: linear-gradient(135deg, rgba(225,29,72,0.24), rgba(22,8,16,0.96)); border: 2px solid #fb7185; box-shadow: 0 0 24px rgba(225,29,72,0.34); }
+    .deal-cyber { background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(8,18,36,0.96)); border: 2px solid #38bdf8; box-shadow: 0 0 24px rgba(56,189,248,0.32); }
+
+    .deal-inner { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+    .deal-img { width: 160px; height: 105px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); }
+    .meetup-box { background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(15,23,42,0.94)); border: 1px solid rgba(56,189,248,0.55); }
+    .meetup-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: #7dd3fc; font-weight: 700; margin-top: 6px; }
+
+    /* NEW: PRICE RATING */
+    .rating-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .rate-btn { border: 1px solid rgba(255,255,255,0.16); background: rgba(15,23,42,0.85); color: #f8fafc; border-radius: 11px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; }
+    .rate-btn:hover { border-color: #38bdf8; background: rgba(56,189,248,0.16); }
+
+    /* NEW: ADMIN ANALYTICS */
+    .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 600px) { .analytics-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ana-card { background: rgba(9,13,26,0.85); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 10px; text-align: center; }
+    .ana-num { font-size: 18px; font-weight: 900; color: #38bdf8; }
+    .ana-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* NEW: NOTIFICATION DOT */
+    .notif-dot { position: absolute; top: 4px; right: 18%; background: #e11d48; color: #fff; font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(225,29,72,0.9); }
+    .notif-dot.show { display: flex; }
+
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-card { padding: 12px 14px; border-radius: var(--radius-md); }
     .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
@@ -167,7 +204,6 @@
     .info-title { font-size: 14px; font-weight: 800; color: #fff; }
     .info-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* SEARCH & FILTER BAR (#1 & #4) */
     .filter-bar { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .filter-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 640px) { .filter-row { grid-template-columns: repeat(4, 1fr); } }
@@ -192,16 +228,8 @@
     .car-photo-placeholder { width: 100%; height: 180px; background: #080c17; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
     .car-photo-placeholder span { font-size: 30px; }
 
-    .fav-btn {
-      position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.22); background: rgba(5, 7, 14, 0.72); backdrop-filter: blur(6px);
-      font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .view-badge {
-      position: absolute; bottom: 10px; left: 10px; padding: 3px 9px; border-radius: 999px;
-      background: rgba(5, 7, 14, 0.78); border: 1px solid rgba(255,255,255,0.18);
-      font-size: 11px; font-weight: 800; color: #e2e8f0;
-    }
+    .fav-btn { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(5, 7, 14, 0.72); backdrop-filter: blur(6px); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .view-badge { position: absolute; bottom: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(5, 7, 14, 0.78); border: 1px solid rgba(255,255,255,0.18); font-size: 11px; font-weight: 800; color: #e2e8f0; }
 
     .car-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .car-model  { font-size: 16px; font-weight: 900; color: #fff; }
@@ -216,26 +244,17 @@
     .btn-ok  { background: #16a34a; }
     .btn-del { background: #dc2626; }
     .btn-sky { background: linear-gradient(90deg, #0ea5e9, #4f46e5); }
+    .btn-gold { background: linear-gradient(90deg, #f59e0b, #eab308); color: #05070e; }
     .btn-full { width: 100%; margin-top: 8px; }
     .card-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 
-    /* COMMISSION CALCULATOR (#9) */
-    .calc-box {
-      margin-top: 6px; padding: 9px 12px; border-radius: 11px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 12px; color: #a7f3d0; font-weight: 700; display: none;
-    }
+    .calc-box { margin-top: 6px; padding: 9px 12px; border-radius: 11px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 12px; color: #a7f3d0; font-weight: 700; display: none; }
     .calc-box.show { display: block; }
 
-    /* CHAT & PRIVATE DM (#6) */
     .panel { padding: 16px; }
     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .chat-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .dm-thread-item {
-      padding: 11px 13px; border-radius: 14px; background: rgba(9, 13, 26, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.28); cursor: pointer; margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .dm-thread-item { padding: 11px 13px; border-radius: 14px; background: rgba(9, 13, 26, 0.88); border: 1px solid rgba(56, 189, 248, 0.28); cursor: pointer; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .dm-thread-item:hover { border-color: #38bdf8; }
 
     .chat-box { height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding-right: 4px; }
@@ -265,7 +284,6 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 
-    /* CAR DETAIL MODAL */
     .detail-hero-img { width: 100%; height: 210px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; background: #070a12; display: block; }
     .detail-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #0b1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
     .detail-top-label { font-size: 11.5px; color: var(--muted); }
@@ -319,7 +337,7 @@
     .float-guard { position: fixed; right: 16px; bottom: 152px; width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, #059669, #0f766e); color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
 
     .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; background: rgba(11, 16, 32, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; z-index: 900; }
-    .nav-btn { background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 13px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .nav-btn { position: relative; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 13px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .nav-btn span.ico { font-size: 17px; line-height: 1; }
     .nav-btn.active { background: rgba(255, 87, 51, 0.2); border-color: rgba(255, 87, 51, 0.45); color: #ff9b85; }
 
@@ -386,6 +404,7 @@
             <span class="pill">CPM 2</span>
             <span class="pill pill-live">● FIREBASE LIVE</span>
             <button type="button" id="neonToggleBtn" class="pill pill-neon">🌈 ნეონი: XL</button>
+            <button type="button" id="pwaInstallBtn" class="pill pill-auth" style="display:none;">📱 აპლიკაციად</button>
             <button type="button" id="authStatusBtn" class="pill pill-auth">🔐 რეგისტრაცია</button>
           </div>
           <p class="owner-line">Owner: <strong>maln777</strong> • Admins: <strong>mikheil0.</strong>, <strong>{NSR} bubu</strong></p>
@@ -403,6 +422,48 @@
     </section>
 
     <main id="tab-market" class="container" style="padding:0;">
+
+      <!-- NEW: SPONSOR / AD BANNER (Admin Only Managed) -->
+      <section id="adBannerDisplay" class="feat-banner ad-purple">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div>
+            <span class="pill pill-live" style="margin-bottom:5px;">📢 სპონსორი / ბანერი</span>
+            <div id="adBannerText" style="font-size:14.5px;font-weight:800;color:#fff;"></div>
+          </div>
+          <a id="adBannerLink" href="#" target="_blank" class="btn btn-sky" style="text-decoration:none;">გადასვლა →</a>
+        </div>
+      </section>
+
+      <!-- NEW: DEAL OF THE DAY (Admin Only Managed) -->
+      <section id="dealDisplay" class="feat-banner deal-gold">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="pill" style="background:rgba(250,204,21,0.2);color:#fde047;border-color:#facc15;">🔥 დღის საუკეთესო შეთავაზება</span>
+          <span id="dealTag" style="font-size:12px;font-weight:800;color:#fde047;"></span>
+        </div>
+        <div class="deal-inner">
+          <img id="dealImg" class="deal-img" src="" alt="Deal Car" />
+          <div style="flex:1;min-width:190px;">
+            <div id="dealTitle" style="font-size:17px;font-weight:900;color:#fff;"></div>
+            <div id="dealPrice" style="font-size:19px;font-weight:900;color:#38bdf8;margin:4px 0;"></div>
+            <div id="dealSpec" style="font-size:12px;color:#cbd5e1;margin-bottom:8px;"></div>
+            <button type="button" id="dealViewBtn" class="btn btn-gold">🔍 დეტალურად ნახვა</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW: MEETUP / EVENT BOARD (Admin Only Managed) -->
+      <section id="meetupDisplay" class="feat-banner meetup-box">
+        <div>
+          <span class="pill pill-auth" style="margin-bottom:5px;">🎮 NSR ივენთი / შეკრება</span>
+          <div id="meetupTitle" style="font-size:16px;font-weight:900;color:#fff;"></div>
+          <div class="meetup-meta">
+            <span id="meetupDate"></span>
+            <span id="meetupMap"></span>
+            <span id="meetupServer"></span>
+          </div>
+        </div>
+      </section>
+
       <section class="glass neon-card banner">
         <span class="tag-fire">✨ 2027-წელს გილოცავთ! • საქართველოს #1 ავტო-ბაზარი 🎄</span>
         <h2>იყიდე და გაყიდე CPM 2-ის მანქანები 100% გარანტიით</h2>
@@ -506,6 +567,81 @@
           </div>
         </div>
       </div>
+
+      <!-- NEW: ADMIN ANALYTICS MINI-BOX -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#38bdf8;">📊 ადმინის სტატისტიკა (Analytics)</h4>
+        <div class="analytics-grid">
+          <div class="ana-card"><div class="ana-num" id="anaViews">0</div><div class="ana-lbl">სულ ნახვა</div></div>
+          <div class="ana-card"><div class="ana-num" id="anaCars">0</div><div class="ana-lbl">აქტიური</div></div>
+          <div class="ana-card"><div class="ana-num" id="anaDms">0</div><div class="ana-lbl">DM ჩატები</div></div>
+          <div class="ana-card"><div class="ana-num" id="anaTop" style="font-size:12.5px;color:#fde047;">—</div><div class="ana-lbl">პოპულარული</div></div>
+        </div>
+      </div>
+
+      <!-- NEW: DEAL OF THE DAY MANAGER -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fde047;">🔥 დღის საუკეთესო შეთავაზება (Deal of the Day)</h4>
+        <div class="field">
+          <label class="field-label">აირჩიე მანქანა</label>
+          <select id="admDealCar"></select>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field-label">დიზაინის სტილი</label>
+            <select id="admDealTheme">
+              <option value="deal-gold">Gold VIP (ოქროსფერი)</option>
+              <option value="deal-fire">Fire Red (ცეცხლოვანი)</option>
+              <option value="deal-cyber">Cyber Cyan (ნეონ-ცისფერი)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">მოკლე წარწერა</label>
+            <input id="admDealTag" type="text" placeholder="მაგ: ფასდაკლება დღეს!" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="saveDealBtn" class="btn btn-gold">შენახვა & ჩართვა</button>
+          <button type="button" id="clearDealBtn" class="btn btn-del">გამორთვა</button>
+        </div>
+      </div>
+
+      <!-- NEW: MEETUP BOARD MANAGER -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#7dd3fc;">🎮 ივენთების / შეკრებების ბანერი (Meetup Board)</h4>
+        <div class="field"><label class="field-label">ივენთის სათაური</label><input id="admMeetTitle" type="text" placeholder="მაგ: ღამის დრიფტ-შეკრება!" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">თარიღი & დრო</label><input id="admMeetDate" type="text" placeholder="მაგ: შაბათი, 22:00" /></div>
+          <div class="field"><label class="field-label">რუკა</label><input id="admMeetMap" type="text" placeholder="მაგ: City 1 / Mountain" /></div>
+        </div>
+        <div class="field"><label class="field-label">სერვერის ID</label><input id="admMeetServer" type="text" placeholder="მაგ: ID: NSR-777" /></div>
+        <div class="grid-2">
+          <button type="button" id="saveMeetBtn" class="btn btn-sky">გამოცხადება</button>
+          <button type="button" id="clearMeetBtn" class="btn btn-del">წაშლა</button>
+        </div>
+      </div>
+
+      <!-- NEW: SPONSOR / AD BANNER MANAGER -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#d8b4fe;">🏎️ სპონსორის / ბანერის მართვა (Ad Banner)</h4>
+        <div class="field"><label class="field-label">ბანერის ტექსტი</label><input id="admAdText" type="text" placeholder="მაგ: შემოგვიერთდით NSR Discord სერვერზე!" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">ლინკი (URL)</label><input id="admAdLink" type="text" placeholder="https://discord.gg/..." /></div>
+          <div class="field">
+            <label class="field-label">დიზაინის ვარიანტი</label>
+            <select id="admAdTheme">
+              <option value="ad-purple">Neon Purple (იისფერი)</option>
+              <option value="ad-gold">Gold VIP (ოქროსფერი)</option>
+              <option value="ad-green">Emerald Green (მწვანე)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <button type="button" id="saveAdBtn" class="btn btn-ok">ბანერის ჩართვა</button>
+          <button type="button" id="clearAdBtn" class="btn btn-del">გამორთვა</button>
+        </div>
+      </div>
+
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#e2e8f0;">Pending მოდერაცია</h4>
         <div id="pendingList"></div>
@@ -519,7 +655,7 @@
 
   <nav class="bottom-nav">
     <button type="button" id="navMarket" class="nav-btn active"><span class="ico">🚗</span><span>მარკეტი</span></button>
-    <button type="button" id="navChat" class="nav-btn"><span class="ico">💬</span><span>ჩატი</span></button>
+    <button type="button" id="navChat" class="nav-btn"><span class="ico">💬</span><span>ჩატი</span><span id="chatNotifDot" class="notif-dot">0</span></button>
     <button type="button" id="navAdmin" class="nav-btn"><span class="ico">👑</span><span>ადმინი</span></button>
   </nav>
 
@@ -725,7 +861,8 @@
         neon: 'nsr_market_neon_v3',
         user: 'nsr_market_user_v1',
         favs: 'nsr_market_favs_v1',
-        dms: 'nsr_market_dms_v1'
+        dms: 'nsr_market_dms_v1',
+        config: 'nsr_market_config_v1'
       };
 
       const $ = (id) => document.getElementById(id);
@@ -737,12 +874,58 @@
       const parsePriceNum = (str) => { const n = Number(String(str || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
       const sanitizeKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
 
+      /* NEW: PWA Manifest (Add to Home Screen) */
+      try {
+        const manifest = {
+          name: 'NSR MARKET — CPM 2',
+          short_name: 'NSR MARKET',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#05070e',
+          theme_color: '#05070e',
+          icons: [{
+            src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='%2305070e'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif' font-weight='900' font-size='64'>NSR</text></svg>",
+            sizes: '192x192', type: 'image/svg+xml'
+          }]
+        };
+        $('pwaManifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+      } catch {}
+
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); deferredPrompt = e;
+        $('pwaInstallBtn').style.display = 'inline-flex';
+      });
+      $('pwaInstallBtn').addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          $('pwaInstallBtn').style.display = 'none';
+        }
+      });
+
+      /* NEW: Sound Notification */
+      const playNotifSound = () => {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.25);
+        } catch {}
+      };
+
       const fbGet = async (node, fallback) => {
         try {
           const res = await fetch(DB_URL + '/' + node + '.json', { cache: 'no-store' });
           if (!res.ok) return fallback;
           const data = await res.json();
-          if (node === 'private_dms') return data && typeof data === 'object' ? data : {};
+          if (node === 'private_dms' || node === 'site_config') return data && typeof data === 'object' ? data : {};
           return data == null ? [] : normalizeList(data);
         } catch { return fallback; }
       };
@@ -763,6 +946,7 @@
       let chat = readLS(KEYS.chat, []);
       let dms = readLS(KEYS.dms, {});
       let favs = readLS(KEYS.favs, []);
+      let siteConfig = readLS(KEYS.config, {});
       let verifiedUser = readLS(KEYS.user, null);
       let adminOk = false;
       let pendingOtp = '';
@@ -774,12 +958,23 @@
       let favOnly = false;
       let activeDmKey = '';
       let activeDmMeta = { peerEmail: '', carTitle: '' };
+      let currentTab = 'market';
+      let lastChatCount = chat.length;
+      let lastApprovedCount = approved.length;
+      let unreadCount = 0;
 
       if (!Array.isArray(approved)) approved = [];
       if (!Array.isArray(pending)) pending = [];
       if (!Array.isArray(chat)) chat = [];
       if (!Array.isArray(favs)) favs = [];
       if (!dms || typeof dms !== 'object') dms = {};
+      if (!siteConfig || typeof siteConfig !== 'object') siteConfig = {};
+
+      const updateNotifDot = () => {
+        const dot = $('chatNotifDot');
+        if (unreadCount > 0) { dot.textContent = String(unreadCount); dot.classList.add('show'); }
+        else dot.classList.remove('show');
+      };
 
       const toast = (msg, isErr = false) => {
         const el = $('toast'); el.textContent = msg; el.style.background = isErr ? '#dc2626' : '#16a34a';
@@ -788,6 +983,8 @@
       const setModal = (id, open) => { const el = $(id); if (el) el.classList.toggle('open', open); };
 
       const showTab = (tab) => {
+        currentTab = tab;
+        if (tab === 'chat') { unreadCount = 0; updateNotifDot(); }
         ['market', 'chat', 'admin'].forEach((name) => {
           $('tab-' + name).classList.toggle('hidden', name !== tab);
           $('nav' + name.charAt(0).toUpperCase() + name.slice(1)).classList.toggle('active', name === tab);
@@ -867,6 +1064,42 @@
         }
       });
 
+      /* NEW: Render Admin-Managed Banners */
+      const renderSiteBanners = () => {
+        // Ad Banner
+        const adBox = $('adBannerDisplay');
+        if (siteConfig.ad && siteConfig.ad.text) {
+          adBox.className = 'feat-banner show ' + (siteConfig.ad.theme || 'ad-purple');
+          $('adBannerText').textContent = siteConfig.ad.text;
+          const link = $('adBannerLink');
+          link.href = siteConfig.ad.link || '#';
+          link.style.display = siteConfig.ad.link ? 'inline-flex' : 'none';
+        } else adBox.className = 'feat-banner';
+
+        // Deal of the Day
+        const dealBox = $('dealDisplay');
+        const dealCar = siteConfig.deal ? approved.find((c) => c.id === siteConfig.deal.carId) : null;
+        if (dealCar) {
+          dealBox.className = 'feat-banner show ' + (siteConfig.deal.theme || 'deal-gold');
+          $('dealTag').textContent = siteConfig.deal.tag || '';
+          $('dealImg').src = dealCar.photo || 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="%230b1120"/><text x="50%25" y="52%25" dominant-baseline="middle" text-anchor="middle" fill="%2338bdf8" font-family="Arial" font-weight="900" font-size="24">NSR CAR</text></svg>';
+          $('dealTitle').textContent = (dealCar.brand ? dealCar.brand + ' ' : '') + (dealCar.model || '') + (dealCar.year ? ' (' + dealCar.year + ')' : '');
+          $('dealPrice').textContent = dealCar.price || '';
+          $('dealSpec').textContent = [dealCar.engine, dealCar.gearbox, dealCar.mileage].filter(Boolean).join(' • ');
+          $('dealViewBtn').onclick = () => openCarDetail(dealCar, true);
+        } else dealBox.className = 'feat-banner';
+
+        // Meetup Board
+        const mBox = $('meetupDisplay');
+        if (siteConfig.meetup && siteConfig.meetup.title) {
+          mBox.classList.add('show');
+          $('meetupTitle').textContent = siteConfig.meetup.title;
+          $('meetupDate').textContent = siteConfig.meetup.date ? '📅 ' + siteConfig.meetup.date : '';
+          $('meetupMap').textContent = siteConfig.meetup.map ? '🗺️ ' + siteConfig.meetup.map : '';
+          $('meetupServer').textContent = siteConfig.meetup.server ? '🔑 ' + siteConfig.meetup.server : '';
+        } else mBox.classList.remove('show');
+      };
+
       /* #6: Private DM Helpers */
       const makeDmKey = (emailA, emailB, carId) => {
         const pair = [sanitizeKey(emailA), sanitizeKey(emailB)].sort().join('__');
@@ -938,6 +1171,7 @@
         $('dmInput').value = '';
         renderDmMessages();
         renderDmInbox();
+        playNotifSound();
         await fbPut('private_dms/' + activeDmKey, dms[activeDmKey]);
       });
 
@@ -976,8 +1210,9 @@
         renderDmInbox();
       });
 
-      /* Car Detail Modal + #11 View Counter */
+      /* Car Detail Modal + View Counter + NEW: Price Rating */
       const openCarDetail = async (car, countView = false) => {
+        if (!car.ratings) car.ratings = { good: 0, fair: 0, high: 0 };
         if (countView) {
           car.views = Number(car.views || 0) + 1;
           writeLS(KEYS.approved, approved);
@@ -1002,6 +1237,14 @@
             '<div><div class="detail-top-label">საწვავის ტიპი</div><div class="detail-top-val">' + esc(car.fuel || '—') + '</div></div>' +
           '</div>' +
           '<div class="detail-desc-box"><h4>დეტალური აღწერა</h4><p>' + esc(car.spec || 'აღწერა არ არის') + '</p></div>' +
+          '<div style="margin-bottom:14px;">' +
+            '<div style="font-size:12px;color:var(--muted);font-weight:700;">📊 შეაფასე ფასი:</div>' +
+            '<div class="rating-bar">' +
+              '<button type="button" class="rate-btn" data-rate-car="' + esc(car.id) + '" data-rate-type="good">🔥 მაგარი (<span id="rGoodVal">' + Number(car.ratings.good || 0) + '</span>)</button>' +
+              '<button type="button" class="rate-btn" data-rate-car="' + esc(car.id) + '" data-rate-type="fair">⚖️ ნორმალური (<span id="rFairVal">' + Number(car.ratings.fair || 0) + '</span>)</button>' +
+              '<button type="button" class="rate-btn" data-rate-car="' + esc(car.id) + '" data-rate-type="high">💸 ძვირია (<span id="rHighVal">' + Number(car.ratings.high || 0) + '</span>)</button>' +
+            '</div>' +
+          '</div>' +
           '<div class="spec-table-box"><h4>ძირითადი პარამეტრები</h4>' +
             row('მწარმოებელი', car.brand) + row('მოდელი', car.model) + row('წელი', car.year) + row('კატეგორია', car.category) +
             row('გარბენი', car.mileage) + row('საწვავის ტიპი', car.fuel) + row('ძრავის მოცულობა', car.engine) + row('ცილინდრები', car.cylinders) +
@@ -1029,10 +1272,25 @@
         render();
       });
 
+      const refreshAdminPanel = () => {
+        const totalViews = approved.reduce((sum, c) => sum + Number(c.views || 0), 0);
+        const topCar = [...approved].sort((a, b) => Number(b.views || 0) - Number(a.views || 0))[0];
+        $('anaViews').textContent = String(totalViews);
+        $('anaCars').textContent = String(approved.length);
+        $('anaDms').textContent = String(Object.keys(dms).length);
+        $('anaTop').textContent = topCar ? ((topCar.brand || '') + ' ' + (topCar.model || '')).trim() : '—';
+
+        $('admDealCar').innerHTML = approved.length
+          ? approved.map((c) => '<option value="' + esc(c.id) + '">' + esc((c.brand || '') + ' ' + (c.model || '') + ' — ' + c.price) + '</option>').join('')
+          : '<option value="">ჯერ აქტიური მანქანა არ არის</option>';
+      };
+
       const render = () => {
         $('activeCnt').textContent = String(approved.length);
         $('pendingCnt').textContent = String(pending.length);
         $('favCnt').textContent = String(favs.length);
+        renderSiteBanners();
+        refreshAdminPanel();
 
         const q = $('searchInp').value.trim().toLowerCase();
         const fFuel = $('filterFuel').value;
@@ -1134,19 +1392,103 @@
         if (isSyncing) return;
         isSyncing = true;
         try {
-          const [remoteApproved, remotePending, remoteChat, remoteDms] = await Promise.all([
+          const [remoteApproved, remotePending, remoteChat, remoteDms, remoteCfg] = await Promise.all([
             fbGet('cars_approved', approved),
             fbGet('cars_pending', pending),
             fbGet('chat_messages', chat),
-            fbGet('private_dms', dms)
+            fbGet('private_dms', dms),
+            fbGet('site_config', siteConfig)
           ]);
-          approved = remoteApproved; pending = remotePending; chat = remoteChat; dms = remoteDms || {};
-          writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending); writeLS(KEYS.chat, chat); writeLS(KEYS.dms, dms);
-          if (forceRender) render(); else render();
+
+          if (remoteChat.length > lastChatCount && currentTab !== 'chat') {
+            unreadCount += (remoteChat.length - lastChatCount);
+            updateNotifDot();
+            playNotifSound();
+          }
+          if (remoteApproved.length > lastApprovedCount && lastApprovedCount > 0) {
+            playNotifSound();
+            toast('🚗 ახალი მანქანა დაემატა მარკეტში!');
+          }
+          lastChatCount = remoteChat.length;
+          lastApprovedCount = remoteApproved.length;
+
+          approved = remoteApproved; pending = remotePending; chat = remoteChat; dms = remoteDms || {}; siteConfig = remoteCfg || {};
+          writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending); writeLS(KEYS.chat, chat); writeLS(KEYS.dms, dms); writeLS(KEYS.config, siteConfig);
+          render();
         } finally { isSyncing = false; }
       };
 
+      /* NEW: Admin Save Handlers (Deal, Meetup, Ad Banner) */
+      $('saveDealBtn').addEventListener('click', async () => {
+        const carId = $('admDealCar').value;
+        if (!carId) { toast('ჯერ აირჩიე მანქანა!', true); return; }
+        siteConfig.deal = { carId, theme: $('admDealTheme').value, tag: $('admDealTag').value.trim() };
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('🔥 დღის შეთავაზება ჩართულია!');
+      });
+      $('clearDealBtn').addEventListener('click', async () => {
+        siteConfig.deal = null;
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('გამორთულია');
+      });
+
+      $('saveMeetBtn').addEventListener('click', async () => {
+        const title = $('admMeetTitle').value.trim();
+        if (!title) { toast('ჩაწერე ივენთის სათაური!', true); return; }
+        siteConfig.meetup = { title, date: $('admMeetDate').value.trim(), map: $('admMeetMap').value.trim(), server: $('admMeetServer').value.trim() };
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('🎮 ივენთი გამოცხადდა!');
+      });
+      $('clearMeetBtn').addEventListener('click', async () => {
+        siteConfig.meetup = null;
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('ივენთი წაიშალა');
+      });
+
+      $('saveAdBtn').addEventListener('click', async () => {
+        const text = $('admAdText').value.trim();
+        if (!text) { toast('ჩაწერე ბანერის ტექსტი!', true); return; }
+        siteConfig.ad = { text, link: $('admAdLink').value.trim(), theme: $('admAdTheme').value };
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('📢 სპონსორის ბანერი ჩართულია!');
+      });
+      $('clearAdBtn').addEventListener('click', async () => {
+        siteConfig.ad = null;
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('ბანერი გამორთულია');
+      });
+
       document.addEventListener('click', async (ev) => {
+        const rateBtn = ev.target.closest('[data-rate-car][data-rate-type]');
+        if (rateBtn) {
+          const cid = rateBtn.getAttribute('data-rate-car');
+          const rType = rateBtn.getAttribute('data-rate-type');
+          const car = approved.find((x) => x.id === cid);
+          if (car) {
+            if (!car.ratings) car.ratings = { good: 0, fair: 0, high: 0 };
+            car.ratings[rType] = Number(car.ratings[rType] || 0) + 1;
+            if ($('rGoodVal')) $('rGoodVal').textContent = String(car.ratings.good || 0);
+            if ($('rFairVal')) $('rFairVal').textContent = String(car.ratings.fair || 0);
+            if ($('rHighVal')) $('rHighVal').textContent = String(car.ratings.high || 0);
+            writeLS(KEYS.approved, approved);
+            await fbPut('cars_approved', approved);
+            toast('მადლობა შეფასებისთვის!');
+          }
+          return;
+        }
+
         if (ev.target.closest('[data-open-add]')) {
           if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
           setModal('addModal', true); return;
@@ -1262,6 +1604,7 @@
           seller: carData.seller + ' (' + verifiedUser.gmail + ')',
           photo,
           views: 0,
+          ratings: { good: 0, fair: 0, high: 0 },
           aiFlag: ai.safe ? '' : ai.risks.join(', ')
         };
 
@@ -1298,6 +1641,7 @@
         chat.push({ id: 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000), user: $('chatName').value.trim() || verifiedUser.gmail.split('@')[0], text, time: nowTime() });
         if (chat.length > 200) chat = chat.slice(-200);
         writeLS(KEYS.chat, chat); $('chatText').value = ''; render();
+        playNotifSound();
         const ok = await fbPut('chat_messages', chat); if (!ok) toast('ჩატი ვერ აიტვირთა ბაზაში', true);
       });
 
