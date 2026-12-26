@@ -10,9 +10,9 @@
        ========================================================================= */
     :root {
       --bg: #05070e;
-      --bg-elevated: rgba(13, 18, 34, 0.88);
+      --bg-elevated: rgba(13, 18, 34, 0.86);
       --bg-solid: #0d1222;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent-1: #ff5733;
@@ -36,42 +36,112 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 87, 51, 0.22), transparent 44%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.24), transparent 48%),
-        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.18), transparent 48%);
+        radial-gradient(circle at 12% 8%, rgba(255, 87, 51, 0.25), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.22), transparent 48%);
       color: var(--text);
       min-height: 100vh;
       padding: 14px 12px 108px;
       overflow-x: hidden;
+      position: relative;
     }
+
+    /* =========================================================================
+       NEW YEAR 2027 CSS FIREWORKS & SPARKLES (Non-blocking, zero lag)
+       ========================================================================= */
+    .fw-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .fw {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fwBurst 4.2s ease-out infinite;
+    }
+
+    .fw-1 { left: 14%; top: 18%; animation-delay: 0s;   color: #fbbf24; }
+    .fw-2 { left: 82%; top: 22%; animation-delay: 1.4s; color: #38bdf8; }
+    .fw-3 { left: 50%; top: 12%; animation-delay: 2.6s; color: #ec4899; }
+    .fw-4 { left: 22%; top: 58%; animation-delay: 1.9s; color: #10b981; }
+    .fw-5 { left: 78%; top: 62%; animation-delay: 3.1s; color: #a855f7; }
+
+    @keyframes fwBurst {
+      0% {
+        transform: scale(0.2);
+        opacity: 0;
+        box-shadow: 0 0 0 0 currentColor;
+      }
+      18% {
+        opacity: 0.9;
+      }
+      70% {
+        opacity: 0.55;
+        transform: scale(1);
+        box-shadow:
+          0 -56px 0 0 currentColor,
+          40px -40px 0 0 currentColor,
+          56px 0 0 0 currentColor,
+          40px 40px 0 0 currentColor,
+          0 56px 0 0 currentColor,
+          -40px 40px 0 0 currentColor,
+          -56px 0 0 0 currentColor,
+          -40px -40px 0 0 currentColor,
+          20px -30px 0 0 #fff,
+          -20px 30px 0 0 #fff;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.25);
+        box-shadow:
+          0 -74px 0 -2px currentColor,
+          52px -52px 0 -2px currentColor,
+          74px 0 0 -2px currentColor,
+          52px 52px 0 -2px currentColor,
+          0 74px 0 -2px currentColor,
+          -52px 52px 0 -2px currentColor,
+          -74px 0 0 -2px currentColor,
+          -52px -52px 0 -2px currentColor,
+          26px -38px 0 -2px #fff,
+          -26px 38px 0 -2px #fff;
+      }
+    }
+
+    body:not(.neon-on) .fw-layer { display: none; }
 
     /* =========================================================================
        ENHANCED NON-BLOCKING RGB / NEON GLOW (box-shadow only — never blocks clicks)
        ========================================================================= */
     @keyframes neonGlow {
-      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.9), 0 0 26px rgba(255, 42, 133, 0.36), 0 10px 34px rgba(168, 85, 247, 0.24); }
-      25%  { box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.95), 0 0 30px rgba(168, 85, 247, 0.42), 0 10px 34px rgba(6, 182, 212, 0.26); }
-      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.95), 0 0 30px rgba(6, 182, 212, 0.42), 0 10px 34px rgba(34, 197, 94, 0.24); }
-      75%  { box-shadow: 0 0 0 1px rgba(255, 87, 51, 0.95), 0 0 28px rgba(255, 87, 51, 0.38), 0 10px 34px rgba(255, 42, 133, 0.26); }
-      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.9), 0 0 26px rgba(255, 42, 133, 0.36), 0 10px 34px rgba(168, 85, 247, 0.24); }
+      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.95), 0 0 28px rgba(255, 42, 133, 0.42), 0 10px 36px rgba(168, 85, 247, 0.28); }
+      25%  { box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.95), 0 0 32px rgba(168, 85, 247, 0.46), 0 10px 36px rgba(6, 182, 212, 0.30); }
+      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.95), 0 0 32px rgba(6, 182, 212, 0.46), 0 10px 36px rgba(34, 197, 94, 0.28); }
+      75%  { box-shadow: 0 0 0 1px rgba(255, 87, 51, 0.95), 0 0 30px rgba(255, 87, 51, 0.42), 0 10px 36px rgba(255, 42, 133, 0.30); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.95), 0 0 28px rgba(255, 42, 133, 0.42), 0 10px 36px rgba(168, 85, 247, 0.28); }
     }
 
     @keyframes neonGlowSoft {
-      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.65), 0 0 18px rgba(255, 42, 133, 0.24); }
-      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.72), 0 0 22px rgba(6, 182, 212, 0.28); }
-      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.65), 0 0 18px rgba(255, 42, 133, 0.24); }
+      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.72), 0 0 20px rgba(255, 42, 133, 0.28); }
+      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.78), 0 0 24px rgba(6, 182, 212, 0.32); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.72), 0 0 20px rgba(255, 42, 133, 0.28); }
     }
 
     @keyframes neonBtnPulse {
-      0%   { box-shadow: 0 0 18px rgba(255, 87, 51, 0.62), 0 0 0 1px rgba(255, 87, 51, 0.75); }
-      50%  { box-shadow: 0 0 28px rgba(6, 182, 212, 0.72), 0 0 0 1px rgba(168, 85, 247, 0.85); }
-      100% { box-shadow: 0 0 18px rgba(255, 87, 51, 0.62), 0 0 0 1px rgba(255, 87, 51, 0.75); }
+      0%   { box-shadow: 0 0 22px rgba(255, 87, 51, 0.72), 0 0 0 1px rgba(255, 87, 51, 0.85); }
+      50%  { box-shadow: 0 0 32px rgba(6, 182, 212, 0.82), 0 0 0 1px rgba(168, 85, 247, 0.92); }
+      100% { box-shadow: 0 0 22px rgba(255, 87, 51, 0.72), 0 0 0 1px rgba(255, 87, 51, 0.85); }
     }
 
     @keyframes neonBotPulse {
-      0%   { box-shadow: 0 0 22px rgba(56, 189, 248, 0.78), 0 0 0 2px rgba(56, 189, 248, 0.72); }
-      50%  { box-shadow: 0 0 32px rgba(236, 72, 153, 0.85), 0 0 0 2px rgba(168, 85, 247, 0.82); }
-      100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.78), 0 0 0 2px rgba(56, 189, 248, 0.72); }
+      0%   { box-shadow: 0 0 24px rgba(56, 189, 248, 0.85), 0 0 0 2px rgba(56, 189, 248, 0.8); }
+      50%  { box-shadow: 0 0 34px rgba(236, 72, 153, 0.92), 0 0 0 2px rgba(168, 85, 247, 0.88); }
+      100% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.85), 0 0 0 2px rgba(56, 189, 248, 0.8); }
     }
 
     body.neon-on .neon-hero { animation: neonGlow 5.5s linear infinite; }
@@ -88,6 +158,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      position: relative;
+      z-index: 1;
     }
 
     .glass {
@@ -99,23 +171,23 @@
     }
 
     .xmas-bar {
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(220, 38, 38, 0.25), rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.25));
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 11px 16px;
+      border-radius: 15px;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.28), rgba(245, 158, 11, 0.22), rgba(16, 185, 129, 0.28));
+      border: 1px solid rgba(251, 191, 36, 0.5);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       color: #fef08a;
     }
 
     .hero {
       padding: 16px;
-      background: linear-gradient(135deg, rgba(255, 87, 51, 0.14), rgba(168, 85, 247, 0.14)), var(--bg-elevated);
+      background: linear-gradient(135deg, rgba(255, 87, 51, 0.16), rgba(168, 85, 247, 0.16)), var(--bg-elevated);
     }
 
     .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -133,6 +205,18 @@
       letter-spacing: 0.5px;
       color: #fff;
       flex-shrink: 0;
+      position: relative;
+    }
+
+    /* Small Santa Hat Accent */
+    .brand-badge::after {
+      content: "🎅";
+      position: absolute;
+      top: -11px;
+      right: -8px;
+      font-size: 18px;
+      transform: rotate(15deg);
+      pointer-events: none;
     }
 
     .brand-info { flex: 1; min-width: 190px; }
@@ -153,14 +237,14 @@
     }
 
     .pill-live {
-      border-color: rgba(16, 185, 129, 0.4);
-      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
     }
 
     .pill-neon {
-      border-color: rgba(168, 85, 247, 0.55);
-      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(168, 85, 247, 0.6);
+      background: rgba(168, 85, 247, 0.24);
       color: #f3e8ff;
       cursor: pointer;
     }
@@ -172,8 +256,8 @@
     }
 
     .pill-auth {
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.22);
       color: #bae6fd;
       cursor: pointer;
     }
@@ -218,9 +302,9 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: rgba(255, 87, 51, 0.16);
-      color: #ffb4a2;
-      border: 1px solid rgba(255, 87, 51, 0.28);
+      background: rgba(255, 87, 51, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(251, 191, 36, 0.42);
       margin-bottom: 10px;
     }
 
@@ -237,8 +321,8 @@
 
     .btn-bot-banner {
       width: 100%;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(14, 116, 144, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(14, 116, 144, 0.3);
       color: #e0f2fe;
       border-radius: 14px;
       padding: 12px 14px;
@@ -249,8 +333,8 @@
 
     .btn-guard-banner {
       width: 100%;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(6, 95, 70, 0.35);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(6, 95, 70, 0.36);
       color: #a7f3d0;
       border-radius: 14px;
       padding: 12px 14px;
@@ -267,8 +351,8 @@
       width: 44px; height: 44px; border-radius: 12px;
       display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
     }
-    .info-icon.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.3); }
-    .info-icon.blue  { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .info-icon.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .info-icon.blue  { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
     .info-title { font-size: 14px; font-weight: 800; color: #fff; }
     .info-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
@@ -291,7 +375,7 @@
     .empty-state h4 { font-size: 17px; font-weight: 900; color: #fff; }
     .empty-state p  { font-size: 13px; color: var(--muted); max-width: 320px; line-height: 1.5; }
 
-    .car-card { overflow: hidden; display: flex; flex-direction: column; }
+    .car-card { overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .car-photo { width: 100%; height: 180px; object-fit: cover; background: #070a12; display: block; }
     .car-photo-placeholder {
       width: 100%; height: 180px; background: #080c17;
@@ -420,16 +504,92 @@
     .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; background: #16a34a; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); z-index: 2000; }
     .toast.show { display: block; }
     .hidden { display: none !important; }
+
+    /* =========================================================================
+       XL NEON ALL-DETAILS PACK (2027 New Year Edition — Safe & Non-Blocking)
+       ========================================================================= */
+    body.neon-on .xmas-bar {
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.9), 0 0 24px rgba(245, 158, 11, 0.48), 0 0 38px rgba(239, 68, 68, 0.30);
+    }
+
+    body.neon-on .brand-badge {
+      box-shadow: 0 0 20px rgba(255, 87, 51, 0.85), 0 0 34px rgba(147, 51, 234, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    body.neon-on .pill       { box-shadow: 0 0 10px rgba(255, 87, 51, 0.45); }
+    body.neon-on .pill-live  { box-shadow: 0 0 14px rgba(16, 185, 129, 0.68); }
+    body.neon-on .pill-neon  { box-shadow: 0 0 16px rgba(168, 85, 247, 0.78); }
+    body.neon-on .pill-auth  { box-shadow: 0 0 16px rgba(56, 189, 248, 0.72); }
+
+    body.neon-on .stats-grid .stat-card:nth-child(1) {
+      border-color: rgba(56, 189, 248, 0.8);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 14px rgba(56, 189, 248, 0.14);
+    }
+    body.neon-on .stats-grid .stat-card:nth-child(2) {
+      border-color: rgba(245, 158, 11, 0.8);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 0 14px rgba(245, 158, 11, 0.14);
+    }
+    body.neon-on .stats-grid .stat-card:nth-child(3) {
+      border-color: rgba(16, 185, 129, 0.88);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.48), inset 0 0 16px rgba(16, 185, 129, 0.18);
+    }
+
+    body.neon-on .btn-bot-banner {
+      border-color: rgba(56, 189, 248, 0.9);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    }
+    body.neon-on .btn-guard-banner {
+      border-color: rgba(16, 185, 129, 0.9);
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+    }
+
+    body.neon-on .info-icon.green { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72); }
+    body.neon-on .info-icon.blue  { box-shadow: 0 0 18px rgba(56, 189, 248, 0.72); }
+
+    body.neon-on .bottom-nav {
+      border-color: rgba(168, 85, 247, 0.6);
+      box-shadow: 0 -4px 28px rgba(168, 85, 247, 0.3), 0 0 18px rgba(6, 182, 212, 0.25);
+    }
+    body.neon-on .nav-btn.active {
+      box-shadow: 0 0 18px rgba(255, 87, 51, 0.62), inset 0 0 10px rgba(255, 87, 51, 0.28);
+    }
+
+    body.neon-on .float-guard {
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.85), 0 0 0 2px rgba(16, 185, 129, 0.72);
+    }
+    body.neon-on .modal-card,
+    body.neon-on .bot-modal-card {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.32), 0 0 64px rgba(168, 85, 247, 0.26);
+    }
+
+    body.neon-on .car-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.95), 0 0 30px rgba(168, 85, 247, 0.54);
+    }
+    body.neon-on .car-price {
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+    }
   </style>
 </head>
 <body class="neon-on">
+
+  <!-- Background Fireworks (pure CSS, non-blocking) -->
+  <div class="fw-layer" aria-hidden="true">
+    <span class="fw fw-1"></span>
+    <span class="fw fw-2"></span>
+    <span class="fw fw-3"></span>
+    <span class="fw fw-4"></span>
+    <span class="fw fw-5"></span>
+  </div>
 
   <div id="toast" class="toast"></div>
 
   <div class="container">
 
     <div class="xmas-bar neon-card">
-      <span>🎄 გილოცავთ ახალ წელს 2027-ს!</span>
+      <span>🎄 2027-წელს გილოცავთ!</span>
       <span>🎁 100% გარანტია • 10% მხოლოდ გაყიდულ ნივთზე</span>
     </div>
 
@@ -471,7 +631,7 @@
 
     <main id="tab-market" class="container" style="padding:0;">
       <section class="glass neon-card banner">
-        <span class="tag-fire">🎄 2027 • საქართველოს #1 ავტო-ბაზარი</span>
+        <span class="tag-fire">✨ 2027-წელს გილოცავთ! • საქართველოს #1 ავტო-ბაზარი 🎄</span>
         <h2>იყიდე და გაყიდე CPM 2-ის მანქანები 100% გარანტიით</h2>
         <p>
           ყველა განცხადება გადის ადმინის მოდერაციას და AI დაცვის შემოწმებას. გარანტია არის 100%, ხოლო 10% საკომისიოს იხდით მხოლოდ გაყიდულ ნივთზე.
