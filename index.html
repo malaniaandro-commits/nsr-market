@@ -19,7 +19,7 @@
       --accent-2: #e11d48;
       --sky: #38bdf8;
       --emerald: #10b981;
-      --amber: #f59e0b;
+      --amber: #facc15;
       --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
@@ -73,50 +73,73 @@
     .fw-5 { left: 78%; top: 62%; animation-delay: 3.1s; color: #a855f7; }
 
     @keyframes fwBurst {
-      0% {
-        transform: scale(0.2);
-        opacity: 0;
-        box-shadow: 0 0 0 0 currentColor;
-      }
-      18% {
-        opacity: 0.9;
-      }
+      0% { transform: scale(0.2); opacity: 0; box-shadow: 0 0 0 0 currentColor; }
+      18% { opacity: 0.9; }
       70% {
         opacity: 0.55;
         transform: scale(1);
         box-shadow:
-          0 -56px 0 0 currentColor,
-          40px -40px 0 0 currentColor,
-          56px 0 0 0 currentColor,
-          40px 40px 0 0 currentColor,
-          0 56px 0 0 currentColor,
-          -40px 40px 0 0 currentColor,
-          -56px 0 0 0 currentColor,
-          -40px -40px 0 0 currentColor,
-          20px -30px 0 0 #fff,
-          -20px 30px 0 0 #fff;
+          0 -56px 0 0 currentColor, 40px -40px 0 0 currentColor, 56px 0 0 0 currentColor, 40px 40px 0 0 currentColor,
+          0 56px 0 0 currentColor, -40px 40px 0 0 currentColor, -56px 0 0 0 currentColor, -40px -40px 0 0 currentColor,
+          20px -30px 0 0 #fff, -20px 30px 0 0 #fff;
       }
       100% {
         opacity: 0;
         transform: scale(1.25);
         box-shadow:
-          0 -74px 0 -2px currentColor,
-          52px -52px 0 -2px currentColor,
-          74px 0 0 -2px currentColor,
-          52px 52px 0 -2px currentColor,
-          0 74px 0 -2px currentColor,
-          -52px 52px 0 -2px currentColor,
-          -74px 0 0 -2px currentColor,
-          -52px -52px 0 -2px currentColor,
-          26px -38px 0 -2px #fff,
-          -26px 38px 0 -2px #fff;
+          0 -74px 0 -2px currentColor, 52px -52px 0 -2px currentColor, 74px 0 0 -2px currentColor, 52px 52px 0 -2px currentColor,
+          0 74px 0 -2px currentColor, -52px 52px 0 -2px currentColor, -74px 0 0 -2px currentColor, -52px -52px 0 -2px currentColor,
+          26px -38px 0 -2px #fff, -26px 38px 0 -2px #fff;
       }
     }
 
     body:not(.neon-on) .fw-layer { display: none; }
 
     /* =========================================================================
-       ENHANCED NON-BLOCKING RGB / NEON GLOW (box-shadow only — never blocks clicks)
+       MOVING GREEN / CYAN / YELLOW NEON MARQUEE BANNER
+       ========================================================================= */
+    @keyframes tickerMove {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes neonTriGlow {
+      0%   { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72), 0 0 0 1px rgba(16, 185, 129, 0.85); border-color: rgba(16, 185, 129, 0.9); }
+      33%  { box-shadow: 0 0 22px rgba(56, 189, 248, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.9); border-color: rgba(56, 189, 248, 0.95); }
+      66%  { box-shadow: 0 0 22px rgba(250, 204, 21, 0.78), 0 0 0 1px rgba(250, 204, 21, 0.9); border-color: rgba(250, 204, 21, 0.95); }
+      100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72), 0 0 0 1px rgba(16, 185, 129, 0.85); border-color: rgba(16, 185, 129, 0.9); }
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      border-radius: 14px;
+      padding: 10px 0;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.2), rgba(250, 204, 21, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      white-space: nowrap;
+      position: relative;
+    }
+
+    body.neon-on .marquee-wrap {
+      animation: neonTriGlow 4.5s linear infinite;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      padding-left: 16px;
+      animation: tickerMove 18s linear infinite;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .m-green  { color: #4ade80; text-shadow: 0 0 10px rgba(74, 222, 128, 0.75); }
+    .m-cyan   { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.75); }
+    .m-yellow { color: #fde047; text-shadow: 0 0 10px rgba(253, 224, 71, 0.75); }
+
+    /* =========================================================================
+       ENHANCED NON-BLOCKING RGB / NEON GLOW
        ========================================================================= */
     @keyframes neonGlow {
       0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.95), 0 0 28px rgba(255, 42, 133, 0.42), 0 10px 36px rgba(168, 85, 247, 0.28); }
@@ -208,7 +231,6 @@
       position: relative;
     }
 
-    /* Small Santa Hat Accent */
     .brand-badge::after {
       content: "🎅";
       position: absolute;
@@ -236,50 +258,20 @@
       color: #ffb4a2;
     }
 
-    .pill-live {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-    }
-
-    .pill-neon {
-      border-color: rgba(168, 85, 247, 0.6);
-      background: rgba(168, 85, 247, 0.24);
-      color: #f3e8ff;
-      cursor: pointer;
-    }
-
-    .pill-neon.off {
-      border-color: rgba(148, 163, 184, 0.35);
-      background: rgba(30, 41, 59, 0.8);
-      color: #94a3b8;
-    }
-
-    .pill-auth {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(14, 165, 233, 0.22);
-      color: #bae6fd;
-      cursor: pointer;
-    }
+    .pill-live { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pill-neon { border-color: rgba(168, 85, 247, 0.6); background: rgba(168, 85, 247, 0.24); color: #f3e8ff; cursor: pointer; }
+    .pill-neon.off { border-color: rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.8); color: #94a3b8; }
+    .pill-auth { border-color: rgba(56, 189, 248, 0.55); background: rgba(14, 165, 233, 0.22); color: #bae6fd; cursor: pointer; }
 
     .owner-line { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
     .owner-line strong { color: #e2e8f0; font-weight: 700; }
-
     .hero-actions { margin-top: 14px; }
 
     .btn-primary {
-      width: 100%;
-      border: 0;
-      border-radius: 15px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(90deg, #ff5733, #e11d48, #9333ea);
+      width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; font-size: 15px; font-weight: 800;
+      color: #fff; cursor: pointer; background: linear-gradient(90deg, #ff5733, #e11d48, #9333ea);
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-
     .btn-primary:active { transform: scale(0.985); }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -295,62 +287,32 @@
     }
 
     .tag-fire {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(255, 87, 51, 0.18);
-      color: #fef08a;
-      border: 1px solid rgba(251, 191, 36, 0.42);
-      margin-bottom: 10px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; background: rgba(255, 87, 51, 0.18); color: #fef08a;
+      border: 1px solid rgba(251, 191, 36, 0.42); margin-bottom: 10px;
     }
 
     .banner h2 { font-size: 20px; font-weight: 900; line-height: 1.28; margin-bottom: 8px; color: #fff; }
     .banner p { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
 
-    .banner-bot-row {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .banner-bot-row { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 560px) { .banner-bot-row { grid-template-columns: 1fr; } }
 
     .btn-bot-banner {
-      width: 100%;
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      background: rgba(14, 116, 144, 0.3);
-      color: #e0f2fe;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%; border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(14, 116, 144, 0.3);
+      color: #e0f2fe; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
 
     .btn-guard-banner {
-      width: 100%;
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      background: rgba(6, 95, 70, 0.36);
-      color: #a7f3d0;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
+      width: 100%; border: 1px solid rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.36);
+      color: #a7f3d0; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
 
     .info-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 600px) { .info-grid { grid-template-columns: 1fr 1fr; } }
 
     .info-card { padding: 14px 16px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; }
-    .info-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
-    }
+    .info-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
     .info-icon.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
     .info-icon.blue  { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
     .info-title { font-size: 14px; font-weight: 800; color: #fff; }
@@ -363,31 +325,20 @@
     .market-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 600px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
 
-    .empty-state {
-      grid-column: 1 / -1; padding: 36px 20px; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .empty-icon {
-      width: 62px; height: 62px; border-radius: 18px;
-      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex; align-items: center; justify-content: center; font-size: 30px;
-    }
+    .empty-state { grid-column: 1 / -1; padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .empty-icon { width: 62px; height: 62px; border-radius: 18px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: 30px; }
     .empty-state h4 { font-size: 17px; font-weight: 900; color: #fff; }
     .empty-state p  { font-size: 13px; color: var(--muted); max-width: 320px; line-height: 1.5; }
 
     .car-card { overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .car-photo { width: 100%; height: 180px; object-fit: cover; background: #070a12; display: block; }
-    .car-photo-placeholder {
-      width: 100%; height: 180px; background: #080c17;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
-    }
+    .car-photo-placeholder { width: 100%; height: 180px; background: #080c17; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.6px; }
     .car-photo-placeholder span { font-size: 30px; }
 
     .car-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
     .car-model  { font-size: 16px; font-weight: 900; color: #fff; }
     .car-spec   { font-size: 12.5px; color: var(--muted); margin-top: 4px; flex: 1; line-height: 1.45; }
-    .car-price  { font-size: 18px; font-weight: 900; color: var(--sky); margin-top: 12px; }
+    .car-price  { font-size: 18px; font-weight: 900; color: var(--sky); margin-top: 10px; }
     .car-seller { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .car-seller strong { color: #e2e8f0; }
 
@@ -400,7 +351,7 @@
     .btn-ok  { background: #16a34a; }
     .btn-del { background: #dc2626; }
     .btn-sky { background: linear-gradient(90deg, #0ea5e9, #4f46e5); }
-    .btn-full { width: 100%; margin-top: 10px; }
+    .btn-full { width: 100%; margin-top: 8px; }
 
     .panel { padding: 16px; }
     .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -416,22 +367,51 @@
     @media (min-width: 600px) { .chat-form { flex-direction: row; } .chat-name-inp { width: 160px; } }
     .chat-input-row { display: flex; gap: 8px; flex: 1; }
 
-    .pending-item {
-      background: rgba(9, 13, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
-    }
+    .pending-item { background: rgba(9, 13, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     @media (min-width: 600px) { .pending-item { flex-direction: row; align-items: center; justify-content: space-between; } }
     .pending-actions { display: flex; gap: 8px; }
 
-    label.field-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
-    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="file"], textarea {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.28); background: #090d1a; color: #fff; font-size: 14px; outline: none;
+    label.field-label { display: block; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+      width: 100%; padding: 10px 11px; border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.28); background: #090d1a; color: #fff; font-size: 13.5px; outline: none;
     }
-    input[type="text"]:focus, input[type="password"]:focus, textarea:focus { border-color: #ff5733; }
-    .field { margin-bottom: 12px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
+    .field { margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* =========================================================================
+       CAR DETAIL MODAL STYLES (Matches User's Reference Screenshots)
+       ========================================================================= */
+    .detail-hero-img { width: 100%; height: 210px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; background: #070a12; display: block; }
+    .detail-top-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+      background: #0b1120; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 14px; margin-bottom: 14px;
+    }
+    .detail-top-label { font-size: 11.5px; color: var(--muted); }
+    .detail-top-val   { font-size: 15px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .detail-desc-box  { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+    .detail-desc-box h4 { font-size: 15px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .detail-desc-box p  { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; }
+
+    .spec-table-box { background: #0b1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; }
+    .spec-table-box h4 { font-size: 15px; font-weight: 900; color: #fff; margin-bottom: 10px; }
+    .spec-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px;
+    }
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-key { color: var(--muted); font-weight: 600; }
+    .spec-val { color: #f8fafc; font-weight: 800; text-align: left; }
+
+    .contact-card {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 13px; color: #d1fae5;
+    }
+    .contact-card strong { color: #fff; }
 
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84);
@@ -439,19 +419,12 @@
       align-items: center; justify-content: center; padding: 14px; z-index: 1000;
     }
     .modal.open { display: flex; }
-    .modal-card {
-      width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
-      padding: 20px; border-radius: 22px; background: #0f1629; border: 1px solid var(--border);
-    }
+    .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 20px; border-radius: 22px; background: #0f1629; border: 1px solid var(--border); }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-head h3 { font-size: 17px; font-weight: 900; color: #fff; }
     .close-x { width: 34px; height: 34px; border-radius: 10px; border: 0; background: #1e293b; color: #cbd5e1; font-size: 20px; line-height: 1; cursor: pointer; }
 
-    .bot-modal-card {
-      width: 100%; max-width: 440px; height: 82vh; max-height: 620px;
-      display: flex; flex-direction: column; overflow: hidden;
-      border-radius: 22px; background: #0f1629; border: 1px solid rgba(56, 189, 248, 0.35);
-    }
+    .bot-modal-card { width: 100%; max-width: 440px; height: 82vh; max-height: 620px; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #0f1629; border: 1px solid rgba(56, 189, 248, 0.35); }
     .bot-header { padding: 14px; background: #0b1120; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 10px; }
     .bot-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .bot-identity { display: flex; align-items: center; gap: 10px; }
@@ -478,17 +451,8 @@
     .bot-chip { white-space: nowrap; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.35); background: #172036; color: #bae6fd; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
     .bot-form { padding: 10px 12px; background: #0b1120; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; gap: 8px; }
 
-    .float-bot {
-      position: fixed; right: 16px; bottom: 88px; width: 56px; height: 56px; border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff; font-size: 24px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center;
-    }
-
-    .float-guard {
-      position: fixed; right: 16px; bottom: 152px; width: 52px; height: 52px; border-radius: 999px;
-      border: 2px solid rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, #059669, #0f766e);
-      color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center;
-    }
+    .float-bot { position: fixed; right: 16px; bottom: 88px; width: 56px; height: 56px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: 24px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
+    .float-guard { position: fixed; right: 16px; bottom: 152px; width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, #059669, #0f766e); color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
 
     .bottom-nav {
       position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto;
@@ -505,77 +469,30 @@
     .toast.show { display: block; }
     .hidden { display: none !important; }
 
-    /* =========================================================================
-       XL NEON ALL-DETAILS PACK (2027 New Year Edition — Safe & Non-Blocking)
-       ========================================================================= */
-    body.neon-on .xmas-bar {
-      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.9), 0 0 24px rgba(245, 158, 11, 0.48), 0 0 38px rgba(239, 68, 68, 0.30);
-    }
-
-    body.neon-on .brand-badge {
-      box-shadow: 0 0 20px rgba(255, 87, 51, 0.85), 0 0 34px rgba(147, 51, 234, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
+    /* XL NEON ALL-DETAILS PACK */
+    body.neon-on .xmas-bar { box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.9), 0 0 24px rgba(245, 158, 11, 0.48), 0 0 38px rgba(239, 68, 68, 0.30); }
+    body.neon-on .brand-badge { box-shadow: 0 0 20px rgba(255, 87, 51, 0.85), 0 0 34px rgba(147, 51, 234, 0.65); border: 1px solid rgba(255, 255, 255, 0.45); }
     body.neon-on .pill       { box-shadow: 0 0 10px rgba(255, 87, 51, 0.45); }
     body.neon-on .pill-live  { box-shadow: 0 0 14px rgba(16, 185, 129, 0.68); }
     body.neon-on .pill-neon  { box-shadow: 0 0 16px rgba(168, 85, 247, 0.78); }
     body.neon-on .pill-auth  { box-shadow: 0 0 16px rgba(56, 189, 248, 0.72); }
-
-    body.neon-on .stats-grid .stat-card:nth-child(1) {
-      border-color: rgba(56, 189, 248, 0.8);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 14px rgba(56, 189, 248, 0.14);
-    }
-    body.neon-on .stats-grid .stat-card:nth-child(2) {
-      border-color: rgba(245, 158, 11, 0.8);
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 0 14px rgba(245, 158, 11, 0.14);
-    }
-    body.neon-on .stats-grid .stat-card:nth-child(3) {
-      border-color: rgba(16, 185, 129, 0.88);
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.48), inset 0 0 16px rgba(16, 185, 129, 0.18);
-    }
-
-    body.neon-on .btn-bot-banner {
-      border-color: rgba(56, 189, 248, 0.9);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-    }
-    body.neon-on .btn-guard-banner {
-      border-color: rgba(16, 185, 129, 0.9);
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
-    }
-
+    body.neon-on .stats-grid .stat-card:nth-child(1) { border-color: rgba(56, 189, 248, 0.8); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4), inset 0 0 14px rgba(56, 189, 248, 0.14); }
+    body.neon-on .stats-grid .stat-card:nth-child(2) { border-color: rgba(245, 158, 11, 0.8); box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), inset 0 0 14px rgba(245, 158, 11, 0.14); }
+    body.neon-on .stats-grid .stat-card:nth-child(3) { border-color: rgba(16, 185, 129, 0.88); box-shadow: 0 0 24px rgba(16, 185, 129, 0.48), inset 0 0 16px rgba(16, 185, 129, 0.18); }
+    body.neon-on .btn-bot-banner { border-color: rgba(56, 189, 248, 0.9); box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+    body.neon-on .btn-guard-banner { border-color: rgba(16, 185, 129, 0.9); box-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
     body.neon-on .info-icon.green { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72); }
     body.neon-on .info-icon.blue  { box-shadow: 0 0 18px rgba(56, 189, 248, 0.72); }
-
-    body.neon-on .bottom-nav {
-      border-color: rgba(168, 85, 247, 0.6);
-      box-shadow: 0 -4px 28px rgba(168, 85, 247, 0.3), 0 0 18px rgba(6, 182, 212, 0.25);
-    }
-    body.neon-on .nav-btn.active {
-      box-shadow: 0 0 18px rgba(255, 87, 51, 0.62), inset 0 0 10px rgba(255, 87, 51, 0.28);
-    }
-
-    body.neon-on .float-guard {
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.85), 0 0 0 2px rgba(16, 185, 129, 0.72);
-    }
-    body.neon-on .modal-card,
-    body.neon-on .bot-modal-card {
-      border-color: rgba(56, 189, 248, 0.65);
-      box-shadow: 0 0 42px rgba(56, 189, 248, 0.32), 0 0 64px rgba(168, 85, 247, 0.26);
-    }
-
-    body.neon-on .car-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.95), 0 0 30px rgba(168, 85, 247, 0.54);
-    }
-    body.neon-on .car-price {
-      text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
-    }
+    body.neon-on .bottom-nav { border-color: rgba(168, 85, 247, 0.6); box-shadow: 0 -4px 28px rgba(168, 85, 247, 0.3), 0 0 18px rgba(6, 182, 212, 0.25); }
+    body.neon-on .nav-btn.active { box-shadow: 0 0 18px rgba(255, 87, 51, 0.62), inset 0 0 10px rgba(255, 87, 51, 0.28); }
+    body.neon-on .float-guard { box-shadow: 0 0 24px rgba(16, 185, 129, 0.85), 0 0 0 2px rgba(16, 185, 129, 0.72); }
+    body.neon-on .modal-card, body.neon-on .bot-modal-card { border-color: rgba(56, 189, 248, 0.65); box-shadow: 0 0 42px rgba(56, 189, 248, 0.32), 0 0 64px rgba(168, 85, 247, 0.26); }
+    body.neon-on .car-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.95), 0 0 30px rgba(168, 85, 247, 0.54); }
+    body.neon-on .car-price { text-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
   </style>
 </head>
 <body class="neon-on">
 
-  <!-- Background Fireworks (pure CSS, non-blocking) -->
   <div class="fw-layer" aria-hidden="true">
     <span class="fw fw-1"></span>
     <span class="fw fw-2"></span>
@@ -587,6 +504,20 @@
   <div id="toast" class="toast"></div>
 
   <div class="container">
+
+    <!-- Moving Green / Cyan / Yellow Neon Banner -->
+    <div class="marquee-wrap" aria-label="NSR Announcement">
+      <div class="marquee-track">
+        <span class="m-green">🎄 2027-წელს გილოცავთ!</span>
+        <span class="m-cyan">💎 NSR MARKET • CPM 2 საუკეთესო ბაზარი</span>
+        <span class="m-yellow">🛡️ 100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე</span>
+        <span class="m-green">⚡ განცხადების დამატება მხოლოდ ავტორიზაციის შემდეგ!</span>
+        <span class="m-cyan">🎄 2027-წელს გილოცავთ!</span>
+        <span class="m-yellow">💎 NSR MARKET • CPM 2 საუკეთესო ბაზარი</span>
+        <span class="m-green">🛡️ 100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე</span>
+        <span class="m-cyan">⚡ განცხადების დამატება მხოლოდ ავტორიზაციის შემდეგ!</span>
+      </div>
+    </div>
 
     <div class="xmas-bar neon-card">
       <span>🎄 2027-წელს გილოცავთ!</span>
@@ -756,29 +687,178 @@
     </div>
   </div>
 
-  <!-- Add Car Modal -->
+  <!-- Add Car Modal (Full Mandatory Spec Form) -->
   <div id="addModal" class="modal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>მანქანის დამატება</h3>
+        <h3>🚗 მანქანის დამატება</h3>
         <button type="button" id="closeAddX" class="close-x">&times;</button>
       </div>
-      <div class="field">
-        <label class="field-label" for="mModel">მოდელი *</label>
-        <input id="mModel" type="text" placeholder="მაგ: BMW M5 F90" />
+      <p class="hint" style="margin-bottom:10px;color:#fde047;">ყველა ველი (*) სავალდებულოა!</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mBrand">მწარმოებელი *</label>
+          <input id="mBrand" type="text" placeholder="მაგ: Toyota" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mModel">მოდელი *</label>
+          <input id="mModel" type="text" placeholder="მაგ: Camry" />
+        </div>
       </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mYear">წელი *</label>
+          <input id="mYear" type="number" placeholder="მაგ: 2018" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mCategory">კატეგორია *</label>
+          <input id="mCategory" type="text" placeholder="მაგ: სედანი" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mMileage">გარბენი *</label>
+          <input id="mMileage" type="text" placeholder="მაგ: 136000 კმ" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mFuel">საწვავის ტიპი *</label>
+          <select id="mFuel">
+            <option value="">აირჩიე...</option>
+            <option value="ბენზინი">ბენზინი</option>
+            <option value="დიზელი">დიზელი</option>
+            <option value="ჰიბრიდი">ჰიბრიდი</option>
+            <option value="ელექტრო">ელექტრო</option>
+            <option value="გაზი/ბენზინი">გაზი/ბენზინი</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mEngine">ძრავის მოცულობა *</label>
+          <input id="mEngine" type="text" placeholder="მაგ: 2.5" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mCylinders">ცილინდრები *</label>
+          <input id="mCylinders" type="number" placeholder="მაგ: 4" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mGearbox">გადაცემათა კოლოფი *</label>
+          <select id="mGearbox">
+            <option value="">აირჩიე...</option>
+            <option value="ავტომატიკა">ავტომატიკა</option>
+            <option value="მექანიკა">მექანიკა</option>
+            <option value="ტიპტრონიკი">ტიპტრონიკი</option>
+            <option value="ვარიატორი">ვარიატორი</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="mDrive">წამყვანი თვლები *</label>
+          <select id="mDrive">
+            <option value="">აირჩიე...</option>
+            <option value="წინა">წინა</option>
+            <option value="უკანა">უკანა</option>
+            <option value="4x4">4x4</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mDoors">კარები *</label>
+          <input id="mDoors" type="text" placeholder="მაგ: 4/5" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mThirdRow">მესამე რიგის სავარძლები *</label>
+          <select id="mThirdRow">
+            <option value="">აირჩიე...</option>
+            <option value="არა">არა</option>
+            <option value="კი">კი</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mAirbags">აირბეგი *</label>
+          <input id="mAirbags" type="number" placeholder="მაგ: 9" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mWheel">საჭე *</label>
+          <select id="mWheel">
+            <option value="">აირჩიე...</option>
+            <option value="მარცხენა">მარცხენა</option>
+            <option value="მარჯვენა">მარჯვენა</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mColor">ფერი *</label>
+          <input id="mColor" type="text" placeholder="მაგ: ვერცხლისფერი" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mSalonColor">სალონის ფერი *</label>
+          <input id="mSalonColor" type="text" placeholder="მაგ: შავი" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mSalonMat">სალონის მასალა *</label>
+          <input id="mSalonMat" type="text" placeholder="მაგ: ტყავი" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="mExchange">გაცვლა *</label>
+          <select id="mExchange">
+            <option value="">აირჩიე...</option>
+            <option value="არა">არა</option>
+            <option value="კი">კი</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label" for="mTech">ტექ. დათვალიერება *</label>
+          <select id="mTech">
+            <option value="">აირჩიე...</option>
+            <option value="კი">კი</option>
+            <option value="არა">არა</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="mCatalyst">კატალიზატორი *</label>
+          <select id="mCatalyst">
+            <option value="">აირჩიე...</option>
+            <option value="კი">კი</option>
+            <option value="არა">არა</option>
+          </select>
+        </div>
+      </div>
+
       <div class="field">
         <label class="field-label" for="mPrice">ფასი *</label>
-        <input id="mPrice" type="text" placeholder="მაგ: 1,200,000 Cr" />
+        <input id="mPrice" type="text" placeholder="მაგ: 1,200,000 Cr ან 14,500$" />
       </div>
+
       <div class="field">
-        <label class="field-label" for="mSpec">აღწერა / სვაპი / HP</label>
-        <textarea id="mSpec" rows="2" placeholder="მაგ: S63 V8, 1695 HP, სუფთა ვიზუალი"></textarea>
+        <label class="field-label" for="mSpec">დეტალური აღწერა *</label>
+        <textarea id="mSpec" rows="3" placeholder="მაგ: მანქანა არის დაუზიანებელი, აირბაგ გაუხსნელი."></textarea>
       </div>
+
       <div class="field">
-        <label class="field-label" for="mSeller">Discord ან ID *</label>
-        <input id="mSeller" type="text" placeholder="მაგ: @driver777" />
+        <label class="field-label" for="mSeller">საკონტაქტო (ტელეფონის ნომერი ან სოც. ქსელები) *</label>
+        <input id="mSeller" type="text" placeholder="მაგ: +995 5XX XX XX XX ან Discord/IG @user" />
       </div>
+
       <div class="field">
         <label class="field-label" for="mPhoto">ფოტო (მაქს. 5MB)</label>
         <input id="mPhoto" type="file" accept="image/*" />
@@ -787,10 +867,23 @@
         <label class="field-label" for="mPhotoUrl">ან ფოტოს ლინკი (URL)</label>
         <input id="mPhotoUrl" type="text" placeholder="https://..." />
       </div>
+
       <div class="grid-2" style="margin-top:16px;">
         <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
         <button type="button" id="saveAddBtn" class="btn">გაგზავნა</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Car Details Modal (View Specs) -->
+  <div id="detailModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="detailTitle">მანქანის დეტალები</h3>
+        <button type="button" id="closeDetailX" class="close-x">&times;</button>
+      </div>
+      <div id="detailContent"></div>
+      <button type="button" id="closeDetailBtn" class="btn btn-sec btn-full" style="margin-top:14px;">დახურვა</button>
     </div>
   </div>
 
@@ -843,7 +936,7 @@
     </div>
   </div>
 
-  <!-- Trilingual Help Bot Modal (Preserved) -->
+  <!-- Trilingual Help Bot Modal -->
   <div id="botModal" class="modal">
     <div class="bot-modal-card">
       <div class="bot-header">
@@ -940,7 +1033,7 @@
         el.style.background = isErr ? '#dc2626' : '#16a34a';
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
       };
 
       const setModal = (id, open) => { const el = $(id); if (el) el.classList.toggle('open', open); };
@@ -1027,6 +1120,60 @@
         return { safe: risks.length === 0, risks, score: Math.min(100, score) };
       };
 
+      const openCarDetail = (car) => {
+        const title = (car.brand ? car.brand + ' ' : '') + (car.model || '') + (car.year ? ' (' + car.year + ')' : '');
+        $('detailTitle').textContent = title || 'მანქანის დეტალები';
+
+        const imgHtml = car.photo
+          ? '<img class="detail-hero-img" src="' + esc(car.photo) + '" alt="' + esc(title) + '" />'
+          : '';
+
+        const row = (k, v) => '<div class="spec-row"><div class="spec-key">' + k + '</div><div class="spec-val">' + esc(v || '—') + '</div></div>';
+
+        $('detailContent').innerHTML =
+          imgHtml +
+          '<div class="car-price" style="font-size:22px;margin-top:0;margin-bottom:10px;">' + esc(car.price) + '</div>' +
+          '<div class="detail-top-grid">' +
+            '<div><div class="detail-top-label">გარბენი</div><div class="detail-top-val">' + esc(car.mileage || '—') + '</div></div>' +
+            '<div><div class="detail-top-label">ძრავი</div><div class="detail-top-val">' + esc(car.engine || '—') + '</div></div>' +
+            '<div><div class="detail-top-label">კოლოფი</div><div class="detail-top-val">' + esc(car.gearbox || '—') + '</div></div>' +
+            '<div><div class="detail-top-label">საწვავის ტიპი</div><div class="detail-top-val">' + esc(car.fuel || '—') + '</div></div>' +
+          '</div>' +
+          '<div class="detail-desc-box">' +
+            '<h4>დეტალური აღწერა</h4>' +
+            '<p>' + esc(car.spec || 'აღწერა არ არის') + '</p>' +
+          '</div>' +
+          '<div class="spec-table-box">' +
+            '<h4>ძირითადი პარამეტრები</h4>' +
+            row('მწარმოებელი', car.brand) +
+            row('მოდელი', car.model) +
+            row('წელი', car.year) +
+            row('კატეგორია', car.category) +
+            row('გარბენი', car.mileage) +
+            row('საწვავის ტიპი', car.fuel) +
+            row('ძრავის მოცულობა', car.engine) +
+            row('ცილინდრები', car.cylinders) +
+            row('გადაცემათა კოლოფი', car.gearbox) +
+            row('წამყვანი თვლები', car.drive) +
+            row('კარები', car.doors) +
+            row('მესამე რიგის სავარძლები', car.thirdRow) +
+            row('აირბეგი', car.airbags) +
+            row('საჭე', car.wheel) +
+            row('ფერი', car.color) +
+            row('სალონის ფერი', car.salonColor) +
+            row('სალონის მასალა', car.salonMat) +
+            row('გაცვლა', car.exchange) +
+            row('ტექ. დათვალიერება', car.tech) +
+            row('კატალიზატორი', car.catalyst) +
+          '</div>' +
+          '<div class="contact-card">📞 <strong>საკონტაქტო:</strong> ' + esc(car.seller) + '</div>';
+
+        setModal('detailModal', true);
+      };
+
+      $('closeDetailX').addEventListener('click', () => setModal('detailModal', false));
+      $('closeDetailBtn').addEventListener('click', () => setModal('detailModal', false));
+
       const render = () => {
         $('activeCnt').textContent = String(approved.length);
         $('pendingCnt').textContent = String(pending.length);
@@ -1043,18 +1190,20 @@
             '</div>';
         } else {
           marketList.innerHTML = approved.map((c) => {
+            const title = (c.brand ? c.brand + ' ' : '') + (c.model || '') + (c.year ? ' (' + c.year + ')' : '');
             const media = c.photo
-              ? '<img class="car-photo" src="' + esc(c.photo) + '" alt="' + esc(c.model) + '" />'
+              ? '<img class="car-photo" src="' + esc(c.photo) + '" alt="' + esc(title) + '" />'
               : '<div class="car-photo-placeholder"><span>🏎️</span>NSR • CPM 2</div>';
             const delBtn = adminOk
               ? '<button type="button" data-del-col="approved" data-del-id="' + esc(c.id) + '" class="btn btn-del btn-full">წაშლა</button>'
               : '';
             return (
               '<article class="glass neon-card car-card">' + media + '<div class="car-body">' +
-                '<div class="car-model">' + esc(c.model) + '</div>' +
-                '<div class="car-spec">' + esc(c.spec || 'CPM 2 Build') + '</div>' +
+                '<div class="car-model">' + esc(title) + '</div>' +
+                '<div class="car-spec">' + esc([c.mileage, c.engine, c.gearbox, c.fuel].filter(Boolean).join(' • ') || (c.spec || 'CPM 2 Build')) + '</div>' +
                 '<div class="car-price">' + esc(c.price) + '</div>' +
-                '<div class="car-seller">გამყიდველი: <strong>' + esc(c.seller) + '</strong></div>' +
+                '<div class="car-seller">საკონტაქტო: <strong>' + esc(c.seller) + '</strong></div>' +
+                '<button type="button" data-detail-id="' + esc(c.id) + '" class="btn btn-sky btn-full">🔍 დეტალურად ნახვა</button>' +
                 delBtn +
               '</div></article>'
             );
@@ -1068,10 +1217,11 @@
           pendingList.innerHTML = pending.map((c) => (
             '<div class="pending-item">' +
               '<div>' +
-                '<div style="font-weight:800;font-size:14px;">' + esc(c.model) + '</div>' +
+                '<div style="font-weight:800;font-size:14px;">' + esc((c.brand ? c.brand + ' ' : '') + (c.model || '')) + '</div>' +
                 '<div style="font-size:12px;color:var(--sky);font-weight:700;margin-top:2px;">' + esc(c.price) + ' • <span style="color:var(--muted);">' + esc(c.seller) + '</span>' + (c.aiFlag ? ' • ⚠️ ' + esc(c.aiFlag) : '') + '</div>' +
               '</div>' +
               '<div class="pending-actions">' +
+                '<button type="button" data-detail-pending-id="' + esc(c.id) + '" class="btn btn-sky">დეტალები</button>' +
                 '<button type="button" data-approve-id="' + esc(c.id) + '" class="btn btn-ok">დადასტურება</button>' +
                 '<button type="button" data-del-col="pending" data-del-id="' + esc(c.id) + '" class="btn btn-del">წაშლა</button>' +
               '</div>' +
@@ -1114,8 +1264,20 @@
 
       document.addEventListener('click', async (ev) => {
         if (ev.target.closest('[data-open-add]')) {
-          if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე რეგისტრაცია', true); openAuth(); return; }
+          if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
           setModal('addModal', true);
+          return;
+        }
+        const detailBtn = ev.target.closest('[data-detail-id]');
+        if (detailBtn) {
+          const car = approved.find((x) => x.id === detailBtn.getAttribute('data-detail-id'));
+          if (car) openCarDetail(car);
+          return;
+        }
+        const detailPendingBtn = ev.target.closest('[data-detail-pending-id]');
+        if (detailPendingBtn) {
+          const car = pending.find((x) => x.id === detailPendingBtn.getAttribute('data-detail-pending-id'));
+          if (car) openCarDetail(car);
           return;
         }
         const approveBtn = ev.target.closest('[data-approve-id]');
@@ -1158,30 +1320,66 @@
       });
 
       $('openAddBtn').addEventListener('click', () => {
-        if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე რეგისტრაცია', true); openAuth(); return; }
+        if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
         setModal('addModal', true);
       });
       $('closeAddBtn').addEventListener('click', () => setModal('addModal', false));
       $('closeAddX').addEventListener('click', () => setModal('addModal', false));
 
+      const clearAddForm = () => {
+        ['mBrand','mModel','mYear','mCategory','mMileage','mFuel','mEngine','mCylinders','mGearbox','mDrive','mDoors','mThirdRow','mAirbags','mWheel','mColor','mSalonColor','mSalonMat','mExchange','mTech','mCatalyst','mPrice','mSpec','mSeller','mPhoto','mPhotoUrl'].forEach((id) => {
+          const el = $(id);
+          if (el) el.value = '';
+        });
+      };
+
       $('saveAddBtn').addEventListener('click', async () => {
-        if (!verifiedUser || !verifiedUser.verified) { openAuth(); return; }
-        const model = $('mModel').value.trim();
-        const price = $('mPrice').value.trim();
-        const spec = $('mSpec').value.trim();
-        const seller = $('mSeller').value.trim();
+        if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
+
+        const carData = {
+          brand: $('mBrand').value.trim(),
+          model: $('mModel').value.trim(),
+          year: $('mYear').value.trim(),
+          category: $('mCategory').value.trim(),
+          mileage: $('mMileage').value.trim(),
+          fuel: $('mFuel').value.trim(),
+          engine: $('mEngine').value.trim(),
+          cylinders: $('mCylinders').value.trim(),
+          gearbox: $('mGearbox').value.trim(),
+          drive: $('mDrive').value.trim(),
+          doors: $('mDoors').value.trim(),
+          thirdRow: $('mThirdRow').value.trim(),
+          airbags: $('mAirbags').value.trim(),
+          wheel: $('mWheel').value.trim(),
+          color: $('mColor').value.trim(),
+          salonColor: $('mSalonColor').value.trim(),
+          salonMat: $('mSalonMat').value.trim(),
+          exchange: $('mExchange').value.trim(),
+          tech: $('mTech').value.trim(),
+          catalyst: $('mCatalyst').value.trim(),
+          price: $('mPrice').value.trim(),
+          spec: $('mSpec').value.trim(),
+          seller: $('mSeller').value.trim()
+        };
+
+        // Check ALL mandatory fields
+        const hasEmpty = Object.values(carData).some((v) => !v);
+        if (hasEmpty) {
+          toast('გთხოვ შეავსო ყველა სავალდებულო (*) ველი!', true);
+          return;
+        }
+
         const file = $('mPhoto').files && $('mPhoto').files[0];
         const photoUrl = $('mPhotoUrl') ? $('mPhotoUrl').value.trim() : '';
-
-        if (!model || !price || !seller) { toast('შეავსე მოდელი, ფასი და Discord / ID', true); return; }
         if (file && file.size > MAX_PHOTO_BYTES) { toast('ფოტოს ზომა მაქსიმუმ 5MB უნდა იყოს', true); return; }
 
-        const ai = scanWithAI(spec + ' ' + photoUrl);
+        const ai = scanWithAI(carData.spec + ' ' + photoUrl);
         const photo = file ? await fileToDataUrl(file) : photoUrl;
+
         const carItem = {
           id: 'car_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-          model, price, spec,
-          seller: seller + ' (' + verifiedUser.gmail + ')',
+          ...carData,
+          seller: carData.seller + ' (' + verifiedUser.gmail + ')',
           photo,
           aiFlag: ai.safe ? '' : ai.risks.join(', ')
         };
@@ -1190,8 +1388,7 @@
         writeLS(KEYS.pending, pending);
         const ok = await fbPut('cars_pending', pending);
 
-        $('mModel').value = ''; $('mPrice').value = ''; $('mSpec').value = ''; $('mSeller').value = ''; $('mPhoto').value = '';
-        if ($('mPhotoUrl')) $('mPhotoUrl').value = '';
+        clearAddForm();
         setModal('addModal', false);
         toast(ok ? (ai.safe ? 'გაიგზავნა Pending-ში (Firebase) ⏳' : 'AI-მ მონიშნა რისკი — Pending-შია ⚠️') : 'შეინახა ლოკალურად (ბაზის ერორი)', !ok || !ai.safe);
         render();
@@ -1275,7 +1472,7 @@
       const getBotAnswer = (raw) => {
         const q = raw.toLowerCase().trim();
         if (/(pin|პინ|პაროლ|კოდ|password|парол)/i.test(q)) return botLang === 'en' ? '🔒 Confidential admin PIN only for: maln777, mikheil0., {NSR} bubu.' : botLang === 'ru' ? '🔒 PIN конфиденциален: maln777, mikheil0., {NSR} bubu.' : '🔒 ადმინის PIN კონფიდენციალურია: maln777, mikheil0., {NSR} bubu.';
-        if (/(დამატ|როგორ|მანქანა|pending|ფოტო|add car|upload|добавить|машин)/i.test(q)) return botLang === 'en' ? '🚗 Register first, then tap "+ მანქანის დამატება" (max 5MB photo or URL).' : botLang === 'ru' ? '🚗 Сначала зарегистрируйтесь, затем нажмите "+ მანქანის დამატება" (фото до 5МБ или URL).' : '🚗 ჯერ გაიარე რეგისტრაცია, შემდეგ "+ მანქანის დამატება" (ფოტო მაქს. 5MB ან ლინკი).';
+        if (/(დამატ|როგორ|მანქანა|pending|ფოტო|add car|upload|добавить|машин)/i.test(q)) return botLang === 'en' ? '🚗 Register first, then tap "+ მანქანის დამატება" (all spec fields required).' : botLang === 'ru' ? '🚗 Сначала зарегистрируйтесь, затем нажмите "+ მანქანის დამატება" (все поля обязательны).' : '🚗 ჯერ გაიარე რეგისტრაცია, შემდეგ "+ მანქანის დამატება" (ყველა პარამეტრის ველი სავალდებულოა).';
         if (/(100%|100|გარანტ|guarantee|гарант)/i.test(q)) return '🛡️ გარანტია არის 100%.';
         if (/(10%|საკომისიო|გაყიდ|fee|sold|комисс|продаж)/i.test(q)) return '💎 10% საკომისიო მოქმედებს მხოლოდ გაყიდულ ნივთზე.';
         if (/(სკამ|თაღლით|scam|fraud|скам|обман)/i.test(q)) return '🚨 Use AI Guard and NSR Guarantee before any trade!';
