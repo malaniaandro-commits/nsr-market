@@ -19,7 +19,6 @@
       --muted: #94a3b8;
       --accent-1: #ff5733;
       --accent-2: #e11d48;
-      --accent-glow: rgba(255, 87, 51, 0.55);
       --sky: #38bdf8;
       --emerald: #10b981;
       --amber: #facc15;
@@ -28,48 +27,68 @@
       --radius-sm: 12px;
     }
 
-    /* 3 LAYOUT THEMES */
-    body[data-theme="glass"] {
-      --bg: #09131f;
-      --bg-elevated: rgba(20, 35, 58, 0.62);
-      --bg-solid: #112238;
-      --border: rgba(148, 210, 255, 0.24);
-    }
-    body[data-theme="cyber"] {
-      --bg: #07050a;
-      --bg-elevated: rgba(20, 14, 24, 0.90);
-      --bg-solid: #140e18;
-      --border: rgba(250, 204, 21, 0.28);
-    }
+    /* THEMES & ACCENTS */
+    body[data-theme="glass"] { --bg: #09131f; --bg-elevated: rgba(20, 35, 58, 0.72); --border: rgba(148, 210, 255, 0.25); }
+    body[data-theme="cyber"] { --bg: #07050a; --bg-elevated: rgba(20, 14, 24, 0.92); --border: rgba(250, 204, 21, 0.30); }
+    body[data-accent="bmw"]    { --accent-1: #0066ff; --accent-2: #00c6ff; --sky: #38bdf8; }
+    body[data-accent="amg"]    { --accent-1: #10b981; --accent-2: #00ffa3; --sky: #34d399; }
+    body[data-accent="purple"] { --accent-1: #9333ea; --accent-2: #ec4899; --sky: #e879f9; }
+    body[data-accent="gold"]   { --accent-1: #f59e0b; --accent-2: #fde047; --sky: #facc15; }
 
-    /* CUSTOM ACCENT COLORS */
-    body[data-accent="bmw"] {
-      --accent-1: #0066ff; --accent-2: #00c6ff; --accent-glow: rgba(0, 102, 255, 0.55); --sky: #38bdf8;
-    }
-    body[data-accent="amg"] {
-      --accent-1: #10b981; --accent-2: #00ffa3; --accent-glow: rgba(16, 185, 129, 0.55); --sky: #34d399;
-    }
-    body[data-accent="purple"] {
-      --accent-1: #9333ea; --accent-2: #ec4899; --accent-glow: rgba(168, 85, 247, 0.55); --sky: #e879f9;
-    }
-    body[data-accent="gold"] {
-      --accent-1: #f59e0b; --accent-2: #fde047; --accent-glow: rgba(250, 204, 21, 0.55); --sky: #facc15;
-    }
+    /* FIXED SINGLE-ROW THEME & SWATCH BAR */
+    .theme-bar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 9px; padding-bottom: 2px; }
+    .theme-bar::-webkit-scrollbar { display: none; }
+    .theme-chip { flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(15, 23, 42, 0.75); color: #cbd5e1; cursor: pointer; }
+    .theme-chip.active { background: var(--accent-1); color: #fff; border-color: #fff; }
+    .swatch { flex-shrink: 0; width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); cursor: pointer; }
+    .swatch.active { transform: scale(1.18); border-color: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.65); }
+
+    /* HERO ROULETTE + BADGES */
+    .btn-roulette { border: 1px solid rgba(250, 204, 21, 0.65); background: rgba(250, 204, 21, 0.16); color: #fde047; border-radius: 15px; padding: 0 14px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .badge-stack { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+    .status-tag { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; color: #fff; background: #05070e; }
+    .tag-vip  { background: linear-gradient(90deg, #f59e0b, #eab308); color: #05070e; }
+    .tag-pin  { background: #2563eb; }
+    .tag-sold { background: #dc2626; }
+    .tag-drop { background: linear-gradient(90deg, #ff5733, #e11d48); }
+    .car-card.is-vip  { border: 2px solid #facc15 !important; }
+    .car-card.is-sold { opacity: 0.72; }
+    .car-price-old { font-size: 12px; color: #94a3b8; text-decoration: line-through; margin-right: 6px; }
+
+    /* GALLERY SLIDER */
+    .gallery-wrap { position: relative; margin-bottom: 12px; }
+    .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(5, 7, 14, 0.75); color: #fff; font-size: 18px; cursor: pointer; }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+
+    /* SELLER REVIEWS */
+    .rev-box { background: #0b1120; border: 1px solid rgba(250, 204, 21, 0.28); border-radius: 14px; padding: 12px; margin-top: 12px; }
+    .rev-item { padding: 8px 10px; border-radius: 10px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255,255,255,0.06); margin-top: 8px; font-size: 12.5px; }
+    .star-row { display: flex; gap: 6px; margin: 8px 0; }
+    .star-btn { border: 1px solid rgba(250,204,21,0.4); background: rgba(15,23,42,0.85); color: #fde047; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .star-btn.active { background: #facc15; color: #05070e; }
+
+    /* GLOBAL ANNOUNCEMENT POPUP */
+    .announce-bar { padding: 12px 16px; border-radius: 15px; background: linear-gradient(90deg, rgba(234, 179, 8, 0.25), rgba(225, 29, 72, 0.25)); border: 1px solid rgba(250, 204, 21, 0.75); display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800; color: #fef08a; }
+    .announce-bar.show { display: flex; }
+
+    /* MAINTENANCE OVERLAY */
+    .maint-screen { position: fixed; inset: 0; z-index: 3000; background: #05070e; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+    .maint-screen.show { display: flex; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 12% 8%, var(--accent-glow), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.22), transparent 48%),
-        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.18), transparent 48%);
+        radial-gradient(circle at 12% 8%, rgba(255, 87, 51, 0.25), transparent 44%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 92%, rgba(6, 182, 212, 0.22), transparent 48%);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 12px 112px;
+      padding: 14px 12px 108px;
       overflow-x: hidden;
       position: relative;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .fw-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
@@ -77,246 +96,287 @@
     .fw-1 { left: 14%; top: 18%; animation-delay: 0s; color: #fbbf24; }
     .fw-2 { left: 82%; top: 22%; animation-delay: 1.4s; color: #38bdf8; }
     .fw-3 { left: 50%; top: 12%; animation-delay: 2.6s; color: #ec4899; }
+    .fw-4 { left: 22%; top: 58%; animation-delay: 1.9s; color: #10b981; }
+    .fw-5 { left: 78%; top: 62%; animation-delay: 3.1s; color: #a855f7; }
+
     @keyframes fwBurst {
       0% { transform: scale(0.2); opacity: 0; box-shadow: 0 0 0 0 currentColor; }
-      18% { opacity: 0.85; }
-      70% { opacity: 0.45; transform: scale(1); box-shadow: 0 -56px 0 0 currentColor, 40px -40px 0 0 currentColor, 56px 0 0 0 currentColor, 40px 40px 0 0 currentColor, 0 56px 0 0 currentColor, -40px 40px 0 0 currentColor, -56px 0 0 0 currentColor, -40px -40px 0 0 currentColor; }
-      100% { opacity: 0; transform: scale(1.25); }
+      18% { opacity: 0.9; }
+      70% { opacity: 0.55; transform: scale(1); box-shadow: 0 -56px 0 0 currentColor, 40px -40px 0 0 currentColor, 56px 0 0 0 currentColor, 40px 40px 0 0 currentColor, 0 56px 0 0 currentColor, -40px 40px 0 0 currentColor, -56px 0 0 0 currentColor, -40px -40px 0 0 currentColor, 20px -30px 0 0 #fff, -20px 30px 0 0 #fff; }
+      100% { opacity: 0; transform: scale(1.25); box-shadow: 0 -74px 0 -2px currentColor, 52px -52px 0 -2px currentColor, 74px 0 0 -2px currentColor, 52px 52px 0 -2px currentColor, 0 74px 0 -2px currentColor, -52px 52px 0 -2px currentColor, -74px 0 0 -2px currentColor, -52px -52px 0 -2px currentColor, 26px -38px 0 -2px #fff, -26px 38px 0 -2px #fff; }
     }
     body:not(.neon-on) .fw-layer { display: none; }
 
     @keyframes tickerMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .marquee-wrap { overflow: hidden; border-radius: 14px; padding: 10px 0; background: linear-gradient(90deg, rgba(16,185,129,0.2), rgba(56,189,248,0.2), rgba(250,204,21,0.2)); border: 1px solid rgba(56,189,248,0.55); white-space: nowrap; }
-    .marquee-track { display: inline-flex; gap: 32px; padding-left: 16px; animation: tickerMove 18s linear infinite; font-size: 13px; font-weight: 900; }
-    .m-green { color: #4ade80; } .m-cyan { color: #38bdf8; } .m-yellow { color: #fde047; }
+    @keyframes neonTriGlow {
+      0%   { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72), 0 0 0 1px rgba(16, 185, 129, 0.85); border-color: rgba(16, 185, 129, 0.9); }
+      33%  { box-shadow: 0 0 22px rgba(56, 189, 248, 0.78), 0 0 0 1px rgba(56, 189, 248, 0.9); border-color: rgba(56, 189, 248, 0.95); }
+      66%  { box-shadow: 0 0 22px rgba(250, 204, 21, 0.78), 0 0 0 1px rgba(250, 204, 21, 0.9); border-color: rgba(250, 204, 21, 0.95); }
+      100% { box-shadow: 0 0 18px rgba(16, 185, 129, 0.72), 0 0 0 1px rgba(16, 185, 129, 0.85); border-color: rgba(16, 185, 129, 0.9); }
+    }
+    .marquee-wrap { overflow: hidden; border-radius: 14px; padding: 10px 0; background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.2), rgba(250, 204, 21, 0.2)); border: 1px solid rgba(56, 189, 248, 0.65); white-space: nowrap; }
+    body.neon-on .marquee-wrap { animation: neonTriGlow 4.5s linear infinite; }
+    .marquee-track { display: inline-flex; gap: 32px; padding-left: 16px; animation: tickerMove 18s linear infinite; font-size: 13px; font-weight: 900; letter-spacing: 0.3px; }
+    .m-green { color: #4ade80; text-shadow: 0 0 10px rgba(74, 222, 128, 0.75); }
+    .m-cyan  { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.75); }
+    .m-yellow{ color: #fde047; text-shadow: 0 0 10px rgba(253, 224, 71, 0.75); }
+
+    @keyframes neonGlow {
+      0%   { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.95), 0 0 28px rgba(255, 42, 133, 0.42), 0 10px 36px rgba(168, 85, 247, 0.28); }
+      25%  { box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.95), 0 0 32px rgba(168, 85, 247, 0.46), 0 10px 36px rgba(6, 182, 212, 0.30); }
+      50%  { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.95), 0 0 32px rgba(6, 182, 212, 0.46), 0 10px 36px rgba(34, 197, 94, 0.28); }
+      75%  { box-shadow: 0 0 0 1px rgba(255, 87, 51, 0.95), 0 0 30px rgba(255, 87, 51, 0.42), 0 10px 36px rgba(255, 42, 133, 0.30); }
+      100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.95), 0 0 28px rgba(255, 42, 133, 0.42), 0 10px 36px rgba(168, 85, 247, 0.28); }
+    }
+    @keyframes neonGlowSoft { 0%,100% { box-shadow: 0 0 0 1px rgba(255, 42, 133, 0.72), 0 0 20px rgba(255, 42, 133, 0.28); } 50% { box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.78), 0 0 24px rgba(6, 182, 212, 0.32); } }
+    @keyframes neonBtnPulse { 0%,100% { box-shadow: 0 0 22px rgba(255, 87, 51, 0.72), 0 0 0 1px rgba(255, 87, 51, 0.85); } 50% { box-shadow: 0 0 32px rgba(6, 182, 212, 0.82), 0 0 0 1px rgba(168, 85, 247, 0.92); } }
+    @keyframes neonBotPulse { 0%,100% { box-shadow: 0 0 24px rgba(56, 189, 248, 0.85), 0 0 0 2px rgba(56, 189, 248, 0.8); } 50% { box-shadow: 0 0 34px rgba(236, 72, 153, 0.92), 0 0 0 2px rgba(168, 85, 247, 0.88); } }
+    body.neon-on .neon-hero { animation: neonGlow 5.5s linear infinite; }
+    body.neon-on .neon-card { animation: neonGlowSoft 6.5s linear infinite; }
+    body.neon-on .neon-cta  { animation: neonBtnPulse 3.8s ease-in-out infinite; }
+    body.neon-on .neon-bot  { animation: neonBotPulse 3.4s ease-in-out infinite; }
 
     .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
     .glass { background: var(--bg-elevated); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 
-    .xmas-bar { padding: 10px 15px; border-radius: 15px; background: linear-gradient(90deg, rgba(220,38,38,0.25), rgba(245,158,11,0.2), rgba(16,185,129,0.25)); border: 1px solid rgba(251,191,36,0.45); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: #fef08a; }
-
-    .hero { padding: 16px; background: linear-gradient(135deg, rgba(255,87,51,0.14), rgba(168,85,247,0.14)), var(--bg-elevated); }
+    .xmas-bar { padding: 11px 16px; border-radius: 15px; background: linear-gradient(90deg, rgba(220, 38, 38, 0.28), rgba(245, 158, 11, 0.22), rgba(16, 185, 129, 0.28)); border: 1px solid rgba(251, 191, 36, 0.5); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; color: #fef08a; }
+    .hero { padding: 16px; background: linear-gradient(135deg, rgba(255, 87, 51, 0.16), rgba(168, 85, 247, 0.16)), var(--bg-elevated); }
     .brand-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .brand-badge { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0; position: relative; box-shadow: 0 0 18px var(--accent-glow); }
-    .brand-badge::after { content: "🎅"; position: absolute; top: -11px; right: -8px; font-size: 18px; transform: rotate(15deg); }
+    .brand-badge { width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, #ff5733, #e11d48, #7c3aed); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #fff; flex-shrink: 0; position: relative; }
+    .brand-badge::after { content: "🎅"; position: absolute; top: -11px; right: -8px; font-size: 18px; transform: rotate(15deg); pointer-events: none; }
     .brand-info { flex: 1; min-width: 190px; }
-    .title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .title-line h1 { font-size: 19px; font-weight: 900; color: #fff; }
+    .title-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .title-line h1 { font-size: 19px; font-weight: 900; letter-spacing: -0.3px; color: #fff; }
 
-    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #f1f5f9; }
-    .pill-live { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.16); color: #6ee7b7; }
-    .pill-neon { border-color: rgba(168,85,247,0.6); background: rgba(168,85,247,0.24); color: #f3e8ff; cursor: pointer; }
-    .pill-neon.off { border-color: rgba(148,163,184,0.35); background: rgba(30,41,59,0.8); color: #94a3b8; }
-    .pill-auth { border-color: rgba(56,189,248,0.55); background: rgba(14,165,233,0.22); color: #bae6fd; cursor: pointer; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255, 87, 51, 0.35); background: rgba(255, 87, 51, 0.16); color: #ffb4a2; }
+    .pill-live { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pill-neon { border-color: rgba(168, 85, 247, 0.6); background: rgba(168, 85, 247, 0.24); color: #f3e8ff; cursor: pointer; }
+    .pill-neon.off { border-color: rgba(148, 163, 184, 0.35); background: rgba(30, 41, 59, 0.8); color: #94a3b8; }
+    .pill-auth { border-color: rgba(56, 189, 248, 0.55); background: rgba(14, 165, 233, 0.22); color: #bae6fd; cursor: pointer; }
 
-    .theme-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-    .swatch { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
-    .swatch.active { transform: scale(1.2); border-color: #fff; box-shadow: 0 0 10px #fff; }
-    .theme-chip { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255,255,255,0.22); background: rgba(15,23,42,0.75); color: #cbd5e1; cursor: pointer; }
-    .theme-chip.active { background: var(--accent-1); color: #fff; border-color: #fff; }
+    .owner-line { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+    .owner-line strong { color: #e2e8f0; font-weight: 700; }
+    .hero-actions { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .btn-primary { width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), #9333ea); }
+    .btn-primary:active { transform: scale(0.985); }
 
-    .hero-actions { margin-top: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .btn-primary { width: 100%; border: 0; border-radius: 15px; padding: 13px 16px; font-size: 14.5px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); box-shadow: 0 0 18px var(--accent-glow); }
-    .btn-roulette { border: 1px solid rgba(250,204,21,0.65); background: rgba(250,204,21,0.16); color: #fde047; border-radius: 15px; padding: 0 14px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
-
-    .feat-banner { padding: 14px 16px; border-radius: var(--radius-md); border: 1px solid var(--border); display: none; }
+    .feat-banner { padding: 15px 18px; border-radius: var(--radius-md); border: 1px solid var(--border); display: none; }
     .feat-banner.show { display: block; }
     .ad-purple { background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(15,23,42,0.94)); border-color: rgba(168,85,247,0.75); }
-    .ad-gold { background: linear-gradient(135deg, rgba(250,204,21,0.24), rgba(20,16,8,0.94)); border-color: rgba(250,204,21,0.75); }
-    .ad-green { background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(8,24,18,0.94)); border-color: rgba(16,185,129,0.75); }
-    .deal-gold { background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(15,15,26,0.96)); border: 2px solid #facc15; }
-    .deal-fire { background: linear-gradient(135deg, rgba(225,29,72,0.24), rgba(22,8,16,0.96)); border: 2px solid #fb7185; }
+    .ad-gold   { background: linear-gradient(135deg, rgba(250,204,21,0.24), rgba(20,16,8,0.94)); border-color: rgba(250,204,21,0.75); }
+    .ad-green  { background: linear-gradient(135deg, rgba(16,185,129,0.24), rgba(8,24,18,0.94)); border-color: rgba(16,185,129,0.75); }
+    .deal-gold  { background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(15,15,26,0.96)); border: 2px solid #facc15; }
+    .deal-fire  { background: linear-gradient(135deg, rgba(225,29,72,0.24), rgba(22,8,16,0.96)); border: 2px solid #fb7185; }
     .deal-cyber { background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(8,18,36,0.96)); border: 2px solid #38bdf8; }
     .deal-inner { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
-    .deal-img { width: 150px; height: 98px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
+    .deal-img { width: 160px; height: 105px; object-fit: cover; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); }
     .meetup-box { background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(15,23,42,0.94)); border: 1px solid rgba(56,189,248,0.55); }
-    .meetup-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #7dd3fc; font-weight: 700; margin-top: 5px; }
+    .meetup-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: #7dd3fc; font-weight: 700; margin-top: 6px; }
+
+    .rating-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .rate-btn { border: 1px solid rgba(255,255,255,0.16); background: rgba(15,23,42,0.85); color: #f8fafc; border-radius: 11px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; }
+    .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 600px) { .analytics-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ana-card { background: rgba(9,13,26,0.85); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 10px; text-align: center; }
+    .ana-num { font-size: 18px; font-weight: 900; color: #38bdf8; }
+    .ana-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .notif-dot { position: absolute; top: 4px; right: 18%; background: #e11d48; color: #fff; font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; }
+    .notif-dot.show { display: flex; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-card { padding: 12px 14px; border-radius: var(--radius-md); }
-    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .stat-value { font-size: 21px; font-weight: 900; margin-top: 2px; }
-    .stat-value.amber { color: var(--amber); } .stat-value.emerald { color: var(--emerald); }
+    .stat-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 22px; font-weight: 900; margin-top: 2px; }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.emerald { color: var(--emerald); }
 
-    .filter-bar { padding: 13px; display: flex; flex-direction: column; gap: 9px; }
+    .banner { padding: 20px; background: linear-gradient(135deg, rgba(30, 41, 59, 0.82), rgba(15, 23, 42, 0.92)), var(--bg-elevated); }
+    .tag-fire { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 87, 51, 0.18); color: #fef08a; border: 1px solid rgba(251, 191, 36, 0.42); margin-bottom: 10px; }
+    .banner h2 { font-size: 20px; font-weight: 900; line-height: 1.28; margin-bottom: 8px; color: #fff; }
+    .banner p { font-size: 13.5px; line-height: 1.55; color: #cbd5e1; }
+    .banner-bot-row { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 560px) { .banner-bot-row { grid-template-columns: 1fr; } }
+    .btn-bot-banner { width: 100%; border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(14, 116, 144, 0.3); color: #e0f2fe; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .btn-guard-banner { width: 100%; border: 1px solid rgba(16, 185, 129, 0.55); background: rgba(6, 95, 70, 0.36); color: #a7f3d0; border-radius: 14px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 600px) { .info-grid { grid-template-columns: 1fr 1fr; } }
+    .info-card { padding: 14px 16px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 12px; }
+    .info-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .info-icon.green { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .info-icon.blue  { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .info-title { font-size: 14px; font-weight: 800; color: #fff; }
+    .info-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .filter-bar { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .filter-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     @media (min-width: 640px) { .filter-row { grid-template-columns: repeat(4, 1fr); } }
+    .fav-toggle-btn { border: 1px solid rgba(244, 63, 94, 0.45); background: rgba(244, 63, 94, 0.14); color: #fda4af; border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .fav-toggle-btn.active { background: #e11d48; color: #fff; border-color: #fb7185; }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; margin-bottom: 8px; }
-    .section-head h3 { font-size: 14px; font-weight: 800; }
-    .section-head span { font-size: 12px; color: var(--muted); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 0 4px; margin-bottom: 10px; }
+    .section-head h3 { font-size: 14px; font-weight: 800; color: #e2e8f0; }
+    .section-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
 
     .market-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 600px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
+    .empty-state { grid-column: 1 / -1; padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .empty-icon { width: 62px; height: 62px; border-radius: 18px; background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; font-size: 30px; }
 
-    .car-card { overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform 0.2s; }
-    .car-card.is-vip { border: 2px solid #facc15; box-shadow: 0 0 22px rgba(250,204,21,0.3); }
-    .car-card.is-sold { opacity: 0.72; }
+    .car-card { overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s ease, box-shadow 0.2s ease; position: relative; }
     .car-media-wrap { position: relative; }
     .car-photo { width: 100%; height: 180px; object-fit: cover; background: #070a12; display: block; }
     .car-photo-placeholder { width: 100%; height: 180px; background: #080c17; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 800; }
-    .badge-stack { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
-    .status-tag { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; color: #fff; background: #05070e; border: 1px solid rgba(255,255,255,0.2); }
-    .tag-vip { background: linear-gradient(90deg, #f59e0b, #eab308); color: #05070e; }
-    .tag-pin { background: #2563eb; }
-    .tag-sold { background: #dc2626; }
-    .tag-drop { background: linear-gradient(90deg, #ff5733, #e11d48); }
-    .fav-btn { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(5,7,14,0.72); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .view-badge { position: absolute; bottom: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(5,7,14,0.78); border: 1px solid rgba(255,255,255,0.18); font-size: 11px; font-weight: 800; color: #e2e8f0; }
+    .fav-btn { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(5, 7, 14, 0.72); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .view-badge { position: absolute; bottom: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(5, 7, 14, 0.78); border: 1px solid rgba(255,255,255,0.18); font-size: 11px; font-weight: 800; color: #e2e8f0; }
+    .rate-badge { position: absolute; bottom: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(5, 7, 14, 0.82); border: 1px solid rgba(250,204,21,0.45); font-size: 11px; font-weight: 800; color: #fde047; }
 
-    .car-body { padding: 13px; display: flex; flex-direction: column; flex: 1; }
-    .car-model { font-size: 15.5px; font-weight: 900; color: #fff; }
-    .car-spec { font-size: 12px; color: var(--muted); margin-top: 4px; flex: 1; }
-    .car-price { font-size: 18px; font-weight: 900; color: var(--sky); margin-top: 8px; }
-    .car-price-old { font-size: 12px; color: #94a3b8; text-decoration: line-through; margin-right: 6px; font-weight: 600; }
-    .car-seller { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .rating-pill { color: #facc15; font-weight: 800; font-size: 12px; margin-left: 6px; }
+    .car-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+    .car-model  { font-size: 16px; font-weight: 900; color: #fff; }
+    .car-spec   { font-size: 12.5px; color: var(--muted); margin-top: 4px; flex: 1; line-height: 1.45; }
+    .car-price  { font-size: 18px; font-weight: 900; color: var(--sky); margin-top: 10px; }
+    .car-seller { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .car-seller strong { color: #e2e8f0; }
 
-    .btn { border: 0; border-radius: 11px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); }
+    .btn { border: 0; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #ff5733, #e11d48); }
     .btn-sec { background: #1e293b; color: #e2e8f0; }
-    .btn-ok { background: #16a34a; }
+    .btn-ok  { background: #16a34a; }
     .btn-del { background: #dc2626; }
     .btn-sky { background: linear-gradient(90deg, #0ea5e9, #4f46e5); }
     .btn-gold { background: linear-gradient(90deg, #f59e0b, #eab308); color: #05070e; }
     .btn-full { width: 100%; margin-top: 8px; }
-    .card-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 9px; }
+    .card-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 
-    /* GALLERY SLIDER IN DETAILS */
-    .gallery-wrap { position: relative; margin-bottom: 12px; }
-    .detail-hero-img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; background: #070a12; display: block; }
-    .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,7,14,0.75); color: #fff; font-size: 18px; cursor: pointer; }
-    .gal-prev { left: 8px; } .gal-next { right: 8px; }
-    .gal-dots { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
-    .gal-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.28); cursor: pointer; }
-    .gal-dot.active { background: var(--sky); transform: scale(1.2); }
+    .calc-box { margin-top: 6px; padding: 9px 12px; border-radius: 11px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 12px; color: #a7f3d0; font-weight: 700; display: none; }
+    .calc-box.show { display: block; }
 
-    /* REVIEWS */
-    .review-box { background: #0b1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; margin-top: 12px; }
-    .star-row { display: flex; gap: 6px; margin: 6px 0; }
-    .star-btn { font-size: 20px; background: transparent; border: 0; cursor: pointer; filter: grayscale(1); opacity: 0.5; }
-    .star-btn.on { filter: none; opacity: 1; }
-    .review-item { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 7px; margin-top: 7px; font-size: 12px; }
-
-    /* 5-BUTTON BOTTOM NAV BAR */
-    .bottom-nav {
-      position: fixed; left: 10px; right: 10px; bottom: 10px; max-width: 960px; margin: 0 auto;
-      background: rgba(11, 16, 32, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border); border-radius: 22px; padding: 6px;
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; z-index: 900;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.55);
-    }
-    .nav-btn {
-      position: relative; background: transparent; border: 1px solid transparent; color: var(--muted);
-      border-radius: 16px; padding: 9px 2px; font-size: 10.5px; font-weight: 800; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-    }
-    .nav-btn span.ico { font-size: 18px; line-height: 1; }
-    .nav-btn.active { background: rgba(255, 87, 51, 0.16); border-color: var(--accent-1); color: #fff; box-shadow: 0 0 14px var(--accent-glow); }
-    .nav-btn.add-mid { border: 1px solid var(--accent-1); color: #fff; }
-    .nav-badge {
-      position: absolute; top: 3px; right: 12%; background: #e11d48; color: #fff;
-      font-size: 9.5px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 999px;
-      display: none; align-items: center; justify-content: center; padding: 0 4px;
-    }
-    .nav-badge.show { display: flex; }
-
-    /* PANEL, CHAT, FORMS, MODALS */
     .panel { padding: 16px; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chat-box { height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .chat-msg { background: rgba(9,13,26,0.9); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 9px 12px; }
-    .chat-msg.mine { background: rgba(14,165,233,0.2); border-color: rgba(56,189,248,0.45); align-self: flex-end; max-width: 86%; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chat-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .dm-thread-item { padding: 11px 13px; border-radius: 14px; background: rgba(9, 13, 26, 0.88); border: 1px solid rgba(56, 189, 248, 0.28); cursor: pointer; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .chat-box { height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; padding-right: 4px; }
+    .chat-msg { background: rgba(9, 13, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 10px 12px; }
+    .chat-msg.mine { background: rgba(14, 165, 233, 0.2); border-color: rgba(56, 189, 248, 0.45); align-self: flex-end; max-width: 86%; }
+    .chat-msg.theirs { align-self: flex-start; max-width: 86%; }
     .chat-msg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
     .chat-user { font-size: 12px; font-weight: 800; color: #ffb4a2; }
     .chat-time { font-size: 10.5px; color: #64748b; }
-    .chat-text { font-size: 13px; color: #f1f5f9; word-break: break-word; }
+    .chat-text { font-size: 13.5px; color: #f1f5f9; word-break: break-word; }
 
     .chat-form { display: flex; flex-direction: column; gap: 8px; }
-    @media (min-width: 600px) { .chat-form { flex-direction: row; } .chat-name-inp { width: 150px; } }
+    @media (min-width: 600px) { .chat-form { flex-direction: row; } .chat-name-inp { width: 160px; } }
     .chat-input-row { display: flex; gap: 8px; flex: 1; }
 
-    .pending-item { background: rgba(9,13,26,0.85); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 11px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .pending-item { background: rgba(9, 13, 26, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
     @media (min-width: 600px) { .pending-item { flex-direction: row; align-items: center; justify-content: space-between; } }
-    .pending-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pending-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     label.field-label { display: block; font-size: 11.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 10px 11px; border-radius: 12px; border: 1px solid rgba(148,163,184,0.28); background: #090d1a; color: #fff; font-size: 13px; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--sky); }
-    .field { margin-bottom: 9px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input[type="number"], input[type="file"], select, textarea {
+      width: 100%; padding: 10px 11px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.28); background: #090d1a; color: #fff; font-size: 13.5px; outline: none;
+    }
+    .field { margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .hint { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-    .calc-box { margin-top: 6px; padding: 8px 11px; border-radius: 10px; background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35); font-size: 12px; color: #a7f3d0; font-weight: 700; display: none; }
-    .calc-box.show { display: block; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 14px; z-index: 1000; }
+    .detail-hero-img { width: 100%; height: 210px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; background: #070a12; display: block; }
+    .detail-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #0b1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .detail-top-label { font-size: 11.5px; color: var(--muted); }
+    .detail-top-val { font-size: 15px; font-weight: 900; color: #fff; margin-top: 2px; }
+    .detail-desc-box { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+    .spec-table-box { background: #0b1120; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; }
+    .spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13px; }
+    .spec-row:last-child { border-bottom: 0; }
+    .spec-key { color: var(--muted); font-weight: 600; }
+    .spec-val { color: #f8fafc; font-weight: 800; }
+    .contact-card { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); font-size: 13px; color: #d1fae5; }
+
+    .modal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 14px; z-index: 1000; }
     .modal.open { display: flex; }
-    .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 18px; border-radius: 22px; background: #0f1629; border: 1px solid var(--border); }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .close-x { width: 32px; height: 32px; border-radius: 10px; border: 0; background: #1e293b; color: #cbd5e1; font-size: 20px; cursor: pointer; }
+    .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 20px; border-radius: 22px; background: #0f1629; border: 1px solid var(--border); }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .close-x { width: 34px; height: 34px; border-radius: 10px; border: 0; background: #1e293b; color: #cbd5e1; font-size: 20px; cursor: pointer; }
 
-    .detail-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #0b1120; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-    .spec-table-box { background: #0b1120; border-radius: 14px; padding: 12px; }
-    .spec-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; }
-    .spec-key { color: var(--muted); } .spec-val { color: #f8fafc; font-weight: 800; }
+    .bot-modal-card { width: 100%; max-width: 440px; height: 82vh; max-height: 620px; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #0f1629; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .bot-header { padding: 14px; background: #0b1120; border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 10px; }
+    .bot-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bot-identity { display: flex; align-items: center; gap: 10px; }
+    .bot-avatar { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #0ea5e9, #6366f1); display: flex; align-items: center; justify-content: center; font-size: 19px; }
+    .bot-title { font-size: 14px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .bot-dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block; }
+    .bot-sub { font-size: 11px; color: #7dd3fc; font-weight: 600; }
+    .lang-bar { display: flex; gap: 6px; }
+    .lang-btn { border: 1px solid rgba(148, 163, 184, 0.25); background: #1e293b; color: #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .lang-btn.active { background: rgba(14, 165, 233, 0.26); border-color: #38bdf8; color: #e0f2fe; }
+    .bot-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #070b16; }
+    .bot-msg-wrap { display: flex; flex-direction: column; }
+    .bot-msg-wrap.bot  { align-items: flex-start; }
+    .bot-msg-wrap.user { align-items: flex-end; }
+    .bot-bubble { max-width: 88%; padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+    .bot-msg-wrap.bot .bot-bubble { background: #172036; color: #f1f5f9; }
+    .bot-msg-wrap.user .bot-bubble { background: linear-gradient(90deg, #0ea5e9, #4f46e5); color: #fff; }
+    .bot-meta { font-size: 10px; color: #64748b; margin-top: 3px; }
+    .bot-typing { display: none; padding: 6px 14px; font-size: 12px; font-weight: 700; color: #7dd3fc; background: #070b16; }
+    .bot-typing.show { display: flex; }
+    .bot-chips { padding: 8px 12px; background: #0b1120; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .bot-chip { white-space: nowrap; flex-shrink: 0; border: 1px solid rgba(56, 189, 248, 0.35); background: #172036; color: #bae6fd; border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .bot-form { padding: 10px 12px; background: #0b1120; display: flex; gap: 8px; }
 
-    /* MAINTENANCE OVERLAY */
-    #maintOverlay { position: fixed; inset: 0; background: #05070e; z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
-    #maintOverlay.show { display: flex; }
+    .float-bot { position: fixed; right: 16px; bottom: 88px; width: 56px; height: 56px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: 24px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
+    .float-guard { position: fixed; right: 16px; bottom: 152px; width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, #059669, #0f766e); color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
 
-    /* ANNOUNCEMENT BAR */
-    #globalAnnounceModal .modal-card { border: 2px solid #facc15; text-align: center; }
+    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; background: rgba(11, 16, 32, 0.96); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; z-index: 900; }
+    .nav-btn { position: relative; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 13px; padding: 10px 4px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .nav-btn span.ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active { background: rgba(255, 87, 51, 0.2); border-color: rgba(255, 87, 51, 0.45); color: #ff9b85; }
+    .nav-btn.add-mid { border: 1px solid var(--accent-1); color: #fff; }
+    .nav-badge { position: absolute; top: 4px; right: 14%; background: var(--accent-1); color: #fff; font-size: 9.5px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .nav-badge.show { display: inline-flex; }
 
-    .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; background: #16a34a; z-index: 4000; }
+    .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; background: #16a34a; z-index: 2000; }
     .toast.show { display: block; }
     .hidden { display: none !important; }
-    .empty-state { grid-column: 1 / -1; padding: 34px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    @media (min-width: 600px) { .analytics-grid { grid-template-columns: repeat(4, 1fr); } }
-    .ana-card { background: rgba(9,13,26,0.85); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 9px; text-align: center; }
-    .ana-num { font-size: 17px; font-weight: 900; color: var(--sky); }
-    .ana-lbl { font-size: 10.5px; color: var(--muted); }
   </style>
 </head>
 <body class="neon-on" data-theme="neon" data-accent="default">
 
-  <div class="fw-layer" aria-hidden="true"><span class="fw fw-1"></span><span class="fw fw-2"></span><span class="fw fw-3"></span></div>
+  <div id="maintScreen" class="maint-screen">
+    <div style="font-size:52px;">🔧</div>
+    <h2 style="font-size:24px;font-weight:900;color:#fde047;">მიმდინარეობს განახლება</h2>
+    <p id="maintMsg" style="max-width:420px;color:#cbd5e1;font-size:14px;">NSR MARKET-ზე ტარდება ტექნიკური სამუშაოები. მალე დავბრუნდებით!</p>
+    <button type="button" id="maintAdminBypass" class="btn btn-sec">👑 ადმინის შესვლა</button>
+  </div>
+
+  <div class="fw-layer" aria-hidden="true">
+    <span class="fw fw-1"></span><span class="fw fw-2"></span><span class="fw fw-3"></span><span class="fw fw-4"></span><span class="fw fw-5"></span>
+  </div>
   <div id="toast" class="toast"></div>
 
-  <!-- MAINTENANCE MODE OVERLAY -->
-  <div id="maintOverlay">
-    <div style="font-size:54px;margin-bottom:12px;">🛠️</div>
-    <h1 style="font-size:24px;font-weight:900;margin-bottom:8px;">მიმდინარეობს განახლება</h1>
-    <p style="color:#94a3b8;max-width:340px;font-size:14px;margin-bottom:18px;">NSR MARKET მალე დაბრუნდება ახალი ფუნქციებით. გთხოვ სცადო რამდენიმე წუთში.</p>
-    <button type="button" id="maintAdminBypassBtn" class="btn btn-sec">👑 ადმინის შესვლა</button>
-  </div>
-
-  <!-- GLOBAL ANNOUNCEMENT POPUP -->
-  <div id="globalAnnounceModal" class="modal">
-    <div class="modal-card" style="max-width:380px;">
-      <div style="font-size:38px;margin-bottom:8px;">📢</div>
-      <h3 style="margin-bottom:8px;color:#fde047;">NSR განცხადება</h3>
-      <p id="globalAnnounceText" style="font-size:14px;line-height:1.5;color:#f1f5f9;margin-bottom:16px;"></p>
-      <button type="button" id="closeAnnounceBtn" class="btn btn-gold btn-full">გასაგებია ✅</button>
-    </div>
-  </div>
-
   <div class="container">
-    <div class="marquee-wrap">
+    <div id="globalAnnounceBar" class="announce-bar">
+      <span id="globalAnnounceText"></span>
+      <button type="button" id="closeAnnounceBtn" class="close-x" style="width:28px;height:28px;font-size:16px;">&times;</button>
+    </div>
+
+    <div class="marquee-wrap" aria-label="NSR Announcement">
       <div class="marquee-track">
         <span class="m-green">🎄 2027-წელს გილოცავთ!</span>
         <span class="m-cyan">💎 NSR MARKET • CPM 2 საუკეთესო ბაზარი</span>
         <span class="m-yellow">🛡️ 100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე</span>
-        <span class="m-green">🎄 2027-წელს გილოცავთ!</span>
-        <span class="m-cyan">💎 NSR MARKET • CPM 2 საუკეთესო ბაზარი</span>
+        <span class="m-green">🔒 პირადი მიმოწერა საიტში • განცხადებები ავტორიზაციით!</span>
+        <span class="m-cyan">🎄 2027-წელს გილოცავთ!</span>
+        <span class="m-yellow">💎 NSR MARKET • CPM 2 საუკეთესო ბაზარი</span>
       </div>
     </div>
 
-    <div class="xmas-bar">
+    <div class="xmas-bar neon-card">
       <span>🎄 2027-წელს გილოცავთ!</span>
       <span>🎁 100% გარანტია • 10% მხოლოდ გაყიდულ ნივთზე</span>
     </div>
 
-    <header class="glass hero">
+    <header class="glass neon-hero hero">
       <div class="brand-row">
         <div class="brand-badge">NSR</div>
         <div class="brand-info">
@@ -325,17 +385,16 @@
             <span class="pill">CPM 2</span>
             <span class="pill pill-live">● FIREBASE LIVE</span>
             <button type="button" id="neonToggleBtn" class="pill pill-neon">🌈 ნეონი: XL</button>
-            <button type="button" id="authStatusBtn" class="pill pill-auth">🔐 Google შესვლა</button>
+            <button type="button" id="pwaInstallBtn" class="pill pill-auth" style="display:none;">📱 აპლიკაციად</button>
+            <button type="button" id="authStatusBtn" class="pill pill-auth">🔐 რეგისტრაცია</button>
           </div>
-          <p class="owner-line" style="font-size:12px;color:var(--muted);margin-top:4px;">Owner: <strong style="color:#fff;">maln777</strong> • Admins: <strong style="color:#fff;">mikheil0.</strong>, <strong style="color:#fff;">{NSR} bubu</strong></p>
-
-          <!-- 3 THEMES & CUSTOM ACCENT COLORS -->
+          <p class="owner-line">Owner: <strong>maln777</strong> • Admins: <strong>mikheil0.</strong>, <strong>{NSR} bubu</strong></p>
           <div class="theme-bar">
             <button type="button" class="theme-chip active" data-set-theme="neon">Neon</button>
             <button type="button" class="theme-chip" data-set-theme="glass">Glass</button>
             <button type="button" class="theme-chip" data-set-theme="cyber">Cyber</button>
-            <span style="width:1px;height:14px;background:rgba(255,255,255,0.2);margin:0 2px;"></span>
-            <button type="button" class="swatch active" data-set-accent="default" style="background:#ff5733;" title="Default Red"></button>
+            <span style="width:1px;height:14px;background:rgba(255,255,255,0.2);margin:0 2px;flex-shrink:0;"></span>
+            <button type="button" class="swatch active" data-set-accent="default" style="background:#ff5733;" title="Default"></button>
             <button type="button" class="swatch" data-set-accent="bmw" style="background:#0066ff;" title="BMW Blue"></button>
             <button type="button" class="swatch" data-set-accent="amg" style="background:#10b981;" title="AMG Green"></button>
             <button type="button" class="swatch" data-set-accent="purple" style="background:#9333ea;" title="Cyber Purple"></button>
@@ -343,9 +402,8 @@
           </div>
         </div>
       </div>
-
       <div class="hero-actions">
-        <button type="button" id="openAddBtn" class="btn-primary">+ მანქანის დამატება</button>
+        <button type="button" id="openAddBtn" class="btn-primary neon-cta">+ მანქანის დამატება</button>
         <button type="button" id="rouletteBtn" class="btn-roulette">🎲 გამაკვირვე</button>
       </div>
     </header>
@@ -353,16 +411,15 @@
     <section class="stats-grid">
       <div class="glass stat-card"><div class="stat-label">აქტიური</div><div id="activeCnt" class="stat-value">0</div></div>
       <div class="glass stat-card"><div class="stat-label">Pending</div><div id="pendingCnt" class="stat-value amber">0</div></div>
-      <div class="glass stat-card"><div class="stat-label">გარანტია</div><div class="stat-value emerald">100%</div></div>
+      <div class="glass stat-card"><div class="stat-label">გარანტია</div><div id="guaranteeVal" class="stat-value emerald">100%</div></div>
     </section>
 
-    <!-- MARKET TAB -->
     <main id="tab-market" class="container" style="padding:0;">
       <section id="adBannerDisplay" class="feat-banner ad-purple">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
-            <span class="pill pill-live" style="margin-bottom:4px;">📢 სპონსორი</span>
-            <div id="adBannerText" style="font-size:14px;font-weight:800;color:#fff;"></div>
+            <span class="pill pill-live" style="margin-bottom:5px;">📢 სპონსორი / ბანერი</span>
+            <div id="adBannerText" style="font-size:14.5px;font-weight:800;color:#fff;"></div>
           </div>
           <a id="adBannerLink" href="#" target="_blank" class="btn btn-sky" style="text-decoration:none;">გადასვლა →</a>
         </div>
@@ -370,845 +427,396 @@
 
       <section id="dealDisplay" class="feat-banner deal-gold">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span class="pill" style="background:rgba(250,204,21,0.2);color:#fde047;border-color:#facc15;">🔥 დღის შეთავაზება</span>
+          <span class="pill" style="background:rgba(250,204,21,0.2);color:#fde047;border-color:#facc15;">🔥 დღის საუკეთესო შეთავაზება</span>
           <span id="dealTag" style="font-size:12px;font-weight:800;color:#fde047;"></span>
         </div>
         <div class="deal-inner">
           <img id="dealImg" class="deal-img" src="" alt="Deal Car" />
-          <div style="flex:1;min-width:180px;">
-            <div id="dealTitle" style="font-size:16px;font-weight:900;color:#fff;"></div>
-            <div id="dealPrice" style="font-size:18px;font-weight:900;color:var(--sky);margin:3px 0;"></div>
-            <button type="button" id="dealViewBtn" class="btn btn-gold">🔍 დეტალები</button>
+          <div style="flex:1;min-width:190px;">
+            <div id="dealTitle" style="font-size:17px;font-weight:900;color:#fff;"></div>
+            <div id="dealPrice" style="font-size:19px;font-weight:900;color:#38bdf8;margin:4px 0;"></div>
+            <div id="dealSpec" style="font-size:12px;color:#cbd5e1;margin-bottom:8px;"></div>
+            <button type="button" id="dealViewBtn" class="btn btn-gold">🔍 დეტალურად ნახვა</button>
           </div>
         </div>
       </section>
 
       <section id="meetupDisplay" class="feat-banner meetup-box">
-        <span class="pill pill-auth" style="margin-bottom:4px;">🎮 NSR ივენთი</span>
-        <div id="meetupTitle" style="font-size:15.5px;font-weight:900;color:#fff;"></div>
-        <div class="meetup-meta"><span id="meetupDate"></span><span id="meetupMap"></span><span id="meetupServer"></span></div>
+        <div>
+          <span class="pill pill-auth" style="margin-bottom:5px;">🎮 NSR ივენთი / შეკრება</span>
+          <div id="meetupTitle" style="font-size:16px;font-weight:900;color:#fff;"></div>
+          <div class="meetup-meta"><span id="meetupDate"></span><span id="meetupMap"></span><span id="meetupServer"></span></div>
+        </div>
       </section>
 
-      <section class="glass filter-bar">
-        <input id="searchInp" type="text" placeholder="🔍 მოძებნე მანქანა (BMW, Toyota, M5...)" />
+      <section class="glass neon-card banner">
+        <span class="tag-fire">✨ 2027-წელს გილოცავთ! • საქართველოს #1 ავტო-ბაზარი 🎄</span>
+        <h2>იყიდე და გაყიდე CPM 2-ის მანქანები 100% გარანტიით</h2>
+        <p>ყველა განცხადება გადის ადმინის მოდერაციას და AI დაცვის შემოწმებას. გარანტია არის 100%, ხოლო 10% საკომისიოს იხდით მხოლოდ გაყიდულ ნივთზე.</p>
+        <div class="banner-bot-row">
+          <button type="button" id="openBotBtn" class="btn-bot-banner">🤖 დახმარების ბოტი</button>
+          <button type="button" id="openGuardBotBtn" class="btn-guard-banner">🛡️ დაცვის AI ბოტი</button>
+        </div>
+      </section>
+
+      <section class="info-grid">
+        <div class="glass neon-card info-card"><div class="info-icon green">🛡️</div><div><div class="info-title">NSR AI Guard Active</div><div class="info-sub">სკამის, ლინკების და სპამის ავტო-ფილტრი</div></div></div>
+        <div class="glass neon-card info-card"><div class="info-icon blue">💎</div><div><div class="info-title">100% გარანტია • 10% გაყიდულზე</div><div class="info-sub">საკომისიო მხოლოდ გაყიდულ ნივთზე</div></div></div>
+      </section>
+
+      <section class="glass neon-card filter-bar">
+        <input id="searchInp" type="text" placeholder="🔍 მოძებნე მანქანა (მაგ: BMW, Toyota, M5...)" />
         <div class="filter-row">
-          <select id="filterFuel"><option value="">⛽ საწვავი: ყველა</option><option value="ბენზინი">ბენზინი</option><option value="დიზელი">დიზელი</option><option value="ჰიბრიდი">ჰიბრიდი</option><option value="ელექტრო">ელექტრო</option></select>
-          <select id="filterGearbox"><option value="">⚙️ კოლოფი: ყველა</option><option value="ავტომატიკა">ავტომატიკა</option><option value="მექანიკა">მექანიკა</option><option value="ტიპტრონიკი">ტიპტრონიკი</option></select>
+          <select id="filterFuel"><option value="">⛽ საწვავი: ყველა</option><option value="ბენზინი">ბენზინი</option><option value="დიზელი">დიზელი</option><option value="ჰიბრიდი">ჰიბრიდი</option><option value="ელექტრო">ელექტრო</option><option value="გაზი/ბენზინი">გაზი/ბენზინი</option></select>
+          <select id="filterGearbox"><option value="">⚙️ კოლოფი: ყველა</option><option value="ავტომატიკა">ავტომატიკა</option><option value="მექანიკა">მექანიკა</option><option value="ტიპტრონიკი">ტიპტრონიკი</option><option value="ვარიატორი">ვარიატორი</option></select>
           <select id="filterSort"><option value="new">🆕 ახლები ჯერ</option><option value="low">💸 იაფიდან ძვირამდე</option><option value="high">💎 ძვირიდან იაფამდე</option><option value="views">👁️ პოპულარული</option></select>
-          <button type="button" id="clearFiltersBtn" class="btn btn-sec">↺ გასუფთავება</button>
+          <button type="button" id="favOnlyBtn" class="fav-toggle-btn">❤️ ფავორიტები (<span id="favCnt">0</span>)</button>
         </div>
       </section>
 
       <section>
-        <div class="section-head"><h3 id="marketHeading">აქტიური განცხადებები</h3><span id="listingBadge">0 მანქანა</span></div>
+        <div class="section-head"><h3>აქტიური განცხადებები</h3><span id="listingBadge">0 მანქანა</span></div>
         <div id="marketList" class="market-grid"></div>
       </section>
     </main>
 
     <!-- CHAT TAB -->
     <section id="tab-chat" class="glass panel hidden">
-      <div class="panel-head">
-        <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი</h3>
-        <div style="display:flex;gap:6px;">
-          <button type="button" id="clearChatAdminBtn" class="btn btn-del hidden" style="padding:5px 9px;font-size:11px;">🗑️ გასუფთავება</button>
-          <span style="font-size:12px;font-weight:700;color:#10b981;">● Online</span>
-        </div>
+      <div class="chat-switch">
+        <button type="button" id="subTabPublic" class="btn btn-sky">🌍 საჯარო ჩატი</button>
+        <button type="button" id="subTabDM" class="btn btn-sec">🔒 პირადი მიმოწერა</button>
       </div>
-      <div id="chatBox" class="chat-box"></div>
-      <form id="liveChatForm" class="chat-form">
-        <input id="chatName" type="text" class="chat-name-inp" placeholder="შენი სახელი" />
-        <div class="chat-input-row">
-          <input id="chatText" type="text" placeholder="დაწერე შეტყობინება..." />
-          <button type="submit" class="btn">გაგზავნა</button>
+      <div id="publicChatWrap">
+        <div class="panel-head">
+          <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი</h3>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="adminClearChatBtn" class="btn btn-del hidden" style="padding:6px 10px;font-size:11.5px;">🧹 ჩატის გასუფთავება</button>
+            <span style="font-size:12px;font-weight:700;color:#10b981;">● Online + AI Guard</span>
+          </div>
         </div>
-      </form>
+        <div id="chatBox" class="chat-box"></div>
+        <form id="liveChatForm" class="chat-form">
+          <input id="chatName" type="text" class="chat-name-inp" placeholder="შენი სახელი" />
+          <div class="chat-input-row">
+            <input id="chatText" type="text" placeholder="დაწერე შეტყობინება..." />
+            <button type="submit" class="btn">გაგზავნა</button>
+          </div>
+        </form>
+      </div>
+      <div id="dmInboxWrap" class="hidden">
+        <div class="panel-head"><h3 style="font-size:16px;font-weight:900;">🔒 ჩემი პირადი მიმოწერები</h3><span style="font-size:11.5px;color:#7dd3fc;">ხედავთ მხოლოდ შენ და მეორე მხარე</span></div>
+        <div id="dmThreadList"></div>
+      </div>
     </section>
 
     <!-- ADMIN TAB -->
     <section id="tab-admin" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
       <div class="glass panel">
         <div class="panel-head" style="margin-bottom:0;">
-          <div>
-            <h3 style="font-size:16px;font-weight:900;">👑 ადმინ-პანელი</h3>
-            <p style="font-size:11.5px;color:var(--muted);">მოწყობილობაზე დამახსოვრებულია ✅</p>
-          </div>
-          <div style="display:flex;gap:6px;">
+          <div><h3 style="font-size:16px;font-weight:900;">👑 ადმინ-პანელი</h3><p style="font-size:12px;color:var(--muted);margin-top:2px;">Admins: mikheil0., {NSR} bubu • Owner: maln777</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="toggleMaintBtn" class="btn btn-gold">🔧 Maintenance: OFF</button>
             <button type="button" id="logoutBtn" class="btn btn-sec">გასვლა</button>
             <button type="button" id="clearAllBtn" class="btn btn-del">ყველას წაშლა</button>
           </div>
         </div>
       </div>
 
-      <!-- ANALYTICS -->
       <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:var(--sky);">📊 სტატისტიკა</h4>
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#38bdf8;">📊 ადმინის სტატისტიკა (Analytics)</h4>
         <div class="analytics-grid">
           <div class="ana-card"><div class="ana-num" id="anaViews">0</div><div class="ana-lbl">სულ ნახვა</div></div>
           <div class="ana-card"><div class="ana-num" id="anaCars">0</div><div class="ana-lbl">აქტიური</div></div>
-          <div class="ana-card"><div class="ana-num" id="anaBanned">0</div><div class="ana-lbl">დაბლოკილი</div></div>
-          <div class="ana-card"><div class="ana-num" id="anaTop" style="font-size:12px;color:#fde047;">—</div><div class="ana-lbl">ტოპ მანქანა</div></div>
+          <div class="ana-card"><div class="ana-num" id="anaDms">0</div><div class="ana-lbl">DM ჩატები</div></div>
+          <div class="ana-card"><div class="ana-num" id="anaTop" style="font-size:12.5px;color:#fde047;">—</div><div class="ana-lbl">პოპულარული</div></div>
         </div>
       </div>
 
-      <!-- MAINTENANCE & ANNOUNCEMENT -->
       <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:#fde047;">📢 გლობალური შეტყობინება & ტექნიკური რეჟიმი</h4>
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fde047;">📣 გლობალური შეტყობინება / Popup (Announcement)</h4>
         <div class="field"><input id="admAnnounceInp" type="text" placeholder="მაგ: საღამოს 22:00-ზე გვაქვს შეკრება!" /></div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <button type="button" id="sendAnnounceBtn" class="btn btn-gold">გაგზავნა ყველას</button>
-          <button type="button" id="clearAnnounceBtn" class="btn btn-sec">გასუფთავება</button>
-        </div>
-        <button type="button" id="toggleMaintBtn" class="btn btn-del btn-full">🛠️ ტექნიკური რეჟიმი: გამორთულია</button>
-      </div>
-
-      <!-- BAN / BLACKLIST -->
-      <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:#fb7185;">🚫 მომხმარებლის დაბლოკვა (Ban)</h4>
-        <div style="display:flex;gap:8px;margin-bottom:8px;">
-          <input id="banInp" type="text" placeholder="Email ან სახელი..." />
-          <button type="button" id="addBanBtn" class="btn btn-del" style="flex-shrink:0;">დაბლოკვა</button>
-        </div>
-        <div id="banList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
-      </div>
-
-      <!-- ACTIVE CARS MANAGER (SOLD / VIP / PIN) -->
-      <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:#38bdf8;">🚘 აქტიური მანქანების მართვა (SOLD / VIP / PIN)</h4>
-        <div id="adminActiveList"></div>
-      </div>
-
-      <!-- PENDING LIST -->
-      <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;">⏳ Pending მოდერაცია</h4>
-        <div id="pendingList"></div>
-      </div>
-
-      <!-- DEAL / MEETUP / AD -->
-      <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:#fde047;">🔥 დღის შეთავაზება</h4>
-        <div class="field"><select id="admDealCar"></select></div>
         <div class="grid-2">
-          <select id="admDealTheme"><option value="deal-gold">Gold VIP</option><option value="deal-fire">Fire Red</option><option value="deal-cyber">Cyber Cyan</option></select>
-          <input id="admDealTag" type="text" placeholder="წარწერა..." />
-        </div>
-        <div class="grid-2" style="margin-top:8px;">
-          <button type="button" id="saveDealBtn" class="btn btn-gold">ჩართვა</button>
-          <button type="button" id="clearDealBtn" class="btn btn-del">გამორთვა</button>
+          <button type="button" id="saveAnnounceBtn" class="btn btn-gold">გამოქვეყნება</button>
+          <button type="button" id="clearAnnounceBtn" class="btn btn-del">გამორთვა</button>
         </div>
       </div>
 
       <div class="glass panel">
-        <h4 style="font-size:13.5px;font-weight:800;margin-bottom:9px;color:#7dd3fc;">🎮 ივენთი / შეკრება</h4>
-        <div class="field"><input id="admMeetTitle" type="text" placeholder="სათაური..." /></div>
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fb7185;">👥 მომხმარებლების დაბანვა / ბლექლისტი (Ban / Block)</h4>
         <div class="grid-2">
-          <input id="admMeetDate" type="text" placeholder="თარიღი & დრო" />
-          <input id="admMeetMap" type="text" placeholder="რუკა" />
+          <div class="field"><input id="admBanTarget" type="text" placeholder="Email ან სახელი (მაგ: user@gmail.com)" /></div>
+          <div class="field" style="display:flex;align-items:flex-start;"><button type="button" id="addBanBtn" class="btn btn-del" style="width:100%;">🚫 დაბლოკვა</button></div>
         </div>
-        <div class="field" style="margin-top:8px;"><input id="admMeetServer" type="text" placeholder="სერვერის ID" /></div>
-        <div class="grid-2">
-          <button type="button" id="saveMeetBtn" class="btn btn-sky">გამოცხადება</button>
-          <button type="button" id="clearMeetBtn" class="btn btn-del">წაშლა</button>
-        </div>
+        <div id="banListBox"></div>
       </div>
+
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fde047;">🔥 დღის საუკეთესო შეთავაზება (Deal of the Day)</h4>
+        <div class="field"><label class="field-label">აირჩიე მანქანა</label><select id="admDealCar"></select></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">დიზაინის სტილი</label><select id="admDealTheme"><option value="deal-gold">Gold VIP</option><option value="deal-fire">Fire Red</option><option value="deal-cyber">Cyber Cyan</option></select></div>
+          <div class="field"><label class="field-label">მოკლე წარწერა</label><input id="admDealTag" type="text" placeholder="მაგ: ფასდაკლება დღეს!" /></div>
+        </div>
+        <div class="grid-2"><button type="button" id="saveDealBtn" class="btn btn-gold">შენახვა & ჩართვა</button><button type="button" id="clearDealBtn" class="btn btn-del">გამორთვა</button></div>
+      </div>
+
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#7dd3fc;">🎮 ივენთების / შეკრებების ბანერი</h4>
+        <div class="field"><label class="field-label">სათაური</label><input id="admMeetTitle" type="text" placeholder="მაგ: ღამის დრიფტ-შეკრება!" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">თარიღი & დრო</label><input id="admMeetDate" type="text" placeholder="შაბათი, 22:00" /></div>
+          <div class="field"><label class="field-label">რუკა</label><input id="admMeetMap" type="text" placeholder="City 1 / Mountain" /></div>
+        </div>
+        <div class="field"><label class="field-label">სერვერის ID</label><input id="admMeetServer" type="text" placeholder="ID: NSR-777" /></div>
+        <div class="grid-2"><button type="button" id="saveMeetBtn" class="btn btn-sky">გამოცხადება</button><button type="button" id="clearMeetBtn" class="btn btn-del">წაშლა</button></div>
+      </div>
+
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#d8b4fe;">🏎️ სპონსორის / ბანერის მართვა</h4>
+        <div class="field"><label class="field-label">ტექსტი</label><input id="admAdText" type="text" placeholder="NSR Discord სერვერი" /></div>
+        <div class="grid-2">
+          <div class="field"><label class="field-label">ლინკი (URL)</label><input id="admAdLink" type="text" placeholder="https://discord.gg/..." /></div>
+          <div class="field"><label class="field-label">დიზაინი</label><select id="admAdTheme"><option value="ad-purple">Neon Purple</option><option value="ad-gold">Gold VIP</option><option value="ad-green">Emerald Green</option></select></div>
+        </div>
+        <div class="grid-2"><button type="button" id="saveAdBtn" class="btn btn-ok">ბანერის ჩართვა</button><button type="button" id="clearAdBtn" class="btn btn-del">გამორთვა</button></div>
+      </div>
+
+      <div class="glass panel"><h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#38bdf8;">🚘 აქტიური მანქანების მართვა (SOLD / VIP / Pin)</h4><div id="adminActiveList"></div></div>
+      <div class="glass panel"><h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#e2e8f0;">Pending მოდერაცია</h4><div id="pendingList"></div></div>
     </section>
   </div>
 
-  <!-- 5-BUTTON BOTTOM NAV BAR -->
+  <button type="button" id="floatGuardBtn" class="float-guard neon-card" title="დაცვის AI ბოტი">🛡️</button>
+  <button type="button" id="floatBotBtn" class="float-bot neon-bot" title="დახმარების ბოტი">🤖</button>
+
   <nav class="bottom-nav">
     <button type="button" id="navMarket" class="nav-btn active"><span class="ico">🚗</span><span>მარკეტი</span></button>
-    <button type="button" id="navFavs" class="nav-btn"><span class="ico">❤️</span><span>ფავორიტები</span><span id="favBadge" class="nav-badge">0</span></button>
+    <button type="button" id="navFavs" class="nav-btn"><span class="ico">❤️</span><span>ფავორიტები</span><span id="favNavBadge" class="nav-badge">0</span></button>
     <button type="button" id="navAdd" class="nav-btn add-mid"><span class="ico">➕</span><span>დამატება</span></button>
-    <button type="button" id="navChat" class="nav-btn"><span class="ico">💬</span><span>ჩატი</span><span id="chatNotifDot" class="nav-badge">0</span></button>
-    <button type="button" id="navAdmin" class="nav-btn"><span class="ico">👑</span><span>ადმინი</span></button>
+    <button type="button" id="navChat" class="nav-btn"><span class="ico">💬</span><span>ჩატი</span><span id="chatNotifDot" class="notif-dot">0</span></button>
+    <button type="button" id="navAdmin" class="nav-btn"><span class="ico">👑</span><span>ადმინი</span><span id="pendingNavBadge" class="nav-badge">0</span></button>
   </nav>
 
-  <!-- ADD / EDIT CAR MODAL (MULTI-PHOTO 3-4 COMPRESSED) -->
-  <div id="addModal" class="modal">
-    <div class="modal-card">
-      <div class="modal-head"><h3 id="addModalTitle">🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
-      <div class="grid-2">
-        <div class="field"><label class="field-label">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="BMW" /></div>
-        <div class="field"><label class="field-label">მოდელი *</label><input id="mModel" type="text" placeholder="M5 F10" /></div>
+  <!-- DM Modal -->
+  <div id="dmModal" class="modal">
+    <div class="bot-modal-card">
+      <div class="bot-header">
+        <div class="bot-header-top">
+          <div class="bot-identity"><div class="bot-avatar" style="background:linear-gradient(135deg,#10b981,#0ea5e9);">🔒</div><div><div id="dmTitle" class="bot-title">პირადი ჩატი</div><div id="dmSub" class="bot-sub">მხოლოდ ორმა მომხმარებელმა იცის</div></div></div>
+          <button type="button" id="closeDmBtn" class="close-x">&times;</button>
+        </div>
       </div>
-      <div class="grid-2">
-        <div class="field"><label class="field-label">წელი *</label><input id="mYear" type="number" placeholder="2018" /></div>
-        <div class="field"><label class="field-label">გარბენი *</label><input id="mMileage" type="text" placeholder="120,000 კმ" /></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label class="field-label">საწვავი *</label><select id="mFuel"><option value="ბენზინი">ბენზინი</option><option value="დიზელი">დიზელი</option><option value="ჰიბრიდი">ჰიბრიდი</option><option value="ელექტრო">ელექტრო</option></select></div>
-        <div class="field"><label class="field-label">ძრავი *</label><input id="mEngine" type="text" placeholder="4.4 V8" /></div>
-      </div>
-      <div class="grid-2">
-        <div class="field"><label class="field-label">კოლოფი *</label><select id="mGearbox"><option value="ავტომატიკა">ავტომატიკა</option><option value="მექანიკა">მექანიკა</option><option value="ტიპტრონიკი">ტიპტრონიკი</option></select></div>
-        <div class="field"><label class="field-label">ფერი *</label><input id="mColor" type="text" placeholder="შავი" /></div>
-      </div>
-      <div class="field">
-        <label class="field-label">ფასი *</label>
-        <input id="mPrice" type="text" placeholder="1,200,000 Cr" />
-        <div id="feeCalcBox" class="calc-box"></div>
-      </div>
-      <div class="field"><label class="field-label">აღწერა *</label><textarea id="mSpec" rows="3" placeholder="დეტალები..."></textarea></div>
-      <div class="field"><label class="field-label">საკონტაქტო *</label><input id="mSeller" type="text" placeholder="ტელ / Discord / IG" /></div>
-      <div class="field">
-        <label class="field-label">ფოტოები (აირჩიე 1–4 ფოტო • ავტო-შეკუმშვა)</label>
-        <input id="mPhotos" type="file" accept="image/*" multiple />
-        <div id="photoCountHint" class="hint">ტრაფიკის დაზოგვისთვის ფოტოები ავტომატურად იკუმშება.</div>
-      </div>
-      <div class="grid-2" style="margin-top:12px;">
-        <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
-        <button type="button" id="saveAddBtn" class="btn">შენახვა</button>
-      </div>
+      <div id="dmMessages" class="bot-messages"></div>
+      <form id="dmForm" class="bot-form"><input id="dmInput" type="text" autocomplete="off" placeholder="მიწერე პირადად..." /><button type="submit" class="btn btn-ok" style="flex-shrink:0;">გაგზავნა</button></form>
     </div>
   </div>
 
-  <!-- CAR DETAIL MODAL (GALLERY SLIDER + SELLER REVIEWS) -->
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3>🔐 რეგისტრაცია</h3><button type="button" id="closeAuthX" class="close-x">&times;</button></div>
+      <div class="field"><label class="field-label" for="authGmail">Gmail *</label><input id="authGmail" type="email" placeholder="example@gmail.com" /></div>
+      <div class="field"><label class="field-label" for="authPhone">ტელეფონის ნომერი *</label><div style="display:flex;gap:8px;"><input id="authPhone" type="tel" placeholder="+995 5XX XX XX XX" /><button type="button" id="sendOtpBtn" class="btn" style="flex-shrink:0;">კოდი</button></div><div id="otpHint" class="hint">ტესტ-კოდი</div></div>
+      <div class="field"><label class="field-label" for="authCode">SMS / OTP კოდი *</label><input id="authCode" type="text" placeholder="4-ნიშნა კოდი" maxlength="6" /></div>
+      <div class="field"><label class="field-label" for="authPass">პაროლი *</label><input id="authPass" type="password" placeholder="მინ. 6 სიმბოლო" /></div>
+      <button type="button" id="googleLoginBtn" class="btn btn-sky btn-full" style="margin-bottom:8px;">🔑 Google-ით შესვლა</button>
+      <div class="grid-2" style="margin-top:8px;"><button type="button" id="closeAuthBtn" class="btn btn-sec">გაუქმება</button><button type="button" id="verifyAuthBtn" class="btn btn-ok">დადასტურება</button></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Car Modal -->
+  <div id="addModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3 id="addModalTitle">🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
+      <p class="hint" style="margin-bottom:10px;color:#fde047;">ყველა ველი (*) სავალდებულოა! ფოტოები იკუმშება ავტომატურად (1–4 ფოტო).</p>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mBrand">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="Toyota" /></div>
+        <div class="field"><label class="field-label" for="mModel">მოდელი *</label><input id="mModel" type="text" placeholder="Camry" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mYear">წელი *</label><input id="mYear" type="number" placeholder="2018" /></div>
+        <div class="field"><label class="field-label" for="mCategory">კატეგორია *</label><input id="mCategory" type="text" placeholder="სედანი" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mMileage">გარბენი *</label><input id="mMileage" type="text" placeholder="136000 კმ" /></div>
+        <div class="field"><label class="field-label" for="mFuel">საწვავის ტიპი *</label><select id="mFuel"><option value="">აირჩიე...</option><option value="ბენზინი">ბენზინი</option><option value="დიზელი">დიზელი</option><option value="ჰიბრიდი">ჰიბრიდი</option><option value="ელექტრო">ელექტრო</option><option value="გაზი/ბენზინი">გაზი/ბენზინი</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mEngine">ძრავის მოცულობა *</label><input id="mEngine" type="text" placeholder="2.5" /></div>
+        <div class="field"><label class="field-label" for="mCylinders">ცილინდრები *</label><input id="mCylinders" type="number" placeholder="4" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mGearbox">კოლოფი *</label><select id="mGearbox"><option value="">აირჩიე...</option><option value="ავტომატიკა">ავტომატიკა</option><option value="მექანიკა">მექანიკა</option><option value="ტიპტრონიკი">ტიპტრონიკი</option><option value="ვარიატორი">ვარიატორი</option></select></div>
+        <div class="field"><label class="field-label" for="mDrive">წამყვანი თვლები *</label><select id="mDrive"><option value="">აირჩიე...</option><option value="წინა">წინა</option><option value="უკანა">უკანა</option><option value="4x4">4x4</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mDoors">კარები *</label><input id="mDoors" type="text" placeholder="4/5" /></div>
+        <div class="field"><label class="field-label" for="mThirdRow">მესამე რიგი *</label><select id="mThirdRow"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mAirbags">აირბეგი *</label><input id="mAirbags" type="number" placeholder="9" /></div>
+        <div class="field"><label class="field-label" for="mWheel">საჭე *</label><select id="mWheel"><option value="">აირჩიე...</option><option value="მარცხენა">მარცხენა</option><option value="მარჯვენა">მარჯვენა</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mColor">ფერი *</label><input id="mColor" type="text" placeholder="ვერცხლისფერი" /></div>
+        <div class="field"><label class="field-label" for="mSalonColor">სალონის ფერი *</label><input id="mSalonColor" type="text" placeholder="შავი" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mSalonMat">სალონის მასალა *</label><input id="mSalonMat" type="text" placeholder="ტყავი" /></div>
+        <div class="field"><label class="field-label" for="mExchange">გაცვლა *</label><select id="mExchange"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label class="field-label" for="mTech">ტექ. დათვალიერება *</label><select id="mTech"><option value="">აირჩიე...</option><option value="კი">კი</option><option value="არა">არა</option></select></div>
+        <div class="field"><label class="field-label" for="mCatalyst">კატალიზატორი *</label><select id="mCatalyst"><option value="">აირჩიე...</option><option value="კი">კი</option><option value="არა">არა</option></select></div>
+      </div>
+      <div class="field"><label class="field-label" for="mPrice">ფასი *</label><input id="mPrice" type="text" placeholder="1,200,000 Cr" /><div id="feeCalcBox" class="calc-box"></div></div>
+      <div class="field"><label class="field-label" for="mSpec">დეტალური აღწერა *</label><textarea id="mSpec" rows="3"></textarea></div>
+      <div class="field"><label class="field-label" for="mSeller">საკონტაქტო *</label><input id="mSeller" type="text" placeholder="+995 5XX XX XX XX ან Discord" /></div>
+      <div class="field"><label class="field-label" for="mPhoto">ფოტო (მაქს. 5MB • 1–4 ფოტო)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
+      <div class="field"><label class="field-label" for="mPhotoUrl">ან ფოტოს ლინკი (URL)</label><input id="mPhotoUrl" type="text" placeholder="https://..." /></div>
+      <div class="grid-2" style="margin-top:16px;"><button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button><button type="button" id="saveAddBtn" class="btn">გაგზავნა</button></div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
   <div id="detailModal" class="modal">
     <div class="modal-card">
       <div class="modal-head"><h3 id="detailTitle">მანქანის დეტალები</h3><button type="button" id="closeDetailX" class="close-x">&times;</button></div>
       <div id="detailContent"></div>
-      <button type="button" id="closeDetailBtn" class="btn btn-sec btn-full" style="margin-top:12px;">დახურვა</button>
+      <button type="button" id="closeDetailBtn" class="btn btn-sec btn-full" style="margin-top:14px;">დახურვა</button>
     </div>
   </div>
 
-  <!-- ADMIN PIN MODAL -->
+  <!-- PIN Modal -->
   <div id="pinModal" class="modal">
-    <div class="modal-card" style="max-width:340px;">
+    <div class="modal-card" style="max-width:360px;">
       <div class="modal-head"><h3>👑 ადმინის PIN</h3><button type="button" id="closePinX" class="close-x">&times;</button></div>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">შეიყვანე ერთხელ — მოწყობილობა დაიმახსოვრებს</p>
-      <div class="field"><input id="pinInp" type="password" placeholder="PIN კოდი" /></div>
+      <div class="field"><input id="pinInp" type="password" placeholder="შეიყვანე PIN კოდი" /></div>
       <div class="grid-2"><button type="button" id="closePinBtn" class="btn btn-sec">გაუქმება</button><button type="button" id="okPinBtn" class="btn">შესვლა</button></div>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  <!-- Clear All Modal -->
+  <div id="confirmClearModal" class="modal">
+    <div class="modal-card" style="max-width:360px;">
+      <h3 style="font-size:17px;font-weight:900;margin-bottom:8px;">ყველას წაშლა</h3>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:18px;">დარწმუნებული ხარ, რომ გინდა ყველა განცხადების წაშლა?</p>
+      <div class="grid-2"><button type="button" id="cancelClearBtn" class="btn btn-sec">არა</button><button type="button" id="confirmClearBtn" class="btn btn-del">დიახ, წაშლა</button></div>
+    </div>
+  </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDqMiACT3eqz4X4PwoGBDkwKhtsfC7AOGI",
-      authDomain: "nsr-market-4f4b1.firebaseapp.com",
-      databaseURL: "https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app",
-      projectId: "nsr-market-4f4b1",
-      storageBucket: "nsr-market-4f4b1.firebasestorage.app",
-      messagingSenderId: "537955453441",
-      appId: "1:537955453441:web:cfb5a5408c97aa22a74e00",
-      measurementId: "G-TCSV3ZHBNM"
-    };
+  <!-- Guard Modal -->
+  <div id="guardModal" class="modal">
+    <div class="modal-card">
+      <div class="modal-head"><h3>🛡️ დაცვის AI ბოტი</h3><button type="button" id="closeGuardBtn" class="close-x">&times;</button></div>
+      <div class="field"><textarea id="guardInp" rows="3" placeholder="ჩასვი ტექსტი ან ლინკი..."></textarea></div>
+      <button type="button" id="runGuardBtn" class="btn btn-ok btn-full">AI სკანირება</button>
+      <div id="guardOut" class="chat-msg" style="margin-top:12px;"><div class="chat-user">AI Guard Status</div><div class="chat-text">მზადაა შესამოწმებლად.</div></div>
+    </div>
+  </div>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
+  <!-- Bot Modal -->
+  <div id="botModal" class="modal">
+    <div class="bot-modal-card">
+      <div class="bot-header">
+        <div class="bot-header-top">
+          <div class="bot-identity"><div class="bot-avatar">🤖</div><div><div id="botTitle" class="bot-title">NSR დახმარების ბოტი <span class="bot-dot"></span></div><div id="botSubtitle" class="bot-sub">24/7 ჭკვიანი ასისტენტი • ქართული</div></div></div>
+          <div style="display:flex;gap:6px;"><button type="button" id="clearBotChatBtn" class="btn btn-sec" style="padding:6px 10px;font-size:11px;">გასუფთავება</button><button type="button" id="closeBotBtn" class="close-x">&times;</button></div>
+        </div>
+        <div class="lang-bar"><button type="button" data-bot-lang="ka" class="lang-btn active">ქარ</button><button type="button" data-bot-lang="en" class="lang-btn">ENG</button><button type="button" data-bot-lang="ru" class="lang-btn">РУС</button></div>
+      </div>
+      <div id="botMessages" class="bot-messages"></div>
+      <div id="botTyping" class="bot-typing"><span id="botTypingText">🤖 ბოტი წერს...</span></div>
+      <div id="botQuickChips" class="bot-chips"></div>
+      <form id="botForm" class="bot-form"><input id="botInput" type="text" autocomplete="off" placeholder="დაუსვი კითხვა ბოტს..." /><button type="submit" id="botSendBtn" class="btn btn-sky" style="flex-shrink:0;">გაგზავნა</button></form>
+    </div>
+  </div>
 
-    const ADMIN_PIN = 'No speed rules777';
-    const DB_URL = firebaseConfig.databaseURL;
-    const KEYS = {
-      approved: 'nsr_approved_v4', pending: 'nsr_pending_v4', chat: 'nsr_chat_v4',
-      favs: 'nsr_favs_v4', config: 'nsr_config_v4', reviews: 'nsr_reviews_v4',
-      admin: 'nsr_admin_ok_v1', theme: 'nsr_theme_v1', accent: 'nsr_accent_v1', neon: 'nsr_neon_v4',
-      seenAnnounce: 'nsr_seen_announce_v1'
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const readLS = (k, f) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } };
-    const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-    const norm = (d) => !d ? [] : Array.isArray(d) ? d.filter(Boolean) : typeof d === 'object' ? Object.values(d).filter(Boolean) : [];
-    const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    const nowTime = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
-    const parsePrice = (s) => { const n = Number(String(s || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
-
-    let approved = readLS(KEYS.approved, []);
-    let pending = readLS(KEYS.pending, []);
-    let chat = readLS(KEYS.chat, []);
-    let favs = readLS(KEYS.favs, []);
-    let reviews = readLS(KEYS.reviews, {});
-    let siteConfig = readLS(KEYS.config, {});
-    let adminOk = localStorage.getItem(KEYS.admin) === '1';
-    let currentUser = null;
-    let currentTab = 'market';
-    let favOnly = false;
-    let editingCarId = null;
-    let unreadChat = 0;
-    let lastChatLen = chat.length;
-    let isSyncing = false;
-    let toastTimer = null;
-
-    const toast = (msg, err = false) => {
-      const el = $('toast'); el.textContent = msg; el.style.background = err ? '#dc2626' : '#16a34a';
-      el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    };
-    const setModal = (id, open) => { const el = $(id); if (el) el.classList.toggle('open', open); };
-
-    const isBanned = (user) => {
-      const bans = Array.isArray(siteConfig.bans) ? siteConfig.bans : [];
-      if (!user) return false;
-      const e = (user.email || '').toLowerCase(), n = (user.displayName || '').toLowerCase();
-      return bans.some((b) => { const bl = String(b).toLowerCase(); return (e && e === bl) || (n && n === bl); });
-    };
-
-    const fbGet = async (node, fallback) => {
-      try {
-        const res = await fetch(${DB_URL}/${node}.json, { cache: 'no-store' });
-        if (!res.ok) return fallback;
-        const data = await res.json();
-        if (node === 'site_config' || node === 'seller_reviews') return data && typeof data === 'object' ? data : {};
-        return data == null ? [] : norm(data);
-      } catch { return fallback; }
-    };
-    const fbPut = async (node, val) => {
-      try {
-        const res = await fetch(${DB_URL}/${node}.json, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val) });
-        return res.ok;
-      } catch { return false; }
-    };
-
-    /* AUTO IMAGE COMPRESSION (reduces Firebase 28.5GB traffic massively!) */
-    const compressImage = (file, maxW = 720, quality = 0.62) => new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          let w = img.width, h = img.height;
-          if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.onerror = () => resolve('');
-        img.src = e.target.result;
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ADMIN_PIN = 'No speed rules777';
+      const DB_URL = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
+      const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+      const KEYS = {
+        approved: 'nsr_market_approved_v3', pending: 'nsr_market_pending_v3', chat: 'nsr_market_chat_v3',
+        neon: 'nsr_market_neon_v3', user: 'nsr_market_user_v1', favs: 'nsr_market_favs_v1',
+        dms: 'nsr_market_dms_v1', config: 'nsr_market_config_v1'
       };
-      reader.onerror = () => resolve('');
-      reader.readAsDataURL(file);
-    });
 
-    /* THEMES & ACCENTS */
-    const savedTheme = localStorage.getItem(KEYS.theme) || 'neon';
-    const savedAccent = localStorage.getItem(KEYS.accent) || 'default';
-    const applyTheme = (t) => {
-      document.body.setAttribute('data-theme', t);
-      localStorage.setItem(KEYS.theme, t);
-      document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b.dataset.setTheme === t));
-    };
-    const applyAccent = (a) => {
-      document.body.setAttribute('data-accent', a);
-      localStorage.setItem(KEYS.accent, a);
-      document.querySelectorAll('[data-set-accent]').forEach((b) => b.classList.toggle('active', b.dataset.setAccent === a));
-    };
-    applyTheme(savedTheme); applyAccent(savedAccent);
-    document.querySelectorAll('[data-set-theme]').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.setTheme)));
-    document.querySelectorAll('[data-set-accent]').forEach((b) => b.addEventListener('click', () => applyAccent(b.dataset.setAccent)));
+      const $ = (id) => document.getElementById(id);
+      const readLS = (k, fb) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; } };
+      const writeLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+      const normalizeList = (d) => !d ? [] : Array.isArray(d) ? d.filter(Boolean) : typeof d === 'object' ? Object.values(d).filter(Boolean) : [];
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      const nowTime = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+      const parsePriceNum = (s) => { const n = Number(String(s || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
+      const sanitizeKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
 
-    let neonOn = localStorage.getItem(KEYS.neon) !== '0';
-    const applyNeon = (on) => {
-      document.body.classList.toggle('neon-on', on);
-      $('neonToggleBtn').textContent = on ? '🌈 ნეონი: XL' : '🌈 ნეონი: OFF';
-      $('neonToggleBtn').classList.toggle('off', !on);
-    };
-    applyNeon(neonOn);
-    $('neonToggleBtn').addEventListener('click', () => { neonOn = !neonOn; localStorage.setItem(KEYS.neon, neonOn ? '1' : '0'); applyNeon(neonOn); });
-
-    /* GOOGLE AUTH */
-    const refreshAuthUI = () => {
-      const btn = $('authStatusBtn');
-      if (currentUser) {
-        btn.textContent = '✅ ' + (currentUser.displayName || currentUser.email.split('@')[0]);
-        if (!$('chatName').value) $('chatName').value = currentUser.displayName || currentUser.email.split('@')[0];
-      } else {
-        btn.textContent = '🔐 Google შესვლა';
-      }
-    };
-    onAuthStateChanged(auth, (u) => { currentUser = u || null; refreshAuthUI(); render(); });
-    $('authStatusBtn').addEventListener('click', async () => {
-      if (currentUser) {
-        if (confirm('გსურს Google ანგარიშიდან გამოსვლა?')) { await signOut(auth); toast('გამოხვედი ანგარიშიდან'); }
-      } else {
-        try { await signInWithPopup(auth, provider); toast('შესვლა წარმატებულია ✅'); } catch (e) { toast('შესვლა ვერ მოხერხდა', true); }
-      }
-    });
-
-    /* NAVIGATION */
-    const showTab = (tab) => {
-      currentTab = tab;
-      if (tab === 'chat') { unreadChat = 0; $('chatNotifDot').classList.remove('show'); }
-      ['market','chat','admin'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== tab));
-      $('navMarket').classList.toggle('active', tab === 'market' && !favOnly);
-      $('navFavs').classList.toggle('active', tab === 'market' && favOnly);
-      $('navChat').classList.toggle('active', tab === 'chat');
-      $('navAdmin').classList.toggle('active', tab === 'admin');
-      render();
-    };
-    $('navMarket').addEventListener('click', () => { favOnly = false; showTab('market'); });
-    $('navFavs').addEventListener('click', () => { favOnly = true; showTab('market'); });
-    $('navAdd').addEventListener('click', () => openAddModal(null));
-    $('openAddBtn').addEventListener('click', () => openAddModal(null));
-    $('navChat').addEventListener('click', () => { showTab('chat'); syncFromFirebase(); });
-    $('navAdmin').addEventListener('click', () => {
-      if (adminOk) { showTab('admin'); syncFromFirebase(); }
-      else { $('pinInp').value = ''; setModal('pinModal', true); setTimeout(() => $('pinInp').focus(), 80); }
-    });
-    $('maintAdminBypassBtn').addEventListener('click', () => { $('pinInp').value = ''; setModal('pinModal', true); });
-
-    /* ADMIN PIN (PERSISTENT) */
-    const tryLogin = () => {
-      if ($('pinInp').value.trim() === ADMIN_PIN) {
-        adminOk = true; localStorage.setItem(KEYS.admin, '1');
-        setModal('pinModal', false); $('maintOverlay').classList.remove('show');
-        showTab('admin'); toast('ადმინ-პანელი გაიხსნა 👑');
-      } else toast('არასწორი PIN კოდი', true);
-    };
-    $('okPinBtn').addEventListener('click', tryLogin);
-    $('pinInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
-    $('closePinBtn').addEventListener('click', () => setModal('pinModal', false));
-    $('closePinX').addEventListener('click', () => setModal('pinModal', false));
-    $('logoutBtn').addEventListener('click', () => { adminOk = false; localStorage.removeItem(KEYS.admin); showTab('market'); toast('გამოხვედი ადმინ-პანელიდან'); });
-
-    /* ROULETTE */
-    $('rouletteBtn').addEventListener('click', () => {
-      const active = approved.filter((c) => !c.sold);
-      if (!active.length) { toast('მარკეტში მანქანა არ არის', true); return; }
-      const pick = active[Math.floor(Math.random() * active.length)];
-      openCarDetail(pick, true);
-    });
-
-    /* COMMISSION CALC */
-    $('mPrice').addEventListener('input', () => {
-      const raw = $('mPrice').value.trim(), num = parsePrice(raw), box = $('feeCalcBox');
-      if (num > 0) {
-        const fee = Math.round(num * 0.1), unit = raw.replace(/[\d.,\s]/g, '').trim();
-        box.textContent = 💰 10% საკომისიო: ${fee.toLocaleString()} ${unit} • ხელზე: ${(num - fee).toLocaleString()} ${unit};
-        box.classList.add('show');
-      } else box.classList.remove('show');
-    });
-
-    /* ADD / EDIT CAR */
-    const openAddModal = (car) => {
-      if (!currentUser && !adminOk) { toast('ჯერ შედი Google-ით!', true); $('authStatusBtn').click(); return; }
-      if (isBanned(currentUser)) { toast('შენი ანგარიში დაბლოკილია ადმინის მიერ!', true); return; }
-      editingCarId = car ? car.id : null;
-      $('addModalTitle').textContent = car ? '✏️ განცხადების რედაქტირება' : '🚗 მანქანის დამატება';
-      $('mBrand').value = car ? (car.brand || '') : '';
-      $('mModel').value = car ? (car.model || '') : '';
-      $('mYear').value = car ? (car.year || '') : '';
-      $('mMileage').value = car ? (car.mileage || '') : '';
-      $('mFuel').value = car ? (car.fuel || 'ბენზინი') : 'ბენზინი';
-      $('mEngine').value = car ? (car.engine || '') : '';
-      $('mGearbox').value = car ? (car.gearbox || 'ავტომატიკა') : 'ავტომატიკა';
-      $('mColor').value = car ? (car.color || '') : '';
-      $('mPrice').value = car ? (car.price || '') : '';
-      $('mSpec').value = car ? (car.spec || '') : '';
-      $('mSeller').value = car ? (car.seller || '') : (currentUser ? currentUser.displayName || '' : '');
-      $('mPhotos').value = '';
-      setModal('addModal', true);
-    };
-    $('closeAddBtn').addEventListener('click', () => setModal('addModal', false));
-    $('closeAddX').addEventListener('click', () => setModal('addModal', false));
-
-    $('saveAddBtn').addEventListener('click', async () => {
-      const data = {
-        brand: $('mBrand').value.trim(), model: $('mModel').value.trim(), year: $('mYear').value.trim(),
-        mileage: $('mMileage').value.trim(), fuel: $('mFuel').value, engine: $('mEngine').value.trim(),
-        gearbox: $('mGearbox').value, color: $('mColor').value.trim(), price: $('mPrice').value.trim(),
-        spec: $('mSpec').value.trim(), seller: $('mSeller').value.trim()
-      };
-      if (!data.brand || !data.model || !data.price || !data.seller) { toast('შეავსე მთავარი ველები!', true); return; }
-
-      const files = Array.from($('mPhotos').files || []).slice(0, 4);
-      let photos = [];
-      if (files.length) {
-        toast('ფოტოები იკუმშება...');
-        photos = (await Promise.all(files.map((f) => compressImage(f)))).filter(Boolean);
-      }
-
-      if (editingCarId) {
-        const idx = approved.findIndex((c) => c.id === editingCarId);
-        if (idx !== -1) {
-          const old = approved[idx];
-          const oldP = parsePrice(old.price), newP = parsePrice(data.price);
-          const dropped = oldP > 0 && newP > 0 && newP < oldP;
-          approved[idx] = {
-            ...old, ...data,
-            oldPrice: dropped ? old.price : (old.oldPrice || ''),
-            priceDropped: dropped || old.priceDropped,
-            photos: photos.length ? photos : (old.photos || (old.photo ? [old.photo] : [])),
-            photo: photos.length ? photos[0] : (old.photo || '')
+      /* Compress image via canvas so 1-4 photos stay fast in RTDB */
+      const compressImageFile = (file) => new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
-          writeLS(KEYS.approved, approved);
-          await fbPut('cars_approved', approved);
-          setModal('addModal', false);
-          toast('განცხადება განახლდა ✅'); render(); return;
-        }
-      }
-
-      const item = {
-        id: 'car_' + Date.now(), ...data,
-        ownerEmail: currentUser ? currentUser.email : '',
-        photos, photo: photos[0] || '',
-        views: 0, vip: false, pinned: false, sold: false, priceDropped: false, oldPrice: ''
-      };
-      pending.unshift(item);
-      writeLS(KEYS.pending, pending);
-      await fbPut('cars_pending', pending);
-      setModal('addModal', false);
-      toast('გაიგზავნა მოდერაციაზე ⏳'); render();
-    });
-
-    /* DETAILS + GALLERY SLIDER + SELLER REVIEWS */
-    const getSellerAvg = (email) => {
-      const list = norm(reviews[btoa(unescape(encodeURIComponent(email || 'anon'))).replace(/[^a-zA-Z0-9]/g, '')]);
-      if (!list.length) return null;
-      const avg = list.reduce((s, r) => s + Number(r.stars || 0), 0) / list.length;
-      return { avg: avg.toFixed(1), count: list.length, list };
-    };
-
-    const openCarDetail = async (car, countView = false) => {
-      if (countView) {
-        car.views = Number(car.views || 0) + 1;
-        writeLS(KEYS.approved, approved);
-        fbPut('cars_approved', approved);
-      }
-      const imgs = (Array.isArray(car.photos) && car.photos.length) ? car.photos : (car.photo ? [car.photo] : []);
-      let curIdx = 0;
-      const sellerKey = btoa(unescape(encodeURIComponent(car.ownerEmail || car.seller || 'anon'))).replace(/[^a-zA-Z0-9]/g, '');
-      const revData = getSellerAvg(car.ownerEmail || car.seller || 'anon');
-
-      $('detailTitle').textContent = ${car.brand} ${car.model} (${car.year});
-      const galHtml = imgs.length ? `
-        <div class="gallery-wrap">
-          <img id="galImg" class="detail-hero-img" src="${esc(imgs[0])}" alt="car" />
-          ${imgs.length > 1 ? <button type="button" id="galPrev" class="gal-nav gal-prev">‹</button><button type="button" id="galNext" class="gal-nav gal-next">›</button><div class="gal-dots" id="galDots">${imgs.map((_, i) => `<span class="gal-dot ${i===0?'active':''}" data-gi="${i}"></span>).join('')}</div>` : ''}
-        </div>` : '';
-
-      const canEdit = adminOk || (currentUser && car.ownerEmail && currentUser.email === car.ownerEmail);
-      const editBtn = canEdit ? <button type="button" id="detailEditBtn" class="btn btn-sky btn-full">✏️ რედაქტირება / ფასის შეცვლა</button> : '';
-
-      $('detailContent').innerHTML = `
-        ${galHtml}
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-          <div class="car-price" style="margin:0;font-size:21px;">
-            ${car.oldPrice ? <span class="car-price-old">${esc(car.oldPrice)}</span> : ''}${esc(car.price)}
-          </div>
-          <span class="pill">👁️ ${Number(car.views || 0)} ნახვა</span>
-        </div>
-        <div class="detail-top-grid">
-          <div><div class="stat-label">გარბენი</div><strong>${esc(car.mileage)}</strong></div>
-          <div><div class="stat-label">ძრავი</div><strong>${esc(car.engine)}</strong></div>
-          <div><div class="stat-label">კოლოფი</div><strong>${esc(car.gearbox)}</strong></div>
-          <div><div class="stat-label">საწვავი</div><strong>${esc(car.fuel)}</strong></div>
-        </div>
-        <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;white-space:pre-line;">${esc(car.spec)}</p>
-        <div style="background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:10px;border-radius:12px;font-size:12.5px;margin-bottom:8px;">
-          📞 <strong>საკონტაქტო:</strong> ${esc(car.seller)} ${revData ? <span class="rating-pill">⭐ ${revData.avg} (${revData.count})</span> : ''}
-        </div>
-        ${editBtn}
-        <div class="review-box">
-          <div style="font-size:12.5px;font-weight:800;">⭐ გამყიდველის შეფასება</div>
-          <div class="star-row" id="starPicker">
-            ${[1,2,3,4,5].map(👎 => <button type="button" class="star-btn on" data-star="${n}">⭐</button>).join('')}
-          </div>
-          <div style="display:flex;gap:6px;">
-            <input id="revText" type="text" placeholder="მაგ: სწრაფად მოვაგვარეთ, სანდოა" />
-            <button type="button" id="revSaveBtn" class="btn btn-gold" style="flex-shrink:0;">გაგზავნა</button>
-          </div>
-          <div id="revList">${revData ? revData.list.slice(-4).reverse().map((r) => <div class="review-item"><span style="color:#facc15;">${'⭐'.repeat(r.stars)}</span> <strong>${esc(r.user)}</strong>: ${esc(r.text)}</div>).join('') : ''}</div>
-        </div>
-      `;
-
-      let selectedStars = 5;
-      $('detailContent').querySelectorAll('[data-star]').forEach((b) => b.addEventListener('click', () => {
-        selectedStars = Number(b.dataset.star);
-        $('detailContent').querySelectorAll('[data-star]').forEach((x) => x.classList.toggle('on', Number(x.dataset.star) <= selectedStars));
-      }));
-      $('revSaveBtn').addEventListener('click', async () => {
-        const txt = $('revText').value.trim();
-        if (!txt) { toast('დაწერე მოკლე კომენტარი', true); return; }
-        const uName = currentUser ? (currentUser.displayName || currentUser.email.split('@')[0]) : 'სტუმარი';
-        if (!reviews[sellerKey]) reviews[sellerKey] = [];
-        reviews[sellerKey].push({ stars: selectedStars, text: txt, user: uName, time: nowTime() });
-        writeLS(KEYS.reviews, reviews);
-        await fbPut('seller_reviews', reviews);
-        toast('შეფასება დაემატა ⭐');
-        openCarDetail(car, false); render();
-      });
-
-      if (imgs.length > 1) {
-        const setSlide = (i) => {
-          curIdx = (i + imgs.length) % imgs.length;
-          $('galImg').src = imgs[curIdx];
-          $('detailContent').querySelectorAll('.gal-dot').forEach((d, idx) => d.classList.toggle('active', idx === curIdx));
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
         };
-        $('galPrev').addEventListener('click', () => setSlide(curIdx - 1));
-        $('galNext').addEventListener('click', () => setSlide(curIdx + 1));
-      }
-      if ($('detailEditBtn')) $('detailEditBtn').addEventListener('click', () => { setModal('detailModal', false); openAddModal(car); });
-      setModal('detailModal', true);
-    };
-    $('closeDetailX').addEventListener('click', () => setModal('detailModal', false));
-    $('closeDetailBtn').addEventListener('click', () => setModal('detailModal', false));
-
-    /* RENDER */
-    const render = () => {
-      $('activeCnt').textContent = String(approved.length);
-      $('pendingCnt').textContent = String(pending.length);
-      $('favBadge').textContent = String(favs.length);
-      $('favBadge').classList.toggle('show', favs.length > 0);
-      $('clearChatAdminBtn').classList.toggle('hidden', !adminOk);
-      $('marketHeading').textContent = favOnly ? '❤️ ჩემი ფავორიტები' : 'აქტიური განცხადებები';
-
-      /* Maintenance */
-      $('maintOverlay').classList.toggle('show', !!siteConfig.maintenance && !adminOk);
-      $('toggleMaintBtn').textContent = 🛠️ ტექნიკური რეჟიმი: ${siteConfig.maintenance ? 'ჩართულია' : 'გამორთულია'};
-
-      /* Global Announcement Popup */
-      if (siteConfig.announce && siteConfig.announce.id && localStorage.getItem(KEYS.seenAnnounce) !== siteConfig.announce.id) {
-        $('globalAnnounceText').textContent = siteConfig.announce.text;
-        setModal('globalAnnounceModal', true);
-      }
-
-      /* Deal & Meetup & Ad */
-      const adBox = $('adBannerDisplay');
-      if (siteConfig.ad && siteConfig.ad.text) {
-        adBox.className = 'feat-banner show ' + (siteConfig.ad.theme || 'ad-purple');
-        $('adBannerText').textContent = siteConfig.ad.text;
-        $('adBannerLink').href = siteConfig.ad.link || '#';
-      } else adBox.className = 'feat-banner';
-
-      const dealCar = siteConfig.deal ? approved.find((c) => c.id === siteConfig.deal.carId) : null;
-      if (dealCar) {
-        $('dealDisplay').className = 'feat-banner show ' + (siteConfig.deal.theme || 'deal-gold');
-        $('dealTag').textContent = siteConfig.deal.tag || '';
-        $('dealImg').src = dealCar.photo || '';
-        $('dealTitle').textContent = ${dealCar.brand} ${dealCar.model};
-        $('dealPrice').textContent = dealCar.price;
-        $('dealViewBtn').onclick = () => openCarDetail(dealCar, true);
-      } else $('dealDisplay').className = 'feat-banner';
-
-      if (siteConfig.meetup && siteConfig.meetup.title) {
-        $('meetupDisplay').classList.add('show');
-        $('meetupTitle').textContent = siteConfig.meetup.title;
-        $('meetupDate').textContent = siteConfig.meetup.date ? '📅 ' + siteConfig.meetup.date : '';
-        $('meetupMap').textContent = siteConfig.meetup.map ? '🗺️ ' + siteConfig.meetup.map : '';
-        $('meetupServer').textContent = siteConfig.meetup.server ? '🔑 ' + siteConfig.meetup.server : '';
-      } else $('meetupDisplay').classList.remove('show');
-
-      /* Filters & Sorting (Pinned -> VIP -> Sort) */
-      const q = $('searchInp').value.trim().toLowerCase(), ff = $('filterFuel').value, fg = $('filterGearbox').value, fs = $('filterSort').value;
-      let list = approved.filter((c) => {
-        if (favOnly && !favs.includes(c.id)) return false;
-        if (ff && c.fuel !== ff) return false;
-        if (fg && c.gearbox !== fg) return false;
-        if (q && !(${c.brand} ${c.model} ${c.spec} ${c.year}.toLowerCase().includes(q))) return false;
-        return true;
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
       });
-      if (fs === 'low') list.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
-      else if (fs === 'high') list.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
-      else if (fs === 'views') list.sort((a, b) => Number(b.views || 0) - Number(a.views || 0));
-      list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.vip ? 1 : 0) - (a.vip ? 1 : 0));
 
-      $('listingBadge').textContent = ${list.length} მანქანა;
-      $('marketList').innerHTML = list.length ? list.map((c) => {
-        const isFav = favs.includes(c.id);
-        const rev = getSellerAvg(c.ownerEmail || c.seller || 'anon');
-        const badges = [
-          c.pinned ? '<span class="status-tag tag-pin">📌 PIN</span>' : '',
-          c.vip ? '<span class="status-tag tag-vip">👑 VIP</span>' : '',
-          c.sold ? '<span class="status-tag tag-sold">✅ გაიყიდა</span>' : '',
-          c.priceDropped ? '<span class="status-tag tag-drop">🔥 ფასი დაიკლო</span>' : ''
-        ].join('');
-        return `
-          <article class="glass car-card ${c.vip ? 'is-vip' : ''} ${c.sold ? 'is-sold' : ''}">
-            <div class="car-media-wrap">
-              ${c.photo ? <img class="car-photo" src="${esc(c.photo)}" alt="${esc(c.model)}" /> : `<div class="car-photo-placeholder"><span>🏎️</span>NSR • CPM 2</div>`}
-              <div class="badge-stack">${badges}</div>
-              <button type="button" class="fav-btn" data-fav="${esc(c.id)}">${isFav ? '❤️' : '🤍'}</button>
-              <span class="view-badge">👁️ ${Number(c.views || 0)}</span>
-            </div>
-            <div class="car-body">
-              <div class="car-model">${esc(c.brand)} ${esc(c.model)} (${esc(c.year)})</div>
-              <div class="car-spec">${esc([c.mileage, c.engine, c.gearbox].filter(Boolean).join(' • '))}</div>
-              <div class="car-price">${c.oldPrice ? <span class="car-price-old">${esc(c.oldPrice)}</span> : ''}${esc(c.price)}</div>
-              <div class="car-seller">${esc(c.seller)} ${rev ? <span class="rating-pill">⭐ ${rev.avg}</span> : ''}</div>
-              <div class="card-btn-row">
-                <button type="button" class="btn btn-sky" data-detail="${esc(c.id)}">🔍 დეტალები</button>
-                <button type="button" class="btn btn-sec" data-fav="${esc(c.id)}">${isFav ? '❤️ შენახულია' : '🤍 შენახვა'}</button>
-              </div>
-            </div>
-          </article>`;
-      }).join('') : <div class="glass empty-state"><div style="font-size:34px;">🏎️</div><h4>განცხადებები ვერ მოიძებნა</h4></div>;
-
-      /* CHAT */
-      $('chatBox').innerHTML = chat.length ? chat.map((m, idx) => `
-        <div class="chat-msg">
-          <div class="chat-msg-head">
-            <span class="chat-user">${esc(m.user)}</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <span class="chat-time">${esc(m.time || '')}</span>
-              ${adminOk ? <button type="button" data-del-msg="${idx}" style="background:transparent;border:0;color:#fb7185;cursor:pointer;font-size:13px;">🗑️</button> : ''}
-            </div>
-          </div>
-          <div class="chat-text">${esc(m.text)}</div>
-        </div>`).join('') : '<div style="text-align:center;color:var(--muted);padding:30px;">ჩატი ცარიელია</div>';
-      $('chatBox').scrollTop = $('chatBox').scrollHeight;
-
-      /* ADMIN PANEL */
-      const totalViews = approved.reduce((s, c) => s + Number(c.views || 0), 0);
-      const top = [...approved].sort((a, b) => Number(b.views || 0) - Number(a.views || 0))[0];
-      $('anaViews').textContent = String(totalViews);
-      $('anaCars').textContent = String(approved.length);
-      $('anaBanned').textContent = String((siteConfig.bans || []).length);
-      $('anaTop').textContent = top ? ${top.brand} ${top.model} : '—';
-      $('admDealCar').innerHTML = approved.map((c) => <option value="${esc(c.id)}">${esc(c.brand)} ${esc(c.model)} — ${esc(c.price)}</option>).join('');
-
-      $('banList').innerHTML = (siteConfig.bans || []).map((b, i) => <span class="pill" style="border-color:#fb7185;">${esc(b)} <button type="button" data-unban="${i}" style="background:transparent;border:0;color:#fb7185;cursor:pointer;font-weight:900;">×</button></span>).join('');
-
-      $('adminActiveList').innerHTML = approved.map((c) => `
-        <div class="pending-item">
-          <div><strong>${esc(c.brand)} ${esc(c.model)}</strong> • <span style="color:var(--sky);">${esc(c.price)}</span></div>
-          <div class="pending-actions">
-            <button type="button" class="btn ${c.sold ? 'btn-ok' : 'btn-sec'}" data-toggle="sold" data-id="${esc(c.id)}">${c.sold ? '✅ SOLD' : 'Sold?'}</button>
-            <button type="button" class="btn ${c.vip ? 'btn-gold' : 'btn-sec'}" data-toggle="vip" data-id="${esc(c.id)}">👑 VIP</button>
-            <button type="button" class="btn ${c.pinned ? 'btn-sky' : 'btn-sec'}" data-toggle="pinned" data-id="${esc(c.id)}">📌 Pin</button>
-            <button type="button" class="btn btn-del" data-del-col="approved" data-id="${esc(c.id)}">🗑️</button>
-          </div>
-        </div>`).join('');
-
-      $('pendingList').innerHTML = pending.length ? pending.map((c) => `
-        <div class="pending-item">
-          <div><strong>${esc(c.brand)} ${esc(c.model)}</strong> • ${esc(c.price)} (${esc(c.seller)})</div>
-          <div class="pending-actions">
-            <button type="button" class="btn btn-ok" data-approve="${esc(c.id)}">დადასტურება</button>
-            <button type="button" class="btn btn-del" data-del-col="pending" data-id="${esc(c.id)}">წაშლა</button>
-          </div>
-        </div>`).join('') : '<div style="color:var(--muted);font-size:12.5px;">Pending ცარიელია</div>';
-    };
-
-    /* EVENT DELEGATION */
-    document.addEventListener('click', async (e) => {
-      const favBtn = e.target.closest('[data-fav]');
-      if (favBtn) {
-        const id = favBtn.dataset.fav;
-        favs = favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id];
-        writeLS(KEYS.favs, favs); render(); return;
-      }
-      const detBtn = e.target.closest('[data-detail]');
-      if (detBtn) { const c = approved.find((x) => x.id === detBtn.dataset.detail); if (c) openCarDetail(c, true); return; }
-      const appBtn = e.target.closest('[data-approve]');
-      if (appBtn) {
-        const idx = pending.findIndex((x) => x.id === appBtn.dataset.approve);
-        if (idx !== -1) {
-          const [it] = pending.splice(idx, 1); approved.unshift(it);
-          writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending);
-          await Promise.all([fbPut('cars_approved', approved), fbPut('cars_pending', pending)]);
-          toast('დადასტურდა ✅'); render();
-        } return;
-      }
-      const togBtn = e.target.closest('[data-toggle][data-id]');
-      if (togBtn) {
-        const c = approved.find((x) => x.id === togBtn.dataset.id);
-        if (c) { c[togBtn.dataset.toggle] = !c[togBtn.dataset.toggle]; writeLS(KEYS.approved, approved); await fbPut('cars_approved', approved); render(); }
-        return;
-      }
-      const delBtn = e.target.closest('[data-del-col][data-id]');
-      if (delBtn) {
-        if (delBtn.dataset.delCol === 'approved') { approved = approved.filter((x) => x.id !== delBtn.dataset.id); writeLS(KEYS.approved, approved); await fbPut('cars_approved', approved); }
-        else { pending = pending.filter((x) => x.id !== delBtn.dataset.id); writeLS(KEYS.pending, pending); await fbPut('cars_pending', pending); }
-        toast('წაიშალა'); render(); return;
-      }
-      const delMsg = e.target.closest('[data-del-msg]');
-      if (delMsg) {
-        chat.splice(Number(delMsg.dataset.delMsg), 1); writeLS(KEYS.chat, chat); await fbPut('chat_messages', chat); render(); return;
-      }
-      const unban = e.target.closest('[data-unban]');
-      if (unban) {
-        siteConfig.bans.splice(Number(unban.dataset.unban), 1); writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render(); return;
-      }
-    });
-
-    /* CHAT SUBMIT */
-    $('liveChatForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser && !adminOk) { toast('ჩატისთვის შედი Google-ით!', true); return; }
-      if (isBanned(currentUser)) { toast('დაბლოკილი ხარ!', true); return; }
-      const text = $('chatText').value.trim(); if (!text) return;
-      chat.push({ id: 'm_' + Date.now(), user: $('chatName').value.trim() || (currentUser ? currentUser.displayName : 'Admin'), text, time: nowTime() });
-      if (chat.length > 150) chat = chat.slice(-150);
-      writeLS(KEYS.chat, chat); $('chatText').value = ''; render();
-      await fbPut('chat_messages', chat);
-    });
-    $('clearChatAdminBtn').addEventListener('click', async () => {
-      if (!confirm('გასუფთავდეს მთელი ჩატი?')) return;
-      chat = []; writeLS(KEYS.chat, chat); await fbPut('chat_messages', []); render(); toast('ჩატი გასუფთავდა');
-    });
-
-    /* ADMIN CONTROLS */
-    $('sendAnnounceBtn').addEventListener('click', async () => {
-      const txt = $('admAnnounceInp').value.trim(); if (!txt) return;
-      siteConfig.announce = { id: 'ann_' + Date.now(), text: txt };
-      writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); toast('გაეგზავნა ყველას 📢');
-    });
-    $('clearAnnounceBtn').addEventListener('click', async () => {
-      siteConfig.announce = null; writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); toast('გასუფთავდა');
-    });
-    $('closeAnnounceBtn').addEventListener('click', () => {
-      if (siteConfig.announce) localStorage.setItem(KEYS.seenAnnounce, siteConfig.announce.id);
-      setModal('globalAnnounceModal', false);
-    });
-    $('toggleMaintBtn').addEventListener('click', async () => {
-      siteConfig.maintenance = !siteConfig.maintenance;
-      writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render();
-      toast(siteConfig.maintenance ? 'ტექნიკური რეჟიმი ჩაირთო' : 'ტექნიკური რეჟიმი გამოირთო');
-    });
-    $('addBanBtn').addEventListener('click', async () => {
-      const val = $('banInp').value.trim(); if (!val) return;
-      if (!Array.isArray(siteConfig.bans)) siteConfig.bans = [];
-      siteConfig.bans.push(val); $('banInp').value = '';
-      writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render(); toast('დაიბლოკა 🚫');
-    });
-    $('saveDealBtn').addEventListener('click', async () => {
-      siteConfig.deal = { carId: $('admDealCar').value, theme: $('admDealTheme').value, tag: $('admDealTag').value.trim() };
-      writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render(); toast('ჩაირთო 🔥');
-    });
-    $('clearDealBtn').addEventListener('click', async () => {
-      siteConfig.deal = null; writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render();
-    });
-    $('saveMeetBtn').addEventListener('click', async () => {
-      siteConfig.meetup = { title: $('admMeetTitle').value.trim(), date: $('admMeetDate').value.trim(), map: $('admMeetMap').value.trim(), server: $('admMeetServer').value.trim() };
-      writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render(); toast('გამოცხადდა 🎮');
-    });
-    $('clearMeetBtn').addEventListener('click', async () => {
-      siteConfig.meetup = null; writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); render();
-    });
-    $('clearAllBtn').addEventListener('click', async () => {
-      if (!confirm('ნამდვილად წავშალოთ ყველა განცხადება?')) return;
-      approved = []; pending = []; writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending);
-      await Promise.all([fbPut('cars_approved', []), fbPut('cars_pending', [])]); render(); toast('ყველა წაიშალა');
-    });
-    ['searchInp','filterFuel','filterGearbox','filterSort'].forEach((id) => $(id).addEventListener('input', render));
-    $('clearFiltersBtn').addEventListener('click', () => { $('searchInp').value = ''; $('filterFuel').value = ''; $('filterGearbox').value = ''; $('filterSort').value = 'new'; render(); });
-
-    /* SYNC (12s interval to save Firebase 28.5GB bandwidth) */
-    const syncFromFirebase = async () => {
-      if (isSyncing) return; isSyncing = true;
+      /* PWA */
       try {
-        const [rApp, rPen, rChat, rCfg, rRev] = await Promise.all([
-          fbGet('cars_approved', approved), fbGet('cars_pending', pending),
-          fbGet('chat_messages', chat), fbGet('site_config', siteConfig), fbGet('seller_reviews', reviews)
-        ]);
-        if (rChat.length > lastChatLen && currentTab !== 'chat') {
-          unreadChat += (rChat.length - lastChatLen);
-          $('chatNotifDot').textContent = String(unreadChat);
-          $('chatNotifDot').classList.add('show');
-        }
-        lastChatLen = rChat.length;
-        approved = rApp; pending = rPen; chat = rChat; siteConfig = rCfg || {}; reviews = rRev || {};
-        writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending); writeLS(KEYS.chat, chat);
-        writeLS(KEYS.config, siteConfig); writeLS(KEYS.reviews, reviews);
-        render();
-      } finally { isSyncing = false; }
-    };
+        const manifest = {
+          name: 'NSR MARKET — CPM 2', short_name: 'NSR MARKET', start_url: '.', display: 'standalone',
+          background_color: '#05070e', theme_color: '#05070e',
+          icons: [{ src: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='38' fill='%2305070e'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='Arial,sans-serif' font-weight='900' font-size='64'>NSR</text></svg>", sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        $('pwaManifest').setAttribute('href', 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+      } catch {}
 
-    render();
-    syncFromFirebase();
-    setInterval(syncFromFirebase, 12000);
-  </script>
-</body>
-</html>
+      let deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; $('pwaInstallBtn').style.display = 'inline-flex'; });
+      $('pwaInstallBtn').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('pwaInstallBtn').style.display = 'none'; });
+
+      const playNotifSound = () => {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(660, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.25);
+        } catch {}
+      };
+
+      const fbGet = async (node, fallback) => {
+        try {
+          const res = await fetch(DB_URL + '/' + node + '.json', { cache: 'no-store' });
+          if (!res.ok) return fallback;
+          const data = await res.json();
+          if (node === 'private_dms' || node === 'site_config') return data && typeof data === 'object' ? data : {};
+          return data == null ? fallback : normalizeList(data);
+        } catch { return fallback; }
+      };
+      const fbPut = async (node, val) => {
+        try {
+          const res = await fetch(DB_URL + '/' + node + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val) });
+          return res.ok;
+        } catch { return false; }
+      };
+
+      let approved = readLS(KEYS.approved, []);
+      let pending = readLS(KEYS.pending, []);
+      let chat = readLS(KEYS.chat, []);
+      let dms = readLS(KEYS.dms, {});
+      
