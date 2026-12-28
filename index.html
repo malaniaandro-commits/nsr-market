@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#05070e" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="NSR MARKET" />
@@ -27,6 +28,13 @@
       --radius-sm: 12px;
     }
 
+    body[data-theme="glass"] { --bg: #09131f; --bg-elevated: rgba(20, 35, 58, 0.72); --border: rgba(148, 210, 255, 0.25); }
+    body[data-theme="cyber"] { --bg: #07050a; --bg-elevated: rgba(20, 14, 24, 0.92); --border: rgba(250, 204, 21, 0.30); }
+    body[data-accent="bmw"]    { --accent-1: #0066ff; --accent-2: #00c6ff; --sky: #38bdf8; }
+    body[data-accent="amg"]    { --accent-1: #10b981; --accent-2: #00ffa3; --sky: #34d399; }
+    body[data-accent="purple"] { --accent-1: #9333ea; --accent-2: #ec4899; --sky: #e879f9; }
+    body[data-accent="gold"]   { --accent-1: #f59e0b; --accent-2: #fde047; --sky: #facc15; }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -47,6 +55,42 @@
       overflow-x: hidden;
       position: relative;
     }
+
+    .theme-bar { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 9px; padding-bottom: 2px; }
+    .theme-bar::-webkit-scrollbar { display: none; }
+    .theme-chip { flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.75); color: #cbd5e1; cursor: pointer; }
+    .theme-chip.active { background: var(--accent-1); color: #fff; border-color: #fff; }
+    .swatch { flex-shrink: 0; width: 19px; height: 19px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); cursor: pointer; }
+    .swatch.active { transform: scale(1.18); border-color: #fff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+
+    .btn-roulette { border: 1px solid rgba(250,204,21,0.65); background: rgba(250,204,21,0.16); color: #fde047; border-radius: 15px; padding: 0 14px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+
+    .badge-stack { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 4px; z-index: 2; }
+    .status-tag { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; color: #fff; background: #05070e; }
+    .tag-vip  { background: linear-gradient(90deg,#f59e0b,#eab308); color: #05070e; }
+    .tag-pin  { background: #2563eb; }
+    .tag-sold { background: #dc2626; }
+    .tag-drop { background: linear-gradient(90deg,#ff5733,#e11d48); }
+    .car-card.is-vip  { border: 2px solid #facc15 !important; }
+    .car-card.is-sold { opacity: 0.72; }
+    .car-price-old { font-size: 12px; color: #94a3b8; text-decoration: line-through; margin-right: 6px; }
+    .rate-badge { position: absolute; bottom: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(5,7,14,0.82); border: 1px solid rgba(250,204,21,0.45); font-size: 11px; font-weight: 800; color: #fde047; }
+
+    .gallery-wrap { position: relative; margin-bottom: 12px; }
+    .gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(5,7,14,0.75); color: #fff; font-size: 18px; cursor: pointer; }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+
+    .rev-box { background: #0b1120; border: 1px solid rgba(250,204,21,0.28); border-radius: 14px; padding: 12px; margin-top: 12px; }
+    .rev-item { padding: 8px 10px; border-radius: 10px; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.06); margin-top: 8px; font-size: 12.5px; }
+    .star-row { display: flex; gap: 6px; margin: 8px 0; }
+    .star-btn { border: 1px solid rgba(250,204,21,0.4); background: rgba(15,23,42,0.85); color: #fde047; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .star-btn.active { background: #facc15; color: #05070e; }
+
+    .announce-bar { padding: 12px 16px; border-radius: 15px; background: linear-gradient(90deg, rgba(234,179,8,0.25), rgba(225,29,72,0.25)); border: 1px solid rgba(250,204,21,0.75); display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 800; color: #fef08a; }
+    .announce-bar.show { display: flex; }
+    .maint-screen { position: fixed; inset: 0; z-index: 3000; background: #05070e; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 14px; }
+    .maint-screen.show { display: flex; }
 
     /* NEW YEAR 2027 CSS FIREWORKS */
     .fw-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
@@ -142,12 +186,12 @@
 
     .owner-line { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
     .owner-line strong { color: #e2e8f0; font-weight: 700; }
-    .hero-actions { margin-top: 14px; }
+    .hero-actions { margin-top: 14px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 
-    .btn-primary { width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, #ff5733, #e11d48, #9333ea); }
+    .btn-primary { width: 100%; border: 0; border-radius: 15px; padding: 14px 16px; font-size: 15px; font-weight: 800; color: #fff; cursor: pointer; background: linear-gradient(90deg, var(--accent-1), var(--accent-2), #9333ea); }
     .btn-primary:active { transform: scale(0.985); }
 
-    /* NEW: FEATURE BANNERS (Ad Banner, Deal of the Day, Meetup Board) */
+    /* FEATURE BANNERS (Ad Banner, Deal of the Day, Meetup Board) */
     .feat-banner { padding: 15px 18px; border-radius: var(--radius-md); border: 1px solid var(--border); display: none; }
     .feat-banner.show { display: block; }
     .ad-purple { background: linear-gradient(135deg, rgba(168,85,247,0.28), rgba(15,23,42,0.94)); border-color: rgba(168,85,247,0.75); box-shadow: 0 0 18px rgba(168,85,247,0.3); }
@@ -163,19 +207,19 @@
     .meetup-box { background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(15,23,42,0.94)); border: 1px solid rgba(56,189,248,0.55); }
     .meetup-meta { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: #7dd3fc; font-weight: 700; margin-top: 6px; }
 
-    /* NEW: PRICE RATING */
+    /* PRICE RATING */
     .rating-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .rate-btn { border: 1px solid rgba(255,255,255,0.16); background: rgba(15,23,42,0.85); color: #f8fafc; border-radius: 11px; padding: 8px 6px; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; }
     .rate-btn:hover { border-color: #38bdf8; background: rgba(56,189,248,0.16); }
 
-    /* NEW: ADMIN ANALYTICS */
+    /* ADMIN ANALYTICS */
     .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (min-width: 600px) { .analytics-grid { grid-template-columns: repeat(4, 1fr); } }
     .ana-card { background: rgba(9,13,26,0.85); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 10px; text-align: center; }
     .ana-num { font-size: 18px; font-weight: 900; color: #38bdf8; }
     .ana-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    /* NEW: NOTIFICATION DOT */
+    /* NOTIFICATION DOT */
     .notif-dot { position: absolute; top: 4px; right: 18%; background: #e11d48; color: #fff; font-size: 10px; font-weight: 900; min-width: 17px; height: 17px; border-radius: 999px; display: none; align-items: center; justify-content: center; box-shadow: 0 0 10px rgba(225,29,72,0.9); }
     .notif-dot.show { display: flex; }
 
@@ -336,10 +380,13 @@
     .float-bot { position: fixed; right: 16px; bottom: 88px; width: 56px; height: 56px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; font-size: 24px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
     .float-guard { position: fixed; right: 16px; bottom: 152px; width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(16, 185, 129, 0.45); background: linear-gradient(135deg, #059669, #0f766e); color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
 
-    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; background: rgba(11, 16, 32, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; z-index: 900; }
-    .nav-btn { position: relative; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 13px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .bottom-nav { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; background: rgba(11, 16, 32, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; z-index: 900; }
+    .nav-btn { position: relative; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 13px; padding: 10px 4px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .nav-btn span.ico { font-size: 17px; line-height: 1; }
     .nav-btn.active { background: rgba(255, 87, 51, 0.2); border-color: rgba(255, 87, 51, 0.45); color: #ff9b85; }
+    .nav-btn.add-mid { border: 1px solid var(--accent-1); color: #fff; }
+    .nav-badge { position: absolute; top: 4px; right: 14%; background: var(--accent-1); color: #fff; font-size: 9.5px; font-weight: 900; min-width: 16px; height: 16px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 4px; }
+    .nav-badge.show { display: inline-flex; }
 
     .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; background: #16a34a; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); z-index: 2000; }
     .toast.show { display: block; }
@@ -367,7 +414,14 @@
     body.neon-on .car-price { text-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
   </style>
 </head>
-<body class="neon-on">
+<body class="neon-on" data-theme="neon" data-accent="default">
+
+  <div id="maintScreen" class="maint-screen">
+    <div style="font-size:52px;">🔧</div>
+    <h2 style="font-size:24px;font-weight:900;color:#fde047;">მიმდინარეობს განახლება</h2>
+    <p id="maintMsg" style="max-width:420px;color:#cbd5e1;font-size:14px;">NSR MARKET-ზე ტარდება ტექნიკური სამუშაოები. მალე დავბრუნდებით!</p>
+    <button type="button" id="maintAdminBypass" class="btn btn-sec">👑 ადმინის შესვლა</button>
+  </div>
 
   <div class="fw-layer" aria-hidden="true">
     <span class="fw fw-1"></span><span class="fw fw-2"></span><span class="fw fw-3"></span><span class="fw fw-4"></span><span class="fw fw-5"></span>
@@ -376,6 +430,11 @@
   <div id="toast" class="toast"></div>
 
   <div class="container">
+
+    <div id="globalAnnounceBar" class="announce-bar">
+      <span id="globalAnnounceText"></span>
+      <button type="button" id="closeAnnounceBtn" class="close-x" style="width:28px;height:28px;font-size:16px;">&times;</button>
+    </div>
 
     <div class="marquee-wrap" aria-label="NSR Announcement">
       <div class="marquee-track">
@@ -408,10 +467,22 @@
             <button type="button" id="authStatusBtn" class="pill pill-auth">🔐 რეგისტრაცია</button>
           </div>
           <p class="owner-line">Owner: <strong>maln777</strong> • Admins: <strong>mikheil0.</strong>, <strong>{NSR} bubu</strong></p>
+          <div class="theme-bar">
+            <button type="button" class="theme-chip active" data-set-theme="neon">Neon</button>
+            <button type="button" class="theme-chip" data-set-theme="glass">Glass</button>
+            <button type="button" class="theme-chip" data-set-theme="cyber">Cyber</button>
+            <span style="width:1px;height:14px;background:rgba(255,255,255,0.2);margin:0 2px;flex-shrink:0;"></span>
+            <button type="button" class="swatch active" data-set-accent="default" style="background:#ff5733;" title="Default"></button>
+            <button type="button" class="swatch" data-set-accent="bmw" style="background:#0066ff;" title="BMW Blue"></button>
+            <button type="button" class="swatch" data-set-accent="amg" style="background:#10b981;" title="AMG Green"></button>
+            <button type="button" class="swatch" data-set-accent="purple" style="background:#9333ea;" title="Cyber Purple"></button>
+            <button type="button" class="swatch" data-set-accent="gold" style="background:#facc15;" title="Sunset Gold"></button>
+          </div>
         </div>
       </div>
       <div class="hero-actions">
         <button type="button" id="openAddBtn" class="btn-primary neon-cta">+ მანქანის დამატება</button>
+        <button type="button" id="rouletteBtn" class="btn-roulette">🎲 გამაკვირვე</button>
       </div>
     </header>
 
@@ -423,7 +494,7 @@
 
     <main id="tab-market" class="container" style="padding:0;">
 
-      <!-- NEW: SPONSOR / AD BANNER (Admin Only Managed) -->
+      <!-- SPONSOR / AD BANNER (Admin Only Managed) -->
       <section id="adBannerDisplay" class="feat-banner ad-purple">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
@@ -434,7 +505,7 @@
         </div>
       </section>
 
-      <!-- NEW: DEAL OF THE DAY (Admin Only Managed) -->
+      <!-- DEAL OF THE DAY (Admin Only Managed) -->
       <section id="dealDisplay" class="feat-banner deal-gold">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <span class="pill" style="background:rgba(250,204,21,0.2);color:#fde047;border-color:#facc15;">🔥 დღის საუკეთესო შეთავაზება</span>
@@ -451,7 +522,7 @@
         </div>
       </section>
 
-      <!-- NEW: MEETUP / EVENT BOARD (Admin Only Managed) -->
+      <!-- MEETUP / EVENT BOARD (Admin Only Managed) -->
       <section id="meetupDisplay" class="feat-banner meetup-box">
         <div>
           <span class="pill pill-auth" style="margin-bottom:5px;">🎮 NSR ივენთი / შეკრება</span>
@@ -533,7 +604,10 @@
       <div id="publicChatWrap">
         <div class="panel-head">
           <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი</h3>
-          <span style="font-size:12px;font-weight:700;color:#10b981;">● Online + AI Guard</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="adminClearChatBtn" class="btn btn-del hidden" style="padding:6px 10px;font-size:11.5px;">🧹 ჩატის გასუფთავება</button>
+            <span style="font-size:12px;font-weight:700;color:#10b981;">● Online + AI Guard</span>
+          </div>
         </div>
         <div id="chatBox" class="chat-box"></div>
         <form id="liveChatForm" class="chat-form">
@@ -561,14 +635,15 @@
             <h3 style="font-size:16px;font-weight:900;">👑 ადმინ-პანელი</h3>
             <p style="font-size:12px;color:var(--muted);margin-top:2px;">Admins: mikheil0., {NSR} bubu • Owner: maln777</p>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="toggleMaintBtn" class="btn btn-gold">🔧 Maintenance: OFF</button>
             <button type="button" id="logoutBtn" class="btn btn-sec">გასვლა</button>
             <button type="button" id="clearAllBtn" class="btn btn-del">ყველას წაშლა</button>
           </div>
         </div>
       </div>
 
-      <!-- NEW: ADMIN ANALYTICS MINI-BOX -->
+      <!-- ADMIN ANALYTICS MINI-BOX -->
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#38bdf8;">📊 ადმინის სტატისტიკა (Analytics)</h4>
         <div class="analytics-grid">
@@ -579,7 +654,27 @@
         </div>
       </div>
 
-      <!-- NEW: DEAL OF THE DAY MANAGER -->
+      <!-- GLOBAL ANNOUNCEMENT / POPUP -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fde047;">📣 გლობალური შეტყობინება / Popup (Announcement)</h4>
+        <div class="field"><input id="admAnnounceInp" type="text" placeholder="მაგ: საღამოს 22:00-ზე გვაქვს შეკრება!" /></div>
+        <div class="grid-2">
+          <button type="button" id="saveAnnounceBtn" class="btn btn-gold">გამოქვეყნება</button>
+          <button type="button" id="clearAnnounceBtn" class="btn btn-del">გამორთვა</button>
+        </div>
+      </div>
+
+      <!-- USER BAN / BLACKLIST -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fb7185;">👥 მომხმარებლების დაბანვა / ბლექლისტი (Ban / Block)</h4>
+        <div class="grid-2">
+          <div class="field"><input id="admBanTarget" type="text" placeholder="Email ან სახელი (მაგ: user@gmail.com)" /></div>
+          <div class="field" style="display:flex;align-items:flex-start;"><button type="button" id="addBanBtn" class="btn btn-del" style="width:100%;">🚫 დაბლოკვა</button></div>
+        </div>
+        <div id="banListBox"></div>
+      </div>
+
+      <!-- DEAL OF THE DAY MANAGER -->
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#fde047;">🔥 დღის საუკეთესო შეთავაზება (Deal of the Day)</h4>
         <div class="field">
@@ -606,7 +701,7 @@
         </div>
       </div>
 
-      <!-- NEW: MEETUP BOARD MANAGER -->
+      <!-- MEETUP BOARD MANAGER -->
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#7dd3fc;">🎮 ივენთების / შეკრებების ბანერი (Meetup Board)</h4>
         <div class="field"><label class="field-label">ივენთის სათაური</label><input id="admMeetTitle" type="text" placeholder="მაგ: ღამის დრიფტ-შეკრება!" /></div>
@@ -621,7 +716,7 @@
         </div>
       </div>
 
-      <!-- NEW: SPONSOR / AD BANNER MANAGER -->
+      <!-- SPONSOR / AD BANNER MANAGER -->
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#d8b4fe;">🏎️ სპონსორის / ბანერის მართვა (Ad Banner)</h4>
         <div class="field"><label class="field-label">ბანერის ტექსტი</label><input id="admAdText" type="text" placeholder="მაგ: შემოგვიერთდით NSR Discord სერვერზე!" /></div>
@@ -642,6 +737,12 @@
         </div>
       </div>
 
+      <!-- ACTIVE LISTINGS MANAGEMENT (SOLD / VIP / PIN) -->
+      <div class="glass panel">
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#38bdf8;">🚘 აქტიური მანქანების მართვა (SOLD / VIP / Pin)</h4>
+        <div id="adminActiveList"></div>
+      </div>
+
       <div class="glass panel">
         <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#e2e8f0;">Pending მოდერაცია</h4>
         <div id="pendingList"></div>
@@ -655,8 +756,10 @@
 
   <nav class="bottom-nav">
     <button type="button" id="navMarket" class="nav-btn active"><span class="ico">🚗</span><span>მარკეტი</span></button>
+    <button type="button" id="navFavs" class="nav-btn"><span class="ico">❤️</span><span>ფავორიტები</span><span id="favNavBadge" class="nav-badge">0</span></button>
+    <button type="button" id="navAdd" class="nav-btn add-mid"><span class="ico">➕</span><span>დამატება</span></button>
     <button type="button" id="navChat" class="nav-btn"><span class="ico">💬</span><span>ჩატი</span><span id="chatNotifDot" class="notif-dot">0</span></button>
-    <button type="button" id="navAdmin" class="nav-btn"><span class="ico">👑</span><span>ადმინი</span></button>
+    <button type="button" id="navAdmin" class="nav-btn"><span class="ico">👑</span><span>ადმინი</span><span id="pendingNavBadge" class="nav-badge">0</span></button>
   </nav>
 
   <!-- Private DM Chat Modal -->
@@ -697,18 +800,19 @@
       </div>
       <div class="field"><label class="field-label" for="authCode">SMS / OTP კოდი *</label><input id="authCode" type="text" placeholder="4-ნიშნა კოდი" maxlength="6" /></div>
       <div class="field"><label class="field-label" for="authPass">პაროლი *</label><input id="authPass" type="password" placeholder="მინ. 6 სიმბოლო" /></div>
-      <div class="grid-2" style="margin-top:14px;">
+      <button type="button" id="googleLoginBtn" class="btn btn-sky btn-full" style="margin-bottom:8px;">🔑 Google-ით შესვლა</button>
+      <div class="grid-2" style="margin-top:8px;">
         <button type="button" id="closeAuthBtn" class="btn btn-sec">გაუქმება</button>
         <button type="button" id="verifyAuthBtn" class="btn btn-ok">დადასტურება</button>
       </div>
     </div>
   </div>
 
-  <!-- Add Car Modal (Full Spec Form + 10% Commission Calculator) -->
+  <!-- Add Car Modal (Full Spec Form + 10% Commission Calculator + Multi-photo) -->
   <div id="addModal" class="modal">
     <div class="modal-card">
-      <div class="modal-head"><h3>🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
-      <p class="hint" style="margin-bottom:10px;color:#fde047;">ყველა ველი (*) სავალდებულოა!</p>
+      <div class="modal-head"><h3 id="addModalTitle">🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
+      <p class="hint" style="margin-bottom:10px;color:#fde047;">ყველა ველი (*) სავალდებულოა! ფოტოები იკუმშება ავტომატურად (1–4 ფოტო).</p>
       <div class="grid-2">
         <div class="field"><label class="field-label" for="mBrand">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="მაგ: Toyota" /></div>
         <div class="field"><label class="field-label" for="mModel">მოდელი *</label><input id="mModel" type="text" placeholder="მაგ: Camry" /></div>
@@ -767,7 +871,7 @@
 
       <div class="field"><label class="field-label" for="mSpec">დეტალური აღწერა *</label><textarea id="mSpec" rows="3" placeholder="მაგ: მანქანა არის დაუზიანებელი, აირბაგ გაუხსნელი."></textarea></div>
       <div class="field"><label class="field-label" for="mSeller">საკონტაქტო (ტელეფონის ნომერი ან სოც. ქსელები) *</label><input id="mSeller" type="text" placeholder="მაგ: +995 5XX XX XX XX ან Discord/IG @user" /></div>
-      <div class="field"><label class="field-label" for="mPhoto">ფოტო (მაქს. 5MB)</label><input id="mPhoto" type="file" accept="image/*" /></div>
+      <div class="field"><label class="field-label" for="mPhoto">ფოტო (მაქს. 5MB • 1–4 ფოტო)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
       <div class="field"><label class="field-label" for="mPhotoUrl">ან ფოტოს ლინკი (URL)</label><input id="mPhotoUrl" type="text" placeholder="https://..." /></div>
 
       <div class="grid-2" style="margin-top:16px;">
@@ -874,7 +978,29 @@
       const parsePriceNum = (str) => { const n = Number(String(str || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : n; };
       const sanitizeKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '_');
 
-      /* NEW: PWA Manifest (Add to Home Screen) */
+      const compressImageFile = (file) => new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
+          };
+          img.onerror = () => resolve(String(reader.result || ''));
+          img.src = String(reader.result || '');
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+
+      /* PWA Manifest (Add to Home Screen) */
       try {
         const manifest = {
           name: 'NSR MARKET — CPM 2',
@@ -905,7 +1031,7 @@
         }
       });
 
-      /* NEW: Sound Notification */
+      /* Sound Notification */
       const playNotifSound = () => {
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -948,7 +1074,8 @@
       let favs = readLS(KEYS.favs, []);
       let siteConfig = readLS(KEYS.config, {});
       let verifiedUser = readLS(KEYS.user, null);
-      let adminOk = false;
+      let adminOk = localStorage.getItem('nsr_admin_ok_v1') === '1';
+      let editingCarId = null;
       let pendingOtp = '';
       let toastTimer = null;
       let botLang = 'ka';
@@ -969,6 +1096,12 @@
       if (!Array.isArray(favs)) favs = [];
       if (!dms || typeof dms !== 'object') dms = {};
       if (!siteConfig || typeof siteConfig !== 'object') siteConfig = {};
+
+      const isBanned = (emailOrName) => {
+        const bans = Array.isArray(siteConfig.bans) ? siteConfig.bans : [];
+        const t = String(emailOrName || '').toLowerCase().trim();
+        return t && bans.some((b) => String(b).toLowerCase() === t);
+      };
 
       const updateNotifDot = () => {
         const dot = $('chatNotifDot');
@@ -1021,6 +1154,22 @@
       $('closeAuthBtn').addEventListener('click', () => setModal('authModal', false));
       $('closeAuthX').addEventListener('click', () => setModal('authModal', false));
 
+      $('googleLoginBtn').addEventListener('click', () => {
+        if (typeof window.nsrGoogleLogin !== 'function') {
+          toast('Google ავტორიზაცია იტვირთება, სცადე 2 წამში', true);
+          return;
+        }
+        window.nsrGoogleLogin().then(() => {
+          verifiedUser = readLS(KEYS.user, null);
+          refreshAuthBtn();
+          setModal('authModal', false);
+          toast('Google-ით შესვლა წარმატებულია ✅');
+          render();
+        }).catch(() => {
+          toast('Google შესვლა გაუქმდა', true);
+        });
+      });
+
       $('sendOtpBtn').addEventListener('click', () => {
         const gmail = $('authGmail').value.trim(), phone = $('authPhone').value.trim();
         if (!gmail.includes('@') || phone.length < 7) { toast('შეიყვანე სწორი Gmail და ტელეფონის ნომერი', true); return; }
@@ -1048,7 +1197,7 @@
         return { safe: risks.length === 0, risks, score: Math.min(100, score) };
       };
 
-      /* #9: 10% Commission Calculator */
+      /* 10% Commission Calculator */
       $('mPrice').addEventListener('input', () => {
         const raw = $('mPrice').value.trim();
         const num = parsePriceNum(raw);
@@ -1064,8 +1213,19 @@
         }
       });
 
-      /* NEW: Render Admin-Managed Banners */
+      /* Render Admin-Managed Banners + Maintenance + Global Announcement */
       const renderSiteBanners = () => {
+        const maintOn = Boolean(siteConfig.maintenance);
+        $('maintScreen').classList.toggle('show', maintOn && !adminOk);
+        $('toggleMaintBtn').textContent = maintOn ? '🔧 Maintenance: ON' : '🔧 Maintenance: OFF';
+
+        const annBar = $('globalAnnounceBar');
+        const dismissedAnn = sessionStorage.getItem('nsr_ann_dismissed') || '';
+        if (siteConfig.announcement && siteConfig.announcement !== dismissedAnn) {
+          $('globalAnnounceText').textContent = '📣 ' + siteConfig.announcement;
+          annBar.classList.add('show');
+        } else annBar.classList.remove('show');
+
         // Ad Banner
         const adBox = $('adBannerDisplay');
         if (siteConfig.ad && siteConfig.ad.text) {
@@ -1100,7 +1260,16 @@
         } else mBox.classList.remove('show');
       };
 
-      /* #6: Private DM Helpers */
+      $('closeAnnounceBtn').addEventListener('click', () => {
+        sessionStorage.setItem('nsr_ann_dismissed', siteConfig.announcement || '');
+        renderSiteBanners();
+      });
+      $('maintAdminBypass').addEventListener('click', () => {
+        $('pinInp').value = '';
+        setModal('pinModal', true);
+      });
+
+      /* Private DM Helpers */
       const makeDmKey = (emailA, emailB, carId) => {
         const pair = [sanitizeKey(emailA), sanitizeKey(emailB)].sort().join('__');
         return 'dm_' + sanitizeKey(carId) + '_' + pair;
@@ -1126,6 +1295,7 @@
 
       const openPrivateDm = (car) => {
         if (!verifiedUser || !verifiedUser.verified) { toast('პირადი მიმოწერისთვის გაიარე რეგისტრაცია!', true); openAuth(); return; }
+        if (isBanned(verifiedUser.gmail)) { toast('თქვენი ანგარიში დაბლოკილია', true); return; }
         const sellerEmail = car.ownerEmail || '';
         if (!sellerEmail) { toast('ამ განცხადებას გამყიდველის Email არ აქვს მითითებული', true); return; }
         if (sellerEmail === verifiedUser.gmail) { toast('ეს შენივე განცხადებაა 🙂'); return; }
@@ -1144,7 +1314,7 @@
 
       $('dmForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!verifiedUser || !activeDmKey) return;
+        if (!verifiedUser || !activeDmKey || isBanned(verifiedUser.gmail)) return;
         const text = $('dmInput').value.trim();
         if (!text) return;
         const ai = scanWithAI(text);
@@ -1210,9 +1380,35 @@
         renderDmInbox();
       });
 
-      /* Car Detail Modal + View Counter + NEW: Price Rating */
+      const getAvgRating = (car) => {
+        const revs = Array.isArray(car.reviews) ? car.reviews : [];
+        if (!revs.length) return null;
+        const avg = revs.reduce((s, r) => s + Number(r.stars || 0), 0) / revs.length;
+        return { avg: avg.toFixed(1), count: revs.length };
+      };
+
+      const openEditCar = (car) => {
+        editingCarId = car.id;
+        $('addModalTitle').textContent = '✏️ განცხადების რედაქტირება';
+        const map = {
+          mBrand:'brand', mModel:'model', mYear:'year', mCategory:'category',
+          mMileage:'mileage', mFuel:'fuel', mEngine:'engine', mCylinders:'cylinders',
+          mGearbox:'gearbox', mDrive:'drive', mDoors:'doors', mThirdRow:'thirdRow',
+          mAirbags:'airbags', mWheel:'wheel', mColor:'color', mSalonColor:'salonColor',
+          mSalonMat:'salonMat', mExchange:'exchange', mTech:'tech', mCatalyst:'catalyst',
+          mPrice:'price', mSpec:'spec'
+        };
+        Object.entries(map).forEach(([elId, key]) => { if ($(elId)) $(elId).value = car[key] || ''; });
+        $('mSeller').value = String(car.seller || '').replace(/\s*\([^)]+@[^)]+\)\s*$/, '');
+        $('mPhotoUrl').value = car.photo && car.photo.startsWith('http') ? car.photo : '';
+        setModal('detailModal', false);
+        setModal('addModal', true);
+      };
+
+      /* Car Detail Modal + View Counter + Gallery + Price Rating + Reviews + Edit */
       const openCarDetail = async (car, countView = false) => {
         if (!car.ratings) car.ratings = { good: 0, fair: 0, high: 0 };
+        if (!Array.isArray(car.reviews)) car.reviews = [];
         if (countView) {
           car.views = Number(car.views || 0) + 1;
           writeLS(KEYS.approved, approved);
@@ -1221,14 +1417,37 @@
         }
         const title = (car.brand ? car.brand + ' ' : '') + (car.model || '') + (car.year ? ' (' + car.year + ')' : '');
         $('detailTitle').textContent = title || 'მანქანის დეტალები';
-        const imgHtml = car.photo ? '<img class="detail-hero-img" src="' + esc(car.photo) + '" alt="' + esc(title) + '" />' : '';
+
+        const gal = (Array.isArray(car.photos) && car.photos.length) ? car.photos : (car.photo ? [car.photo] : []);
+        window._nsrGal = gal;
+        window._nsrGalIdx = 0;
+
+        let imgHtml = '';
+        if (gal.length) {
+          imgHtml = '<div class="gallery-wrap"><img id="detailGalImg" class="detail-hero-img" src="' + esc(gal[0]) + '" alt="' + esc(title) + '" />';
+          if (gal.length > 1) {
+            imgHtml += '<button type="button" class="gal-nav gal-prev" onclick="window._nsrGalIdx=(window._nsrGalIdx-1+window._nsrGal.length)%window._nsrGal.length;document.getElementById(\'detailGalImg\').src=window._nsrGal[window._nsrGalIdx];">‹</button>' +
+              '<button type="button" class="gal-nav gal-next" onclick="window._nsrGalIdx=(window._nsrGalIdx+1)%window._nsrGal.length;document.getElementById(\'detailGalImg\').src=window._nsrGal[window._nsrGalIdx];">›</button>';
+          }
+          imgHtml += '</div>';
+        }
+
         const row = (k, v) => '<div class="spec-row"><div class="spec-key">' + k + '</div><div class="spec-val">' + esc(v || '—') + '</div></div>';
+        const priceHtml = car.oldPrice ? '<span class="car-price-old">' + esc(car.oldPrice) + '</span>' + esc(car.price) : esc(car.price);
+        const avg = getAvgRating(car);
+        const isOwner = verifiedUser && car.ownerEmail === verifiedUser.gmail;
+        const canEdit = adminOk || isOwner;
+
+        const revsHtml = car.reviews.length
+          ? car.reviews.slice(-5).reverse().map((r) => '<div class="rev-item"><strong>⭐ ' + Number(r.stars) + '/5</strong> • <span style="color:var(--sky);">' + esc(r.by) + '</span><div style="margin-top:3px;color:#e2e8f0;">' + esc(r.comment) + '</div></div>').join('')
+          : '<div class="hint">შეფასებები ჯერ არ არის.</div>';
+        const starsHtml = [1, 2, 3, 4, 5].map(👎 => '<button type="button" class="star-btn' + (n === 5 ? ' active' : '') + '" data-star-val="' + n + '">' + n + ' ★</button>').join('');
 
         $('detailContent').innerHTML =
           imgHtml +
-          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
-            '<div class="car-price" style="font-size:22px;margin:0;">' + esc(car.price) + '</div>' +
-            '<span class="pill">👁️ ' + Number(car.views || 0) + ' ნახვა</span>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">' +
+            '<div class="car-price" style="font-size:22px;margin:0;">' + priceHtml + '</div>' +
+            '<span class="pill">👁️ ' + Number(car.views || 0) + ' • ' + (avg ? '⭐ ' + avg.avg + ' (' + avg.count + ')' : '⭐ —') + '</span>' +
           '</div>' +
           '<div class="detail-top-grid">' +
             '<div><div class="detail-top-label">გარბენი</div><div class="detail-top-val">' + esc(car.mileage || '—') + '</div></div>' +
@@ -1254,6 +1473,16 @@
             row('გაცვლა', car.exchange) + row('ტექ. დათვალიერება', car.tech) + row('კატალიზატორი', car.catalyst) +
           '</div>' +
           '<div class="contact-card">📞 <strong>საკონტაქტო:</strong> ' + esc(car.seller) + '</div>' +
+          '<div class="rev-box">' +
+            '<div style="font-size:13.5px;font-weight:900;color:#fde047;">⭐ გამყიდველის შეფასება (1–5)</div>' +
+            '<div class="star-row" id="revStarRow">' + starsHtml + '</div>' +
+            '<div style="display:flex;gap:8px;">' +
+              '<input id="revCommentInp" type="text" placeholder="მოკლე კომენტარი (მაგ: სწრაფად მოვაგვარეთ)..." />' +
+              '<button type="button" class="btn btn-gold" data-submit-rev="' + esc(car.id) + '">შეფასება</button>' +
+            '</div>' +
+            revsHtml +
+          '</div>' +
+          (canEdit ? '<button type="button" data-edit-car-id="' + esc(car.id) + '" class="btn btn-gold btn-full">✏️ რედაქტირება (ფასის შეცვლა)</button>' : '') +
           '<button type="button" data-dm-car-id="' + esc(car.id) + '" class="btn btn-ok btn-full">🔒 მიწერა პირადად (Private)</button>';
         setModal('detailModal', true);
       };
@@ -1279,16 +1508,40 @@
         $('anaCars').textContent = String(approved.length);
         $('anaDms').textContent = String(Object.keys(dms).length);
         $('anaTop').textContent = topCar ? ((topCar.brand || '') + ' ' + (topCar.model || '')).trim() : '—';
+        $('adminClearChatBtn').classList.toggle('hidden', !adminOk);
 
         $('admDealCar').innerHTML = approved.length
           ? approved.map((c) => '<option value="' + esc(c.id) + '">' + esc((c.brand || '') + ' ' + (c.model || '') + ' — ' + c.price) + '</option>').join('')
           : '<option value="">ჯერ აქტიური მანქანა არ არის</option>';
+
+        const bans = Array.isArray(siteConfig.bans) ? siteConfig.bans : [];
+        $('banListBox').innerHTML = bans.length
+          ? bans.map((b) => '<div class="pending-item"><span>🚫 ' + esc(b) + '</span><button type="button" class="btn btn-sec" data-unban="' + esc(b) + '">განბლოკვა</button></div>').join('')
+          : '<div class="hint">ბლექლისტი ცარიელია.</div>';
+
+        const box = $('adminActiveList');
+        if (box) {
+          box.innerHTML = approved.length
+            ? approved.map((c) => '<div class="pending-item">' +
+                '<div><strong>' + esc((c.brand || '') + ' ' + (c.model || '')) + '</strong> • ' + esc(c.price) + '</div>' +
+                '<div class="pending-actions">' +
+                  '<button type="button" class="btn ' + (c.sold ? 'btn-ok' : 'btn-sec') + '" data-adm-toggle="sold" data-id="' + esc(c.id) + '">SOLD</button>' +
+                  '<button type="button" class="btn ' + (c.vip ? 'btn-gold' : 'btn-sec') + '" data-adm-toggle="vip" data-id="' + esc(c.id) + '">VIP</button>' +
+                  '<button type="button" class="btn ' + (c.pinned ? 'btn-sky' : 'btn-sec') + '" data-adm-toggle="pinned" data-id="' + esc(c.id) + '">Pin</button>' +
+                  '<button type="button" class="btn btn-del" data-del-col="approved" data-del-id="' + esc(c.id) + '">🗑️</button>' +
+                '</div></div>').join('')
+            : '<div style="color:var(--muted);font-size:12.5px;">აქტიური მანქანები არ არის</div>';
+        }
       };
 
       const render = () => {
         $('activeCnt').textContent = String(approved.length);
         $('pendingCnt').textContent = String(pending.length);
         $('favCnt').textContent = String(favs.length);
+        $('favNavBadge').textContent = String(favs.length);
+        $('favNavBadge').classList.toggle('show', favs.length > 0);
+        $('pendingNavBadge').textContent = String(pending.length);
+        $('pendingNavBadge').classList.toggle('show', pending.length > 0);
         renderSiteBanners();
         refreshAdminPanel();
 
@@ -1311,6 +1564,7 @@
         if (fSort === 'low') list.sort((a, b) => parsePriceNum(a.price) - parsePriceNum(b.price));
         else if (fSort === 'high') list.sort((a, b) => parsePriceNum(b.price) - parsePriceNum(a.price));
         else if (fSort === 'views') list.sort((a, b) => Number(b.views || 0) - Number(a.views || 0));
+        list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.vip ? 1 : 0) - (a.vip ? 1 : 0));
 
         $('listingBadge').textContent = list.length + ' მანქანა';
 
@@ -1327,26 +1581,38 @@
           marketList.innerHTML = list.map((c) => {
             const title = (c.brand ? c.brand + ' ' : '') + (c.model || '') + (c.year ? ' (' + c.year + ')' : '');
             const isFav = favs.includes(c.id);
+            const avg = getAvgRating(c);
             const media = c.photo
               ? '<img class="car-photo" src="' + esc(c.photo) + '" alt="' + esc(title) + '" />'
               : '<div class="car-photo-placeholder"><span>🏎️</span>NSR • CPM 2</div>';
+            const badges = [];
+            if (c.vip) badges.push('<span class="status-tag tag-vip">⭐ VIP</span>');
+            if (c.pinned) badges.push('<span class="status-tag tag-pin">📌 PIN</span>');
+            if (c.sold) badges.push('<span class="status-tag tag-sold">SOLD</span>');
+            if (c.oldPrice) badges.push('<span class="status-tag tag-drop">🔥 ფასი დაიკლო</span>');
+            const priceHtml = c.oldPrice ? '<span class="car-price-old">' + esc(c.oldPrice) + '</span>' + esc(c.price) : esc(c.price);
+            const canEdit = adminOk || (verifiedUser && c.ownerEmail === verifiedUser.gmail);
+            const editBtn = canEdit ? '<button type="button" data-edit-car-id="' + esc(c.id) + '" class="btn btn-gold btn-full">✏️ რედაქტირება</button>' : '';
             const delBtn = adminOk ? '<button type="button" data-del-col="approved" data-del-id="' + esc(c.id) + '" class="btn btn-del btn-full">წაშლა</button>' : '';
             return (
-              '<article class="glass neon-card car-card">' +
-                '<div class="car-media-wrap">' + media +
+              '<article class="glass neon-card car-card' + (c.vip ? ' is-vip' : '') + (c.sold ? ' is-sold' : '') + '">' +
+                '<div class="car-media-wrap">' +
+                  (badges.length ? '<div class="badge-stack">' + badges.join('') + '</div>' : '') +
+                  media +
                   '<button type="button" data-fav-id="' + esc(c.id) + '" class="fav-btn" title="ფავორიტები">' + (isFav ? '❤️' : '🤍') + '</button>' +
                   '<span class="view-badge">👁️ ' + Number(c.views || 0) + '</span>' +
+                  (avg ? '<span class="rate-badge">⭐ ' + avg.avg + '</span>' : '') +
                 '</div>' +
                 '<div class="car-body">' +
                   '<div class="car-model">' + esc(title) + '</div>' +
                   '<div class="car-spec">' + esc([c.mileage, c.engine, c.gearbox, c.fuel].filter(Boolean).join(' • ') || (c.spec || 'CPM 2 Build')) + '</div>' +
-                  '<div class="car-price">' + esc(c.price) + '</div>' +
+                  '<div class="car-price">' + priceHtml + '</div>' +
                   '<div class="car-seller">საკონტაქტო: <strong>' + esc(c.seller) + '</strong></div>' +
                   '<div class="card-btn-row">' +
                     '<button type="button" data-detail-id="' + esc(c.id) + '" class="btn btn-sky">🔍 დეტალები</button>' +
                     '<button type="button" data-dm-car-id="' + esc(c.id) + '" class="btn btn-ok">💬 მიწერა</button>' +
                   '</div>' +
-                  delBtn +
+                  editBtn + delBtn +
                 '</div>' +
               '</article>'
             );
@@ -1372,14 +1638,14 @@
 
         const chatBox = $('chatBox');
         const lastMsg = chat[chat.length - 1];
-        const sig = chat.length + ':' + (lastMsg ? (lastMsg.id || lastMsg.text || '') : '');
+        const sig = chat.length + ':' + (lastMsg ? (lastMsg.id || lastMsg.text || '') : '') + ':' + (adminOk ? '1' : '0');
         if (chatBox.dataset.sig !== sig) {
           chatBox.dataset.sig = sig;
           if (chat.length === 0) {
             chatBox.innerHTML = '<div style="text-align:center;color:var(--muted);padding:32px 0;font-size:13px;">ჩატი ჯერ ცარიელია — დაწერე პირველი შეტყობინება!</div>';
           } else {
-            chatBox.innerHTML = chat.map((m) => (
-              '<div class="chat-msg"><div class="chat-msg-head"><span class="chat-user">' + esc(m.user) + '</span><span class="chat-time">' + esc(m.time || '') + '</span></div><div class="chat-text">' + esc(m.text) + '</div></div>'
+            chatBox.innerHTML = chat.map((m, i) => (
+              '<div class="chat-msg"><div class="chat-msg-head"><span class="chat-user">' + esc(m.user) + '</span><div style="display:flex;gap:6px;align-items:center;"><span class="chat-time">' + esc(m.time || '') + '</span>' + (adminOk ? '<button type="button" class="btn btn-del" style="padding:2px 7px;font-size:10px;" data-del-chat-idx="' + i + '">🗑️</button>' : '') + '</div></div><div class="chat-text">' + esc(m.text) + '</div></div>'
             )).join('');
             chatBox.scrollTop = chatBox.scrollHeight;
           }
@@ -1418,7 +1684,53 @@
         } finally { isSyncing = false; }
       };
 
-      /* NEW: Admin Save Handlers (Deal, Meetup, Ad Banner) */
+      /* Admin Save Handlers */
+      $('toggleMaintBtn').addEventListener('click', async () => {
+        siteConfig.maintenance = !siteConfig.maintenance;
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast(siteConfig.maintenance ? 'Maintenance ჩაირთო 🔧' : 'Maintenance გამოირთო ✅');
+      });
+
+      $('saveAnnounceBtn').addEventListener('click', async () => {
+        const t = $('admAnnounceInp').value.trim();
+        if (!t) return;
+        siteConfig.announcement = t;
+        sessionStorage.removeItem('nsr_ann_dismissed');
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+        toast('Popup გამოქვეყნდა 📣');
+      });
+      $('clearAnnounceBtn').addEventListener('click', async () => {
+        siteConfig.announcement = '';
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        renderSiteBanners();
+      });
+
+      $('addBanBtn').addEventListener('click', async () => {
+        const t = $('admBanTarget').value.trim();
+        if (!t) return;
+        const bans = Array.isArray(siteConfig.bans) ? siteConfig.bans : [];
+        if (!bans.includes(t)) bans.push(t);
+        siteConfig.bans = bans;
+        $('admBanTarget').value = '';
+        writeLS(KEYS.config, siteConfig);
+        await fbPut('site_config', siteConfig);
+        refreshAdminPanel();
+        toast('დაიბლოკა 🚫');
+      });
+
+      $('adminClearChatBtn').addEventListener('click', async () => {
+        chat = [];
+        writeLS(KEYS.chat, chat);
+        await fbPut('chat_messages', []);
+        render();
+        toast('ჩატი გასუფთავდა 🧹');
+      });
+
       $('saveDealBtn').addEventListener('click', async () => {
         const carId = $('admDealCar').value;
         if (!carId) { toast('ჯერ აირჩიე მანქანა!', true); return; }
@@ -1471,6 +1783,64 @@
       });
 
       document.addEventListener('click', async (ev) => {
+        const unban = ev.target.closest('[data-unban]');
+        if (unban) {
+          siteConfig.bans = (siteConfig.bans || []).filter((x) => x !== unban.getAttribute('data-unban'));
+          writeLS(KEYS.config, siteConfig);
+          await fbPut('site_config', siteConfig);
+          refreshAdminPanel();
+          return;
+        }
+        const delChat = ev.target.closest('[data-del-chat-idx]');
+        if (delChat && adminOk) {
+          chat.splice(Number(delChat.getAttribute('data-del-chat-idx')), 1);
+          writeLS(KEYS.chat, chat);
+          await fbPut('chat_messages', chat);
+          render();
+          toast('მესიჯი წაიშალა');
+          return;
+        }
+        const editCarBtn = ev.target.closest('[data-edit-car-id]');
+        if (editCarBtn) {
+          const car = approved.find((x) => x.id === editCarBtn.getAttribute('data-edit-car-id'));
+          if (car) openEditCar(car);
+          return;
+        }
+        const starBtn = ev.target.closest('#revStarRow [data-star-val]');
+        if (starBtn) {
+          document.querySelectorAll('#revStarRow .star-btn').forEach((b) => b.classList.remove('active'));
+          starBtn.classList.add('active');
+          return;
+        }
+        const revBtn = ev.target.closest('[data-submit-rev]');
+        if (revBtn) {
+          if (!verifiedUser || !verifiedUser.verified) { toast('შეფასებისთვის გაიარე რეგისტრაცია', true); openAuth(); return; }
+          const car = approved.find((x) => x.id === revBtn.getAttribute('data-submit-rev'));
+          if (!car) return;
+          const activeStar = document.querySelector('#revStarRow .star-btn.active');
+          const stars = activeStar ? Number(activeStar.getAttribute('data-star-val')) : 5;
+          const comment = ($('revCommentInp').value || '').trim() || 'სანდო გამყიდველი';
+          car.reviews = Array.isArray(car.reviews) ? car.reviews : [];
+          car.reviews.push({ by: verifiedUser.gmail.split('@')[0], stars, comment, time: nowTime() });
+          writeLS(KEYS.approved, approved);
+          await fbPut('cars_approved', approved);
+          openCarDetail(car, false);
+          toast('შეფასება დაემატა ⭐');
+          return;
+        }
+        const admToggle = ev.target.closest('[data-adm-toggle][data-id]');
+        if (admToggle) {
+          const c = approved.find((x) => x.id === admToggle.getAttribute('data-id'));
+          if (c) {
+            const key = admToggle.getAttribute('data-adm-toggle');
+            c[key] = !c[key];
+            writeLS(KEYS.approved, approved);
+            await fbPut('cars_approved', approved);
+            render();
+            toast('განახლდა ✅');
+          }
+          return;
+        }
         const rateBtn = ev.target.closest('[data-rate-car][data-rate-type]');
         if (rateBtn) {
           const cid = rateBtn.getAttribute('data-rate-car');
@@ -1491,6 +1861,8 @@
 
         if (ev.target.closest('[data-open-add]')) {
           if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
+          editingCarId = null;
+          $('addModalTitle').textContent = '🚗 მანქანის დამატება';
           setModal('addModal', true); return;
         }
         const favBtn = ev.target.closest('[data-fav-id]');
@@ -1551,26 +1923,27 @@
         }
       });
 
-      $('navMarket').addEventListener('click', () => showTab('market'));
+      $('navMarket').addEventListener('click', () => { favOnly = false; $('favOnlyBtn').classList.remove('active'); showTab('market'); });
+      $('navFavs').addEventListener('click', () => { favOnly = true; $('favOnlyBtn').classList.add('active'); showTab('market'); });
+      $('navAdd').addEventListener('click', () => {
+        if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
+        editingCarId = null; $('addModalTitle').textContent = '🚗 მანქანის დამატება'; setModal('addModal', true);
+      });
       $('navChat').addEventListener('click', () => { showTab('chat'); syncFromFirebase(true); });
       $('navAdmin').addEventListener('click', () => {
         if (adminOk) { showTab('admin'); syncFromFirebase(true); }
         else { $('pinInp').value = ''; setModal('pinModal', true); setTimeout(() => $('pinInp').focus(), 80); }
       });
 
-      const fileToDataUrl = (file) => new Promise((resolve) => {
-        if (!file) return resolve('');
-        const r = new FileReader(); r.onload = () => resolve(String(r.result || '')); r.onerror = () => resolve(''); r.readAsDataURL(file);
-      });
-
       $('openAddBtn').addEventListener('click', () => {
         if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
-        setModal('addModal', true);
+        editingCarId = null; $('addModalTitle').textContent = '🚗 მანქანის დამატება'; setModal('addModal', true);
       });
       $('closeAddBtn').addEventListener('click', () => setModal('addModal', false));
       $('closeAddX').addEventListener('click', () => setModal('addModal', false));
 
       const clearAddForm = () => {
+        editingCarId = null;
         ['mBrand','mModel','mYear','mCategory','mMileage','mFuel','mEngine','mCylinders','mGearbox','mDrive','mDoors','mThirdRow','mAirbags','mWheel','mColor','mSalonColor','mSalonMat','mExchange','mTech','mCatalyst','mPrice','mSpec','mSeller','mPhoto','mPhotoUrl'].forEach((id) => {
           const el = $(id); if (el) el.value = '';
         });
@@ -1579,6 +1952,7 @@
 
       $('saveAddBtn').addEventListener('click', async () => {
         if (!verifiedUser || !verifiedUser.verified) { toast('ჯერ გაიარე ავტორიზაცია!', true); openAuth(); return; }
+        if (isBanned(verifiedUser.gmail)) { toast('თქვენი ანგარიში დაბლოკილია', true); return; }
         const carData = {
           brand: $('mBrand').value.trim(), model: $('mModel').value.trim(), year: $('mYear').value.trim(),
           category: $('mCategory').value.trim(), mileage: $('mMileage').value.trim(), fuel: $('mFuel').value.trim(),
@@ -1591,20 +1965,46 @@
         };
         if (Object.values(carData).some((v) => !v)) { toast('გთხოვ შეავსო ყველა სავალდებულო (*) ველი!', true); return; }
 
-        const file = $('mPhoto').files && $('mPhoto').files[0];
+        const files = Array.from(($('mPhoto').files || [])).slice(0, 4);
         const photoUrl = $('mPhotoUrl') ? $('mPhotoUrl').value.trim() : '';
-        if (file && file.size > MAX_PHOTO_BYTES) { toast('ფოტოს ზომა მაქსიმუმ 5MB უნდა იყოს', true); return; }
+        if (files.some((f) => f.size > MAX_PHOTO_BYTES)) { toast('ფოტოს ზომა მაქსიმუმ 5MB უნდა იყოს', true); return; }
 
         const ai = scanWithAI(carData.spec + ' ' + photoUrl);
-        const photo = file ? await fileToDataUrl(file) : photoUrl;
+        const newPhotos = files.length ? await Promise.all(files.map(compressImageFile)) : (photoUrl ? [photoUrl] : []);
+
+        if (editingCarId) {
+          const idx = approved.findIndex((x) => x.id === editingCarId);
+          if (idx !== -1) {
+            const prev = approved[idx];
+            const priceChanged = prev.price !== carData.price && parsePriceNum(carData.price) < parsePriceNum(prev.price);
+            const photos = newPhotos.length ? newPhotos : (prev.photos || (prev.photo ? [prev.photo] : []));
+            approved[idx] = {
+              ...prev,
+              ...carData,
+              oldPrice: priceChanged ? prev.price : (prev.oldPrice || ''),
+              seller: carData.seller + ' (' + prev.ownerEmail + ')',
+              photo: photos[0] || '',
+              photos
+            };
+            writeLS(KEYS.approved, approved);
+            await fbPut('cars_approved', approved);
+            clearAddForm(); setModal('addModal', false);
+            toast(priceChanged ? 'ფასი დაიკლო 🔥 განახლდა!' : 'განახლდა ✅');
+            render();
+            return;
+          }
+        }
+
         const carItem = {
           id: 'car_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
           ...carData,
           ownerEmail: verifiedUser.gmail,
           seller: carData.seller + ' (' + verifiedUser.gmail + ')',
-          photo,
+          photo: newPhotos[0] || '',
+          photos: newPhotos,
           views: 0,
           ratings: { good: 0, fair: 0, high: 0 },
+          reviews: [],
           aiFlag: ai.safe ? '' : ai.risks.join(', ')
         };
 
@@ -1617,14 +2017,16 @@
       });
 
       const tryLogin = () => {
-        if ($('pinInp').value.trim() === ADMIN_PIN) { adminOk = true; setModal('pinModal', false); showTab('admin'); syncFromFirebase(true); toast('ადმინ-პანელი გაიხსნა 👑'); }
-        else toast('არასწორი PIN კოდი', true);
+        if ($('pinInp').value.trim() === ADMIN_PIN) {
+          adminOk = true; localStorage.setItem('nsr_admin_ok_v1', '1');
+          setModal('pinModal', false); showTab('admin'); syncFromFirebase(true); toast('ადმინ-პანელი გაიხსნა 👑');
+        } else toast('არასწორი PIN კოდი', true);
       };
       $('closePinBtn').addEventListener('click', () => setModal('pinModal', false));
       $('closePinX').addEventListener('click', () => setModal('pinModal', false));
       $('okPinBtn').addEventListener('click', tryLogin);
       $('pinInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
-      $('logoutBtn').addEventListener('click', () => { adminOk = false; showTab('market'); toast('გამოხვედი ადმინ-პანელიდან'); });
+      $('logoutBtn').addEventListener('click', () => { adminOk = false; localStorage.removeItem('nsr_admin_ok_v1'); showTab('market'); toast('გამოხვედი ადმინ-პანელიდან'); });
       $('clearAllBtn').addEventListener('click', () => setModal('confirmClearModal', true));
       $('cancelClearBtn').addEventListener('click', () => setModal('confirmClearModal', false));
       $('confirmClearBtn').addEventListener('click', async () => {
@@ -1636,9 +2038,11 @@
       $('liveChatForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!verifiedUser || !verifiedUser.verified) { toast('ჩატში წერისთვის გაიარე რეგისტრაცია', true); openAuth(); return; }
+        const name = $('chatName').value.trim() || verifiedUser.gmail.split('@')[0];
+        if (isBanned(verifiedUser.gmail) || isBanned(name)) { toast('თქვენ დაბლოკილი ხართ', true); return; }
         const text = $('chatText').value.trim(); if (!text) return;
         const ai = scanWithAI(text); if (!ai.safe) { toast('AI Guard-მა დაბლოკა: ' + ai.risks.join(', '), true); return; }
-        chat.push({ id: 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000), user: $('chatName').value.trim() || verifiedUser.gmail.split('@')[0], text, time: nowTime() });
+        chat.push({ id: 'msg_' + Date.now() + '_' + Math.floor(Math.random() * 1000), user: name, text, time: nowTime() });
         if (chat.length > 200) chat = chat.slice(-200);
         writeLS(KEYS.chat, chat); $('chatText').value = ''; render();
         playNotifSound();
@@ -1706,9 +2110,64 @@
       $('botForm').addEventListener('submit', (e) => { e.preventDefault(); const val = $('botInput').value.trim(); if (!val) return; $('botInput').value = ''; sendBot(val); });
       $('clearBotChatBtn').addEventListener('click', () => { clearTimeout(botTimer); $('botTyping').classList.remove('show'); $('botMessages').innerHTML = ''; botReady = false; initBot(); });
 
+      /* Theme & Accent Switcher */
+      const applyTheme = (t) => {
+        document.body.setAttribute('data-theme', t);
+        localStorage.setItem('nsr_theme_v1', t);
+        document.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-theme') === t));
+      };
+      const applyAccent = (a) => {
+        document.body.setAttribute('data-accent', a);
+        localStorage.setItem('nsr_accent_v1', a);
+        document.querySelectorAll('[data-set-accent]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-accent') === a));
+      };
+      applyTheme(localStorage.getItem('nsr_theme_v1') || 'neon');
+      applyAccent(localStorage.getItem('nsr_accent_v1') || 'default');
+      document.querySelectorAll('[data-set-theme]').forEach((b) => b.addEventListener('click', () => applyTheme(b.getAttribute('data-set-theme'))));
+      document.querySelectorAll('[data-set-accent]').forEach((b) => b.addEventListener('click', () => applyAccent(b.getAttribute('data-set-accent'))));
+
+      /* Surprise / Roulette Button */
+      $('rouletteBtn').addEventListener('click', () => {
+        const active = approved.filter((c) => !c.sold);
+        if (!active.length) { toast('მარკეტში მანქანა არ არის', true); return; }
+        openCarDetail(active[Math.floor(Math.random() * active.length)], true);
+      });
+
       render();
       syncFromFirebase(true);
       setInterval(() => syncFromFirebase(false), 3500);
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyDqMiACT3eqz4X4PwoGBDkwKhtsfC7AOGI",
+      authDomain: "nsr-market-4f4b1.firebaseapp.com",
+      databaseURL: "https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nsr-market-4f4b1",
+      storageBucket: "nsr-market-4f4b1.firebasestorage.app",
+      messagingSenderId: "537955453441",
+      appId: "1:537955453441:web:cfb5a5408c97aa22a74e00",
+      measurementId: "G-TCSV3ZHBNM"
+    });
+
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    window.nsrGoogleLogin = () => signInWithPopup(auth, provider);
+
+    onAuthStateChanged(auth, (u) => {
+      if (u && u.email) {
+        try {
+          localStorage.setItem('nsr_market_user_v1', JSON.stringify({
+            gmail: u.email,
+            phone: u.phoneNumber || '',
+            verified: true
+          }));
+        } catch {}
+      }
     });
   </script>
 </body>
