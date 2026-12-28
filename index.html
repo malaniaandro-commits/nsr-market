@@ -1195,7 +1195,7 @@
         const avg = getAvgRating(car);
         const canEdit = adminOk || (verifiedUser && car.ownerEmail === verifiedUser.gmail);
         const revsHtml = car.reviews.length ? car.reviews.slice(-5).reverse().map((r) => '<div class="rev-item"><strong>⭐ ' + Number(r.stars) + '/5</strong> • ' + esc(r.by) + '<div>' + esc(r.comment) + '</div></div>').join('') : '<div class="hint">შეფასებები ჯერ არ არის.</div>';
-        const starsHtml = [1, 2, 3, 4, 5].map(👎 => '<button type="button" class="star-btn' + (n === 5 ? ' active' : '') + '" data-star-val="' + n + '">' + n + ' ★</button>').join('');
+        const starsHtml = [1, 2, 3, 4, 5].map(function(n) { return '<button type="button" class="star-btn' + (n === 5 ? ' active' : '') + '" data-star-val="' + n + '">' + n + ' ★</button>'; }).join('');
 
         $('detailContent').innerHTML = imgHtml +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="car-price" style="font-size:22px;margin:0;">' + priceHtml + '</div><span class="pill">👁️ ' + Number(car.views || 0) + (avg ? ' • ⭐ ' + avg.avg : '') + '</span></div>' +
