@@ -692,54 +692,124 @@
     </div>
   </div>
 
-  <!-- Add Car Modal -->
+  <!-- Add Car Modal (Full myauto.ge style + 4 Photos) -->
   <div id="addModal" class="modal">
     <div class="modal-card">
       <div class="modal-head"><h3 id="addModalTitle">🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
+
+      <div class="field"><label class="field-label" for="mBrand">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="მაგ: BMW, Mercedes-Benz, Toyota..." /></div>
+      <div class="field"><label class="field-label" for="mModel">მოდელი *</label><input id="mModel" type="text" placeholder="მაგ: M4, M5 F10, CLS 63..." /></div>
+      <div class="field"><label class="field-label" for="mPrice">ფასი *</label><input id="mPrice" type="text" placeholder="მაგ: 1,200,000 Cr" /><div id="feeCalcBox" class="calc-box"></div></div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mBrand">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="მაგ: BMW" /></div>
-        <div class="field"><label class="field-label" for="mModel">მოდელი *</label><input id="mModel" type="text" placeholder="მაგ: M5 F10" /></div>
+        <div class="field"><label class="field-label" for="mYear">წელი *</label><input id="mYear" type="number" placeholder="2018" /></div>
+        <div class="field"><label class="field-label" for="mFuel">საწვავი *</label>
+          <select id="mFuel">
+            <option value="">აირჩიე...</option>
+            <option value="ბენზინი">ბენზინი</option>
+            <option value="დიზელი">დიზელი</option>
+            <option value="ჰიბრიდი">ჰიბრიდი</option>
+            <option value="ელექტრო">ელექტრო</option>
+            <option value="გაზი/ბენზინი">გაზი/ბენზინი</option>
+          </select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mYear">წელი *</label><input id="mYear" type="number" placeholder="2015" /></div>
-        <div class="field"><label class="field-label" for="mCategory">კატეგორია *</label><input id="mCategory" type="text" placeholder="სედანი" /></div>
+        <div class="field"><label class="field-label" for="mEngine">ძრავი *</label><input id="mEngine" type="text" placeholder="მაგ: 4.4 / 3.0" /></div>
+        <div class="field"><label class="field-label" for="mMileage">გარბენი *</label><input id="mMileage" type="text" placeholder="მაგ: 85000 კმ" /></div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mMileage">გარბენი *</label><input id="mMileage" type="text" placeholder="136000 კმ" /></div>
-        <div class="field"><label class="field-label" for="mFuel">საწვავი *</label><select id="mFuel"><option value="">აირჩიე...</option><option value="ბენზინი">ბენზინი</option><option value="დიზელი">დიზელი</option><option value="ჰიბრიდი">ჰიბრიდი</option><option value="ელექტრო">ელექტრო</option><option value="გაზი/ბენზინი">გაზი/ბენზინი</option></select></div>
+        <div class="field"><label class="field-label" for="mCategory">კატეგორია *</label>
+          <select id="mCategory">
+            <option value="">აირჩიე...</option>
+            <option value="სედანი">სედანი</option>
+            <option value="კუპე">კუპე</option>
+            <option value="ჯიპი">ჯიპი</option>
+            <option value="ჰეჩბექი">ჰეჩბექი</option>
+            <option value="უნივერსალი">უნივერსალი</option>
+            <option value="კაბრიოლეტი">კაბრიოლეტი</option>
+            <option value="პიკაპი">პიკაპი</option>
+          </select>
+        </div>
+        <div class="field"><label class="field-label" for="mGearbox">გადაცემათა კოლოფი *</label>
+          <select id="mGearbox">
+            <option value="">აირჩიე...</option>
+            <option value="ავტომატიკა">ავტომატიკა</option>
+            <option value="მექანიკა">მექანიკა</option>
+            <option value="ტიპტრონიკი">ტიპტრონიკი</option>
+            <option value="ვარიატორი">ვარიატორი</option>
+          </select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mEngine">ძრავი *</label><input id="mEngine" type="text" placeholder="4.4" /></div>
-        <div class="field"><label class="field-label" for="mCylinders">ცილინდრები *</label><input id="mCylinders" type="number" placeholder="8" /></div>
+        <div class="field"><label class="field-label" for="mLocation">მდებარეობა</label><input id="mLocation" type="text" placeholder="მაგ: თბილისი / სერვერი" /></div>
+        <div class="field"><label class="field-label" for="mCustoms">განბაჟება</label>
+          <select id="mCustoms">
+            <option value="">აირჩიე...</option>
+            <option value="განბაჟებული">განბაჟებული</option>
+            <option value="განუბაჟებელი">განუბაჟებელი</option>
+          </select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mGearbox">კოლოფი *</label><select id="mGearbox"><option value="">აირჩიე...</option><option value="ავტომატიკა">ავტომატიკა</option><option value="მექანიკა">მექანიკა</option><option value="ტიპტრონიკი">ტიპტრონიკი</option><option value="ვარიატორი">ვარიატორი</option></select></div>
-        <div class="field"><label class="field-label" for="mDrive">წამყვანი *</label><select id="mDrive"><option value="">აირჩიე...</option><option value="წინა">წინა</option><option value="უკანა">უკანა</option><option value="4x4">4x4</option></select></div>
+        <div class="field"><label class="field-label" for="mDrive">წამყვანი</label>
+          <select id="mDrive"><option value="">აირჩიე...</option><option value="წინა">წინა</option><option value="უკანა">უკანა</option><option value="4x4">4x4</option></select>
+        </div>
+        <div class="field"><label class="field-label" for="mWheel">საჭე</label>
+          <select id="mWheel"><option value="">აირჩიე...</option><option value="მარცხენა">მარცხენა</option><option value="მარჯვენა">მარჯვენა</option></select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mDoors">კარები *</label><input id="mDoors" type="text" placeholder="4/5" /></div>
-        <div class="field"><label class="field-label" for="mThirdRow">მესამე რიგი *</label><select id="mThirdRow"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select></div>
+        <div class="field"><label class="field-label" for="mCylinders">ცილინდრები</label><input id="mCylinders" type="number" placeholder="8" /></div>
+        <div class="field"><label class="field-label" for="mDoors">კარები</label><input id="mDoors" type="text" placeholder="4/5" /></div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mAirbags">აირბეგი *</label><input id="mAirbags" type="number" placeholder="8" /></div>
-        <div class="field"><label class="field-label" for="mWheel">საჭე *</label><select id="mWheel"><option value="">აირჩიე...</option><option value="მარცხენა">მარცხენა</option><option value="მარჯვენა">მარჯვენა</option></select></div>
+        <div class="field"><label class="field-label" for="mAirbags">აირბეგი</label><input id="mAirbags" type="number" placeholder="8" /></div>
+        <div class="field"><label class="field-label" for="mThirdRow">მესამე რიგი</label>
+          <select id="mThirdRow"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mColor">ფერი *</label><input id="mColor" type="text" placeholder="შავი" /></div>
-        <div class="field"><label class="field-label" for="mSalonColor">სალონის ფერი *</label><input id="mSalonColor" type="text" placeholder="შავი" /></div>
+        <div class="field"><label class="field-label" for="mColor">ფერი</label><input id="mColor" type="text" placeholder="შავი" /></div>
+        <div class="field"><label class="field-label" for="mSalonColor">სალონის ფერი</label><input id="mSalonColor" type="text" placeholder="შავი" /></div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mSalonMat">სალონის მასალა *</label><input id="mSalonMat" type="text" placeholder="ტყავი" /></div>
-        <div class="field"><label class="field-label" for="mExchange">გაცვლა *</label><select id="mExchange"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select></div>
+        <div class="field"><label class="field-label" for="mSalonMat">სალონის მასალა</label><input id="mSalonMat" type="text" placeholder="ტყავი" /></div>
+        <div class="field"><label class="field-label" for="mExchange">გაცვლა</label>
+          <select id="mExchange"><option value="">აირჩიე...</option><option value="არა">არა</option><option value="კი">კი</option></select>
+        </div>
       </div>
+
       <div class="grid-2">
-        <div class="field"><label class="field-label" for="mTech">ტექ. დათვალიერება *</label><select id="mTech"><option value="">აირჩიე...</option><option value="კი">კი</option><option value="არა">არა</option></select></div>
-        <div class="field"><label class="field-label" for="mCatalyst">კატალიზატორი *</label><select id="mCatalyst"><option value="">აირჩიე...</option><option value="კი">კი</option><option value="არა">არა</option></select></div>
+        <div class="field">
+          <label class="field-label">ტექ. ინსპექტირება</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sec m-toggle-tech" data-val="კი" style="flex:1;padding:8px;">+ კი</button>
+            <button type="button" class="btn btn-sec m-toggle-tech" data-val="არა" style="flex:1;padding:8px;">+ არა</button>
+          </div>
+          <input id="mTech" type="hidden" value="" />
+        </div>
+        <div class="field">
+          <label class="field-label">კატალიზატორი</label>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-sec m-toggle-cat" data-val="კი" style="flex:1;padding:8px;">+ კი</button>
+            <button type="button" class="btn btn-sec m-toggle-cat" data-val="არა" style="flex:1;padding:8px;">+ არა</button>
+          </div>
+          <input id="mCatalyst" type="hidden" value="" />
+        </div>
       </div>
-      <div class="field"><label class="field-label" for="mPrice">ფასი *</label><input id="mPrice" type="text" placeholder="1,200,000 Cr" /><div id="feeCalcBox" class="calc-box"></div></div>
+
       <div class="field"><label class="field-label" for="mSpec">აღწერა *</label><textarea id="mSpec" rows="3" placeholder="დეტალები..."></textarea></div>
-      <div class="field"><label class="field-label" for="mSeller">საკონტაქტო *</label><input id="mSeller" type="text" placeholder="Discord / ტელეფონი" /></div>
-      <div class="field"><label class="field-label" for="mPhoto">ფოტო (1–4 ფოტო)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
+      <div class="field"><label class="field-label" for="mSeller">საკონტაქტო *</label><input id="mSeller" type="text" placeholder="Discord / ტელეფონი / TikTok" /></div>
+      <div class="field"><label class="field-label" for="mPhoto">ფოტო (აირჩიე 1–4 ფოტო)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
       <div class="field"><label class="field-label" for="mPhotoUrl">ან ფოტოს URL</label><input id="mPhotoUrl" type="text" placeholder="https://..." /></div>
       <div class="grid-2" style="margin-top:14px;">
         <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
@@ -843,7 +913,7 @@
           f.textContent = i % 3 === 0 ? '✦' : '❄';
           f.style.left = Math.random() * 100 + '%';
           f.style.fontSize = (10 + Math.random() * 10) + 'px';
-          f.style.animationDuration = (6 + Math.random() * 8) + 's';
+          f.style.animationDuration = (6 + Math.random() * 😎 + 's';
           f.style.animationDelay = (-Math.random() * 10) + 's';
           layer.appendChild(f);
         }
@@ -1025,7 +1095,7 @@
         await fbPut('site_feedback', siteFeedback); renderSiteFeedback(); toast('მადლობა შეფასებისთვის! ❤️');
       });
       const renderSiteFeedback = function() {
-        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 8).map(function(f) {
+        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 😎.map(function(f) {
           return '<div class="rev-item"><strong>⭐ ' + Number(f.stars) + '/5</strong> • <span style="color:var(--sky);">' + esc(f.by) + '</span> <span style="color:#6b7280;font-size:11px;">' + esc(f.time) + '</span><div style="margin-top:3px;">' + esc(f.text) + '</div></div>';
         }).join('') : '<div class="hint">იყავი პირველი, ვინც საიტს შეაფასებს!</div>';
       };
@@ -1283,10 +1353,10 @@
         $('detailTitle').textContent = (car.brand || '') + ' ' + (car.model || '');
         const rows = [
           ['წელი', car.year], ['კატეგორია', car.category], ['გარბენი', car.mileage], ['საწვავი', car.fuel],
-          ['ძრავი', car.engine], ['ცილინდრები', car.cylinders], ['კოლოფი', car.gearbox], ['წამყვანი', car.drive],
-          ['კარები', car.doors], ['მესამე რიგი', car.thirdRow], ['აირბეგი', car.airbags], ['საჭე', car.wheel],
-          ['ფერი', car.color], ['სალონის ფერი', car.salonColor], ['სალონის მასალა', car.salonMat],
-          ['გაცვლა', car.exchange], ['ტექ. დათვალიერება', car.tech], ['კატალიზატორი', car.catalyst]
+          ['ძრავი', car.engine], ['ცილინდრები', car.cylinders], ['კოლოფი', car.gearbox], ['მდებარეობა', car.location],
+          ['განბაჟება', car.customs], ['წამყვანი', car.drive], ['კარები', car.doors], ['მესამე რიგი', car.thirdRow],
+          ['აირბეგი', car.airbags], ['საჭე', car.wheel], ['ფერი', car.color], ['სალონის ფერი', car.salonColor],
+          ['სალონის მასალა', car.salonMat], ['გაცვლა', car.exchange], ['ტექ. ინსპექტირება', car.tech], ['კატალიზატორი', car.catalyst]
         ];
 
         $('detailContent').innerHTML =
@@ -1532,6 +1602,22 @@
         });
       };
 
+      document.querySelectorAll('.m-toggle-tech').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.m-toggle-tech').forEach(function(x) { x.className = 'btn btn-sec m-toggle-tech'; });
+          btn.className = 'btn btn-ok m-toggle-tech';
+          $('mTech').value = btn.getAttribute('data-val');
+        });
+      });
+
+      document.querySelectorAll('.m-toggle-cat').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.m-toggle-cat').forEach(function(x) { x.className = 'btn btn-sec m-toggle-cat'; });
+          btn.className = 'btn btn-ok m-toggle-cat';
+          $('mCatalyst').value = btn.getAttribute('data-val');
+        });
+      });
+
       $('saveAddBtn').addEventListener('click', async function() {
         const brand = $('mBrand').value.trim(), model = $('mModel').value.trim(), price = $('mPrice').value.trim();
         if (!brand || !model || !price) { toast('შეავსე ბრენდი, მოდელი და ფასი!', true); return; }
@@ -1549,7 +1635,8 @@
         const car = {
           id: 'car_' + Date.now(), brand: brand, model: model, year: $('mYear').value.trim(), category: $('mCategory').value.trim(),
           mileage: $('mMileage').value.trim(), fuel: $('mFuel').value, engine: $('mEngine').value.trim(), cylinders: $('mCylinders').value.trim(),
-          gearbox: $('mGearbox').value, drive: $('mDrive').value, doors: $('mDoors').value.trim(), thirdRow: $('mThirdRow').value,
+          gearbox: $('mGearbox').value, location: $('mLocation') ? $('mLocation').value.trim() : '', customs: $('mCustoms') ? $('mCustoms').value : '',
+          drive: $('mDrive').value, doors: $('mDoors').value.trim(), thirdRow: $('mThirdRow').value,
           airbags: $('mAirbags').value.trim(), wheel: $('mWheel').value, color: $('mColor').value.trim(), salonColor: $('mSalonColor').value.trim(),
           salonMat: $('mSalonMat').value.trim(), exchange: $('mExchange').value, tech: $('mTech').value, catalyst: $('mCatalyst').value,
           price: price, spec: $('mSpec').value.trim(), seller: seller, ownerEmail: verifiedUser ? verifiedUser.gmail : '',
