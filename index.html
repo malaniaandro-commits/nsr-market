@@ -692,10 +692,11 @@
     </div>
   </div>
 
-  <!-- Add Car Modal (Full myauto.ge style + 4 Photos) -->
+  <!-- Add Car Modal (myauto style + 3-4 photos, max 5MB each) -->
   <div id="addModal" class="modal">
     <div class="modal-card">
       <div class="modal-head"><h3 id="addModalTitle">🚗 მანქანის დამატება</h3><button type="button" id="closeAddX" class="close-x">&times;</button></div>
+      <p class="hint" style="margin-bottom:10px;color:#fde68a;">განცხადება ჯერ მიდის Pending-ში და ქვეყნდება ადმინის დადასტურების შემდეგ. ფოტო: მაქს. 4 ცალი, თითო ≤ 5MB.</p>
 
       <div class="field"><label class="field-label" for="mBrand">მწარმოებელი *</label><input id="mBrand" type="text" placeholder="მაგ: BMW, Mercedes-Benz, Toyota..." /></div>
       <div class="field"><label class="field-label" for="mModel">მოდელი *</label><input id="mModel" type="text" placeholder="მაგ: M4, M5 F10, CLS 63..." /></div>
@@ -790,7 +791,7 @@
 
       <div class="grid-2">
         <div class="field">
-          <label class="field-label">ტექ. ინსპექტირება</label>
+          <label class="field-label">ტექ. ინსპექტირება *</label>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-sec m-toggle-tech" data-val="კი" style="flex:1;padding:8px;">+ კი</button>
             <button type="button" class="btn btn-sec m-toggle-tech" data-val="არა" style="flex:1;padding:8px;">+ არა</button>
@@ -798,7 +799,7 @@
           <input id="mTech" type="hidden" value="" />
         </div>
         <div class="field">
-          <label class="field-label">კატალიზატორი</label>
+          <label class="field-label">კატალიზატორი *</label>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-sec m-toggle-cat" data-val="კი" style="flex:1;padding:8px;">+ კი</button>
             <button type="button" class="btn btn-sec m-toggle-cat" data-val="არა" style="flex:1;padding:8px;">+ არა</button>
@@ -809,11 +810,11 @@
 
       <div class="field"><label class="field-label" for="mSpec">აღწერა *</label><textarea id="mSpec" rows="3" placeholder="დეტალები..."></textarea></div>
       <div class="field"><label class="field-label" for="mSeller">საკონტაქტო *</label><input id="mSeller" type="text" placeholder="Discord / ტელეფონი / TikTok" /></div>
-      <div class="field"><label class="field-label" for="mPhoto">ფოტო (აირჩიე 1–4 ფოტო)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
+      <div class="field"><label class="field-label" for="mPhoto">ფოტო (მაქს. 4 ცალი, თითო ≤ 5MB)</label><input id="mPhoto" type="file" accept="image/*" multiple /></div>
       <div class="field"><label class="field-label" for="mPhotoUrl">ან ფოტოს URL</label><input id="mPhotoUrl" type="text" placeholder="https://..." /></div>
       <div class="grid-2" style="margin-top:14px;">
         <button type="button" id="closeAddBtn" class="btn btn-sec">გაუქმება</button>
-        <button type="button" id="saveAddBtn" class="btn">გაგზავნა</button>
+        <button type="button" id="saveAddBtn" class="btn">გაგზავნა (Pending)</button>
       </div>
     </div>
   </div>
@@ -876,6 +877,9 @@
     document.addEventListener('DOMContentLoaded', function() {
       const ADMIN_PIN = 'No speed rules777';
       const DB_URL = 'https://nsr-market-4f4b1-default-rtdb.europe-west1.firebasedatabase.app';
+      const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+      const MAX_PHOTOS = 4;
+
       const KEYS = {
         approved: 'nsr_market_approved_v3', pending: 'nsr_market_pending_v3', chat: 'nsr_market_chat_v3',
         user: 'nsr_market_user_v1', favs: 'nsr_market_favs_v1', dms: 'nsr_market_dms_v1',
@@ -944,19 +948,34 @@
       const fbGet = async function(node, fallback) {
         try {
           const res = await fetch(DB_URL + '/' + node + '.json', { cache: 'no-store' });
-          if (!res.ok) return fallback;
+          if (!res.ok) {
+            console.warn('FB GET failed:', node, res.status);
+            return fallback;
+          }
           const data = await res.json();
           if (node === 'private_dms' || node === 'site_config' || node === 'active_auction' || node === 'auction_deposits') {
             return data && typeof data === 'object' ? data : {};
           }
           return data == null ? [] : normalizeList(data);
-        } catch { return fallback; }
+        } catch (e) {
+          console.warn('FB GET error:', node, e);
+          return fallback;
+        }
       };
+
       const fbPut = async function(node, val) {
         try {
-          const res = await fetch(DB_URL + '/' + node + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(val) });
+          const res = await fetch(DB_URL + '/' + node + '.json', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(val)
+          });
+          if (!res.ok) console.warn('FB PUT failed:', node, res.status);
           return res.ok;
-        } catch { return false; }
+        } catch (e) {
+          console.warn('FB PUT error:', node, e);
+          return false;
+        }
       };
 
       let approved = readLS(KEYS.approved, []);
@@ -988,7 +1007,7 @@
 
       const toast = function(msg, isErr) {
         const el = $('toast'); el.textContent = msg; el.style.background = isErr ? '#dc2626' : '#059669';
-        el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2600);
+        el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function() { el.classList.remove('show'); }, 2800);
       };
       const setModal = function(id, open) { const el = $(id); if (el) el.classList.toggle('open', open); };
 
@@ -1165,8 +1184,8 @@
         if (!verifiedUser || !verifiedUser.verified) { openAuth(); return; }
         const key = sanitizeKey(verifiedUser.gmail);
         auctionDeposits[key] = { email: verifiedUser.gmail, name: verifiedUser.gmail.split('@')[0], note: $('aucDepNoteInp').value.trim() || '1 ₾ ჩარიცხულია', status: 'pending', approved: false, time: nowTime() };
-        writeLS(KEYS.deposits, auctionDeposits); await fbPut('auction_deposits', auctionDeposits);
-        renderAuction(); toast('1 ₾ გარანტიის მოთხოვნა გაიგზავნა ⏳');
+        writeLS(KEYS.deposits, auctionDeposits); const ok = await fbPut('auction_deposits', auctionDeposits);
+        renderAuction(); toast(ok ? '1 ₾ გარანტიის მოთხოვნა გაიგზავნა ⏳' : 'შეინახა ლოკალურად (Firebase Rules)', !ok);
       });
 
       const appendAucBot = function(role, text) {
@@ -1413,7 +1432,8 @@
         writeLS(KEYS.chat, chat);
         $('chatText').value = '';
         renderChat();
-        await fbPut('chat', chat);
+        const ok = await fbPut('chat', chat);
+        if (!ok) toast('ჩატი შეინახა ლოკალურად (Firebase Rules)', true);
       });
 
       $('adminClearChatBtn').addEventListener('click', async function() {
@@ -1553,7 +1573,8 @@
         });
 
         $('pendingList').innerHTML = pending.length ? pending.map(function(c) {
-          return '<div class="pending-item"><div><strong>' + esc(c.brand + ' ' + c.model) + '</strong> — ' + esc(c.price) + '<div class="hint">' + esc(c.seller) + ' • ' + esc(c.spec) + '</div></div>' +
+          const pCount = Array.isArray(c.photos) ? c.photos.length : (c.photo ? 1 : 0);
+          return '<div class="pending-item"><div><strong>' + esc(c.brand + ' ' + c.model) + '</strong> — ' + esc(c.price) + ' <span class="pill">📷 ' + pCount + '</span><div class="hint">' + esc(c.seller) + ' • ' + esc(c.spec) + '</div></div>' +
             '<div class="pending-actions"><button type="button" class="btn btn-ok" data-app-id="' + esc(c.id) + '">დამტკიცება</button><button type="button" class="btn btn-del" data-rej-id="' + esc(c.id) + '">წაშლა</button></div></div>';
         }).join('') : '<div class="hint">Pending განცხადებები არ არის ✅</div>';
         $('pendingList').querySelectorAll('[data-app-id]').forEach(function(b) {
@@ -1620,10 +1641,26 @@
 
       $('saveAddBtn').addEventListener('click', async function() {
         const brand = $('mBrand').value.trim(), model = $('mModel').value.trim(), price = $('mPrice').value.trim();
-        if (!brand || !model || !price) { toast('შეავსე ბრენდი, მოდელი და ფასი!', true); return; }
-        const seller = $('mSeller').value.trim() || (verifiedUser ? verifiedUser.gmail.split('@')[0] : 'უცნობი');
+        const year = $('mYear').value.trim(), fuel = $('mFuel').value, engine = $('mEngine').value.trim();
+        const mileage = $('mMileage').value.trim(), category = $('mCategory').value, gearbox = $('mGearbox').value;
+        const tech = $('mTech').value, catalyst = $('mCatalyst').value, spec = $('mSpec').value.trim();
+        const seller = $('mSeller').value.trim() || (verifiedUser ? verifiedUser.gmail.split('@')[0] : '');
+
+        if (!brand || !model || !price || !year || !fuel || !engine || !mileage || !category || !gearbox || !tech || !catalyst || !spec || !seller) {
+          toast('შეავსე ყველა სავალდებულო (*) ველი!', true);
+          return;
+        }
         if (isBanned(seller) || (verifiedUser && isBanned(verifiedUser.gmail))) { toast('შენ დაბლოკილი ხარ!', true); return; }
-        const files = $('mPhoto').files ? Array.from($('mPhoto').files).slice(0, 4) : [];
+
+        const files = $('mPhoto').files ? Array.from($('mPhoto').files) : [];
+        if (files.length > MAX_PHOTOS) { toast('მაქსიმუმ ' + MAX_PHOTOS + ' ფოტოს ატვირთვა შეიძლება!', true); return; }
+        for (let i = 0; i < files.length; i++) {
+          if (files[i].size > MAX_PHOTO_BYTES) {
+            toast('ფოტო "' + files[i].name + '" 5MB-ზე დიდია!', true);
+            return;
+          }
+        }
+
         const photos = [];
         for (let i = 0; i < files.length; i++) {
           const dataUrl = await compressImageFile(files[i]);
@@ -1633,24 +1670,22 @@
         if (urlPhoto) photos.unshift(urlPhoto);
 
         const car = {
-          id: 'car_' + Date.now(), brand: brand, model: model, year: $('mYear').value.trim(), category: $('mCategory').value.trim(),
-          mileage: $('mMileage').value.trim(), fuel: $('mFuel').value, engine: $('mEngine').value.trim(), cylinders: $('mCylinders').value.trim(),
-          gearbox: $('mGearbox').value, location: $('mLocation') ? $('mLocation').value.trim() : '', customs: $('mCustoms') ? $('mCustoms').value : '',
+          id: 'car_' + Date.now(), brand: brand, model: model, year: year, category: category,
+          mileage: mileage, fuel: fuel, engine: engine, cylinders: $('mCylinders').value.trim(),
+          gearbox: gearbox, location: $('mLocation') ? $('mLocation').value.trim() : '', customs: $('mCustoms') ? $('mCustoms').value : '',
           drive: $('mDrive').value, doors: $('mDoors').value.trim(), thirdRow: $('mThirdRow').value,
           airbags: $('mAirbags').value.trim(), wheel: $('mWheel').value, color: $('mColor').value.trim(), salonColor: $('mSalonColor').value.trim(),
-          salonMat: $('mSalonMat').value.trim(), exchange: $('mExchange').value, tech: $('mTech').value, catalyst: $('mCatalyst').value,
-          price: price, spec: $('mSpec').value.trim(), seller: seller, ownerEmail: verifiedUser ? verifiedUser.gmail : '',
+          salonMat: $('mSalonMat').value.trim(), exchange: $('mExchange').value, tech: tech, catalyst: catalyst,
+          price: price, spec: spec, seller: seller, ownerEmail: verifiedUser ? verifiedUser.gmail : '',
           photos: photos, photo: photos[0] || '', views: 0, createdAt: Date.now()
         };
 
-        if (adminOk) {
-          approved.unshift(car); writeLS(KEYS.approved, approved); await fbPut('approved', approved);
-          toast('მანქანა პირდაპირ გამოქვეყნდა ✅');
-        } else {
-          pending.unshift(car); writeLS(KEYS.pending, pending); await fbPut('pending', pending);
-          toast('გაიგზავნა მოდერაციაზე ⏳');
-        }
-        setModal('addModal', false); render();
+        pending.unshift(car);
+        writeLS(KEYS.pending, pending);
+        const ok = await fbPut('pending', pending);
+        setModal('addModal', false);
+        render();
+        toast(ok ? 'გაიგზავნა ადმინის დასტურზე (Pending) ⏳' : 'შეინახა ლოკალურად — შეამოწმე Firebase Rules!', !ok);
       });
 
       $('toggleMaintBtn').addEventListener('click', async function() {
