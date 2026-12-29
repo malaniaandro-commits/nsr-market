@@ -77,7 +77,7 @@
     .tag-drop { background: #e11d48; }
     .tag-ver  { background: #059669; color: #fff; }
     .car-card.is-vip  { border: 2px solid #f59e0b !important; }
-    .car-card.is-sold { opacity: 0.68; }
+    .car-card.is-sold { opacity: 0.72; }
     .car-price-old { font-size: 12px; color: #9ca3af; text-decoration: line-through; margin-right: 6px; }
 
     .gallery-wrap { position: relative; margin-bottom: 12px; }
@@ -135,7 +135,7 @@
     .auc-timer { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(225,29,72,0.18); border: 1px solid rgba(225,29,72,0.5); color: #fda4af; font-weight: 900; font-size: 14px; }
     .auc-bid-val { font-size: 26px; font-weight: 900; color: #fbbf24; margin: 6px 0; }
     .auc-deposit-card { padding: 14px; border-radius: 12px; background: #0f1622; border: 1px solid rgba(16,185,129,0.4); margin-bottom: 12px; }
-    .auc-hist-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; background: #0b0e17; border: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; margin-top: 6px; }
+    .auc-hist-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; background: #0b0e17; border: 1px solid rgba(255,255,255,0.06); font-size: 12.5px; margin-top: 6px; gap: 8px; flex-wrap: wrap; }
 
     .analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
     @media (min-width: 600px) { .analytics-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -259,7 +259,7 @@
     .spec-val { color: #f3f4f6; font-weight: 800; }
     .contact-card { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); font-size: 13px; color: #a7f3d0; }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); align-items: center; justify-content: center; padding: 14px; z-index: 1000; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); align-items: center; justify-content: center; padding: 14px; z-index: 4000; }
     .modal.open { display: flex; }
     .modal-card { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 20px; border-radius: 16px; background: #0f131f; border: 1px solid var(--border); }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -289,6 +289,11 @@
     .float-bot { position: fixed; right: 16px; bottom: 88px; width: 52px; height: 52px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); box-shadow: var(--glow); color: #fff; font-size: 22px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
     .float-guard { position: fixed; right: 16px; bottom: 148px; width: 50px; height: 50px; border-radius: 12px; border: 1px solid rgba(16,185,129,0.5); background: #065f46; color: #fff; font-size: 20px; cursor: pointer; z-index: 800; display: flex; align-items: center; justify-content: center; }
 
+    @media (max-width: 600px) {
+      .float-bot { right: 12px; bottom: 124px; width: 46px; height: 46px; font-size: 19px; }
+      .float-guard { right: 12px; bottom: 178px; width: 46px; height: 46px; font-size: 18px; }
+    }
+
     .bottom-nav { position: fixed; left: 10px; right: 10px; bottom: 10px; max-width: 960px; margin: 0 auto; background: rgba(11,14,23,0.96); border: 1px solid var(--border); border-radius: 14px; padding: 6px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; z-index: 900; backdrop-filter: blur(10px); }
     .nav-btn { position: relative; background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 10px; padding: 9px 2px; font-size: 10px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .nav-btn span.ico { font-size: 16px; line-height: 1; }
@@ -297,7 +302,7 @@
     .nav-badge { position: absolute; top: 3px; right: 10%; background: var(--accent-1); color: #fff; font-size: 9px; font-weight: 900; min-width: 15px; height: 15px; border-radius: 999px; display: none; align-items: center; justify-content: center; padding: 0 3px; }
     .nav-badge.show { display: inline-flex; }
 
-    .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #059669; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); z-index: 2000; }
+    .toast { display: none; position: fixed; top: 14px; right: 14px; max-width: 90vw; padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #fff; background: #059669; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); z-index: 5000; }
     .toast.show { display: block; }
     .hidden { display: none !important; }
   </style>
@@ -327,10 +332,10 @@
     <div class="marquee-wrap" aria-label="NSR Announcement">
       <div class="marquee-track">
         <span class="m-yellow">🎄 გილოცავთ 2027 წელს! • NSR MARKET — CPM 2</span>
-        <span class="m-cyan">100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე</span>
+        <span class="m-cyan">100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე • 50 თეთრი გაყიდვის დადასტურება</span>
         <span class="m-green">🔨 აუქციონი: 1 ₾ გარანტიით + ცალკე ბოტი</span>
         <span class="m-yellow">🎄 გილოცავთ 2027 წელს! • NSR MARKET — CPM 2</span>
-        <span class="m-cyan">100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე</span>
+        <span class="m-cyan">100% გარანტია • 10% საკომისიო მხოლოდ გაყიდულზე • 50 თეთრი გაყიდვის დადასტურება</span>
         <span class="m-green">🔨 აუქციონი: 1 ₾ გარანტიით + ცალკე ბოტი</span>
       </div>
     </div>
@@ -407,7 +412,7 @@
       <section class="glass banner">
         <span class="tag-fire">🎄 საახალწლო 2027 • #1 CPM 2 ავტო-ბაზარი</span>
         <h2>იყიდე და გაყიდე მანქანები 100% გარანტიით</h2>
-        <p>ყველა განცხადება გადის ადმინის მოდერაციას და გაძლიერებული AI დაცვის შემოწმებას. 10% საკომისიო მხოლოდ გაყიდულზე.</p>
+        <p>ყველა განცხადება გადის ადმინის მოდერაციას და გაძლიერებული AI დაცვის შემოწმებას. 10% საკომისიო მხოლოდ გაყიდულზე; გაყიდვის დადასტურება: 50 თეთრი (კოდით <code>NSR-S-XXX</code>).</p>
         <div class="banner-bot-row">
           <button type="button" id="openBotBtn" class="btn-bot-banner">🤖 დახმარების ბოტი</button>
           <button type="button" id="openGuardBotBtn" class="btn-guard-banner">🛡️ დაცვის AI ბოტი</button>
@@ -474,9 +479,13 @@
         <div class="panel-head" style="margin-bottom:8px;">
           <div>
             <h3 style="font-size:18px;font-weight:900;color:#fbbf24;">🔨 NSR აუქციონი</h3>
-            <p style="font-size:12px;color:var(--muted);margin-top:2px;">მონაწილეობისთვის საჭიროა 1 ₾ გარანტიის დადასტურება</p>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">მონაწილეობისთვის საჭიროა 1 ₾ გარანტიის დადასტურება (30 წთ ვადა კოდზე)</p>
           </div>
           <button type="button" id="openAucBotBtn" class="btn btn-gold">🤖 აუქციონის ბოტი</button>
+        </div>
+
+        <div class="rev-item" style="margin-bottom:10px;border-color:rgba(251,191,36,0.35);">
+          📜 <strong>წესი:</strong> ფეიკ-ფსონის, მოგების შემდეგ უარის ან გაქრობის შემთხვევაში 1 ₾ გარანტია არ ბრუნდება და მომხმარებელი ხვდება ბლექლისტში (<code>bans</code>). ვადაგასულ კოდზე ჩარიცხვა ზუსტდება ხელით.
         </div>
 
         <div id="aucDepositBox" class="auc-deposit-card">
@@ -499,7 +508,7 @@
       </div>
       <div id="publicChatWrap">
         <div class="panel-head">
-          <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი</h3>
+          <h3 style="font-size:16px;font-weight:900;">💬 NSR ლაივ ჩატი <span class="hint" style="font-weight:600;">(ავტო-გაწმენდა 24 სთ-ში)</span></h3>
           <div style="display:flex;gap:8px;align-items:center;">
             <button type="button" id="adminClearChatBtn" class="btn btn-del hidden" style="padding:6px 10px;font-size:11.5px;">🧹 გასუფთავება</button>
             <span style="font-size:12px;font-weight:700;color:#10b981;">● Online</span>
@@ -533,6 +542,33 @@
             <button type="button" id="clearAllBtn" class="btn btn-del">ყველას წაშლა</button>
           </div>
         </div>
+      </div>
+
+      <div class="glass panel" style="border-color:rgba(0,240,255,0.45);">
+        <div class="panel-head" style="margin-bottom:8px;">
+          <h4 style="font-size:14px;font-weight:900;color:var(--sky);">💳 გადახდების მართვა (1 ₾ აუქციონი & 0.50 ₾ გაყიდვა)</h4>
+          <span class="hint">TTL: 30 წთ • Receipt ლოგი</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input id="paySearchInp" type="text" placeholder="🔍 ძებნა კოდით (NSR-A-412 / NSR-S-108 / ნიკი)" />
+          <select id="payStatusFilter">
+            <option value="all">ყველა სტატუსი</option>
+            <option value="pending">pending</option>
+            <option value="approved">approved</option>
+            <option value="rejected">rejected</option>
+            <option value="expired">expired</option>
+          </select>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="payRejectReasonPreset">
+            <option value="ქვითარი არ ჩანს">უარყოფის მიზეზი: ქვითარი არ ჩანს</option>
+            <option value="თანხა არ დაჯდა">უარყოფის მიზეზი: თანხა არ დაჯდა</option>
+            <option value="კოდი არ ემთხვევა">უარყოფის მიზეზი: კოდი არ ემთხვევა</option>
+            <option value="ვადაგასული მოთხოვნა">უარყოფის მიზეზი: ვადაგასული მოთხოვნა</option>
+          </select>
+          <input id="payRejectReasonCustom" type="text" placeholder="დამატებითი მიზეზი (სურვილისამებრ)" />
+        </div>
+        <div id="admPaymentsList"></div>
       </div>
 
       <div class="glass panel" style="border-color:rgba(251,191,36,0.45);">
@@ -599,11 +635,15 @@
       </div>
 
       <div class="glass panel">
-        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#f87171;">🚫 მომხმარებლების ბლექლისტი</h4>
+        <h4 style="font-size:14px;font-weight:800;margin-bottom:10px;color:#f87171;">🚫 მომხმარებლების გაფრთხილება & ბლექლისტი</h4>
         <div class="grid-2">
           <div class="field"><input id="admBanTarget" type="text" placeholder="Email ან სახელი" /></div>
-          <div class="field"><button type="button" id="addBanBtn" class="btn btn-del" style="width:100%;">დაბლოკვა</button></div>
+          <div class="field" style="display:flex;gap:6px;">
+            <button type="button" id="addWarnBtn" class="btn btn-gold" style="flex:1;">⚠️ Warn</button>
+            <button type="button" id="addBanBtn" class="btn btn-del" style="flex:1;">დაბლოკვა</button>
+          </div>
         </div>
+        <div id="warnListBox" style="margin-bottom:8px;"></div>
         <div id="banListBox"></div>
       </div>
 
@@ -879,12 +919,14 @@
       const DB_URL = 'https://nsr-market-1a66b-default-rtdb.europe-west1.firebasedatabase.app';
       const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
       const MAX_PHOTOS = 4;
+      const PAY_TTL_MS = 30 * 60 * 1000;
+      const CHAT_TTL_MS = 24 * 60 * 60 * 1000;
 
       const KEYS = {
         approved: 'nsr_market_approved_v3', pending: 'nsr_market_pending_v3', chat: 'nsr_market_chat_v3',
         user: 'nsr_market_user_v1', favs: 'nsr_market_favs_v1', dms: 'nsr_market_dms_v1',
         config: 'nsr_market_config_v1', auction: 'nsr_market_auction_v1', deposits: 'nsr_market_deposits_v1',
-        feedback: 'nsr_market_feedback_v1', guardLogs: 'nsr_market_guard_logs_v1'
+        feedback: 'nsr_market_feedback_v1', guardLogs: 'nsr_market_guard_logs_v1', payments: 'nsr_market_payments_v1'
       };
 
       const $ = function(id) { return document.getElementById(id); };
@@ -917,7 +959,7 @@
           f.textContent = i % 3 === 0 ? '✦' : '❄';
           f.style.left = Math.random() * 100 + '%';
           f.style.fontSize = (10 + Math.random() * 10) + 'px';
-          f.style.animationDuration = (6 + Math.random() * 8) + 's';
+          f.style.animationDuration = (6 + Math.random() * 😎 + 's';
           f.style.animationDelay = (-Math.random() * 10) + 's';
           layer.appendChild(f);
         }
@@ -953,7 +995,7 @@
             return fallback;
           }
           const data = await res.json();
-          if (node === 'private_dms' || node === 'site_config' || node === 'active_auction' || node === 'auction_deposits') {
+          if (node === 'private_dms' || node === 'site_config' || node === 'active_auction' || node === 'auction_deposits' || node === 'payment_requests') {
             return data && typeof data === 'object' ? data : {};
           }
           return data == null ? [] : normalizeList(data);
@@ -986,6 +1028,7 @@
       let siteConfig = readLS(KEYS.config, {});
       let activeAuction = readLS(KEYS.auction, {});
       let auctionDeposits = readLS(KEYS.deposits, {});
+      let paymentRequests = readLS(KEYS.payments, {});
       let siteFeedback = readLS(KEYS.feedback, []);
       let guardLogs = readLS(KEYS.guardLogs, []);
       let verifiedUser = readLS(KEYS.user, null);
@@ -1011,6 +1054,12 @@
       };
       const setModal = function(id, open) { const el = $(id); if (el) el.classList.toggle('open', open); };
 
+      const openPinModal = function() {
+        $('pinInp').value = '';
+        setModal('pinModal', true);
+        setTimeout(function() { if ($('pinInp')) $('pinInp').focus(); }, 60);
+      };
+
       const showTab = function(tab) {
         currentTab = tab;
         if (tab === 'chat') { unreadCount = 0; $('chatNotifDot').classList.remove('show'); }
@@ -1029,6 +1078,118 @@
       };
       applyTheme(localStorage.getItem('nsr_theme_v3') || 'rgb');
       document.querySelectorAll('[data-set-theme]').forEach(function(b) { b.addEventListener('click', function() { applyTheme(b.getAttribute('data-set-theme')); }); });
+
+      // --- Payment Codes, TTL, Rate Limit & 24h Chat Pruning ---
+      const makePayCode = function(type) {
+        const prefix = type === 'auction_deposit' ? 'NSR-A-' : 'NSR-S-';
+        let code = '';
+        for (let i = 0; i < 10; i++) {
+          code = prefix + Math.floor(100 + Math.random() * 900);
+          if (!paymentRequests[code]) break;
+        }
+        return code;
+      };
+
+      const hasActivePendingRequest = function(userKey, type) {
+        const now = Date.now();
+        return Object.values(paymentRequests || {}).some(function(r) {
+          return r && r.userKey === userKey && r.type === type && r.status === 'pending' && now <= Number(r.expiresAt || 0);
+        });
+      };
+
+      const createPaymentRequest = async function(type, user, userKey, targetId, amount, note) {
+        const id = makePayCode(type);
+        const now = Date.now();
+        const req = {
+          id: id,
+          type: type,
+          user: user,
+          userKey: userKey,
+          targetId: targetId,
+          amount: amount,
+          note: note || '',
+          status: 'pending',
+          reason: '',
+          createdAt: now,
+          expiresAt: now + PAY_TTL_MS,
+          resolvedAt: 0,
+          resolvedBy: ''
+        };
+        paymentRequests[id] = req;
+        writeLS(KEYS.payments, paymentRequests);
+        await fbPut('payment_requests/' + id, req);
+        return req;
+      };
+
+      const expireOldPayments = async function(syncRemote) {
+        const now = Date.now();
+        let changed = false;
+        Object.keys(paymentRequests || {}).forEach(function(id) {
+          const r = paymentRequests[id];
+          if (r && r.status === 'pending' && now > Number(r.expiresAt || 0)) {
+            r.status = 'expired';
+            r.reason = 'ვადა ამოიწურა (30 წთ)';
+            r.resolvedAt = now;
+            changed = true;
+          }
+        });
+        if (changed) {
+          writeLS(KEYS.payments, paymentRequests);
+          if (syncRemote && adminOk) await fbPut('payment_requests', paymentRequests);
+        }
+      };
+
+      const resolvePayment = async function(id, approvedFlag, reasonText) {
+        const r = paymentRequests[id];
+        if (!r || !adminOk) return;
+        const now = Date.now();
+        r.status = approvedFlag ? 'approved' : 'rejected';
+        r.reason = approvedFlag ? 'დადასტურებულია' : (reasonText || 'თანხა არ დაჯდა');
+        r.resolvedAt = now;
+        r.resolvedBy = 'admin';
+        writeLS(KEYS.payments, paymentRequests);
+        await fbPut('payment_requests/' + id, r);
+
+        if (approvedFlag && r.type === 'auction_deposit' && r.userKey) {
+          if (!auctionDeposits[r.userKey]) {
+            auctionDeposits[r.userKey] = { email: r.user, name: r.user, note: id, time: nowTime() };
+          }
+          auctionDeposits[r.userKey].approved = true;
+          auctionDeposits[r.userKey].status = 'approved';
+          auctionDeposits[r.userKey].code = id;
+          writeLS(KEYS.deposits, auctionDeposits);
+          await fbPut('auction_deposits', auctionDeposits);
+        }
+
+        if (approvedFlag && r.type === 'sale_fee' && r.targetId) {
+          const car = approved.find(function(c) { return c.id === r.targetId; });
+          if (car) {
+            car.sold = true;
+            car.saleVerified = true;
+            car.saleCode = id;
+            writeLS(KEYS.approved, approved);
+            await fbPut('approved', approved);
+          }
+        }
+
+        render();
+        toast(approvedFlag ? (id + ' დადასტურდა ✅') : (id + ' უარყოფილია ❌'));
+      };
+
+      const pruneOldChat = async function(syncRemote) {
+        const cutoff = Date.now() - CHAT_TTL_MS;
+        const beforeLen = chat.length;
+        chat = chat.filter(function(m) {
+          if (!m) return false;
+          const ts = Number(m.ts || 0);
+          return !ts || ts >= cutoff;
+        });
+        if (chat.length !== beforeLen) {
+          chat = chat.slice(-120);
+          writeLS(KEYS.chat, chat);
+          if (syncRemote && adminOk) await fbPut('chat', chat);
+        }
+      };
 
       const logGuardAlert = async function(source, sample, risks) {
         const item = { time: nowTime(), source: source, user: verifiedUser ? verifiedUser.gmail : 'Guest', risks: risks.join(', '), text: String(sample || '').slice(0, 120) };
@@ -1114,7 +1275,7 @@
         await fbPut('site_feedback', siteFeedback); renderSiteFeedback(); toast('მადლობა შეფასებისთვის! ❤️');
       });
       const renderSiteFeedback = function() {
-        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 8).map(function(f) {
+        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 😎.map(function(f) {
           return '<div class="rev-item"><strong>⭐ ' + Number(f.stars) + '/5</strong> • <span style="color:var(--sky);">' + esc(f.by) + '</span> <span style="color:#6b7280;font-size:11px;">' + esc(f.time) + '</span><div style="margin-top:3px;">' + esc(f.text) + '</div></div>';
         }).join('') : '<div class="hint">იყავი პირველი, ვინც საიტს შეაფასებს!</div>';
       };
@@ -1139,7 +1300,8 @@
           stText.innerHTML = '<span style="color:#34d399;font-weight:800;">✅ 1 ₾ გარანტია დადასტურებულია! შეგიძლია ფსონის დადება.</span>';
           formEl.style.display = 'none';
         } else if (dep && dep.status === 'pending') {
-          stText.innerHTML = '<span style="color:#fbbf24;font-weight:800;">⏳ შენი 1 ₾ გარანტიის მოთხოვნა გაგზავნილია. ელოდება ადმინის დადასტურებას.</span>';
+          const codeHint = dep.code ? ' (კოდი: <strong>' + esc(dep.code) + '</strong>)' : '';
+          stText.innerHTML = '<span style="color:#fbbf24;font-weight:800;">⏳ შენი 1 ₾ გარანტიის მოთხოვნა გაგზავნილია' + codeHint + '. ელოდება ადმინის დადასტურებას.</span>';
           formEl.style.display = 'none';
         } else {
           stText.textContent = '1 ₾ გარანტიის გადასახდელად მიწერე ადმინს პირადში (DM / Discord). ჩარიცხვის შემდეგ გაგზავნე მოთხოვნა ქვემოთ:';
@@ -1183,9 +1345,15 @@
       $('reqAucDepBtn').addEventListener('click', async function() {
         if (!verifiedUser || !verifiedUser.verified) { openAuth(); return; }
         const key = sanitizeKey(verifiedUser.gmail);
-        auctionDeposits[key] = { email: verifiedUser.gmail, name: verifiedUser.gmail.split('@')[0], note: $('aucDepNoteInp').value.trim() || '1 ₾ ჩარიცხულია', status: 'pending', approved: false, time: nowTime() };
+        if (hasActivePendingRequest(key, 'auction_deposit')) {
+          toast('უკვე გაქვს აქტიური 1 ₾ pending მოთხოვნა (30 წთ ვადა)!', true);
+          return;
+        }
+        const note = $('aucDepNoteInp').value.trim() || '1 ₾ ჩარიცხულია';
+        const req = await createPaymentRequest('auction_deposit', verifiedUser.gmail, key, activeAuction.carId || 'auction', 1.0, note);
+        auctionDeposits[key] = { email: verifiedUser.gmail, name: verifiedUser.gmail.split('@')[0], note: note, code: req.id, status: 'pending', approved: false, time: nowTime() };
         writeLS(KEYS.deposits, auctionDeposits); const ok = await fbPut('auction_deposits', auctionDeposits);
-        renderAuction(); toast(ok ? '1 ₾ გარანტიის მოთხოვნა გაიგზავნა ⏳' : 'შეინახა ლოკალურად (Firebase Rules)', !ok);
+        renderAuction(); toast(ok ? ('მოთხოვნა გაიგზავნა • კოდი: ' + req.id) : 'შეინახა ლოკალურად (Firebase Rules)', !ok);
       });
 
       const appendAucBot = function(role, text) {
@@ -1199,11 +1367,11 @@
           const dep = getUserDepositStatus();
           if (!verifiedUser || !verifiedUser.verified) return '⚠️ ჯერ არ ხარ დარეგისტრირებული.';
           if (dep && dep.approved) return '✅ 1 ₾ გარანტია დადასტურებულია! შეგიძლია ფსონის დადება.';
-          if (dep && dep.status === 'pending') return '⏳ მოწმდება ადმინის მიერ.';
+          if (dep && dep.status === 'pending') return '⏳ მოწმდება ადმინის მიერ' + (dep.code ? ' (კოდი: ' + dep.code + ')' : '') + '.';
           return '❌ ჯერ არ გაქვს 1 ₾ გარანტია.';
         }
-        if (/(1\s*ლარ|გარანტ|დეპოზ)/i.test(t)) return '💳 1 ₾ გარანტიისთვის მიწერე ადმინს DM/Discord-ში და შემდეგ დააჭირე „1 ₾ გარანტიის მოთხოვნა“.';
-        return '📜 აუქციონის წესები: მონაწილეობა 1 ₾ გარანტიით, ბიჯები ავტომატურად იზრდება, ფეიკ ფსონზე მოქმედებს ბლოკი!';
+        if (/(1\s*ლარ|გარანტ|დეპოზ)/i.test(t)) return '💳 1 ₾ გარანტიისთვის მიწერე ადმინს DM/Discord-ში და შემდეგ დააჭირე „1 ₾ გარანტიის მოთხოვნა“ (კოდს აქვს 30 წთ ვადა).';
+        return '📜 აუქციონის წესები: მონაწილეობა 1 ₾ გარანტიით, ფეიკ-ფსონზე/უარზე 1 ₾ არ ბრუნდება და მომხმარებელი ხვდება ბლექლისტში!';
       };
       $('openAucBotBtn').addEventListener('click', function() { setModal('aucBotModal', true); if (!$('aucBotMessages').innerHTML) appendAucBot('bot', 'გამარჯობა! 🔨 მე ვარ აუქციონის ბოტი.'); });
       $('closeAucBotBtn').addEventListener('click', function() { setModal('aucBotModal', false); });
@@ -1220,7 +1388,7 @@
       });
 
       const renderSiteBanners = function() {
-        const isMaint = Boolean(siteConfig.maintenance);
+        const isMaint = Boolean(siteConfig && siteConfig.maintenance);
         $('maintScreen').classList.toggle('show', isMaint && !adminOk);
         $('toggleMaintBtn').textContent = isMaint ? '🔧 Maintenance: ON' : '🔧 Maintenance: OFF';
         if (siteConfig.maintMsg && $('maintMsg')) $('maintMsg').textContent = siteConfig.maintMsg;
@@ -1310,7 +1478,8 @@
           const badges = [];
           if (c.vip) badges.push('<span class="status-tag tag-vip">👑 VIP</span>');
           if (c.pinned) badges.push('<span class="status-tag tag-pin">📌 PIN</span>');
-          if (c.sold) badges.push('<span class="status-tag tag-sold">❌ გაყიდულია</span>');
+          if (c.saleVerified) badges.push('<span class="status-tag tag-ver">✅ გაყიდულია (50 თეთრი)</span>');
+          else if (c.sold) badges.push('<span class="status-tag tag-sold">❌ გაყიდულია</span>');
           if (c.oldPrice) badges.push('<span class="status-tag tag-drop">🔥 ფასდაკლება</span>');
           if (isVer) badges.push('<span class="status-tag tag-ver">✅ VERIFIED</span>');
 
@@ -1332,6 +1501,7 @@
                 '<button type="button" class="btn btn-ok" data-dm-car="' + esc(c.id) + '">მიწერა</button>' +
                 '<button type="button" class="btn btn-sec" data-share-id="' + esc(c.id) + '">🔗</button>' +
               '</div>' +
+              (!c.sold ? '<button type="button" class="btn btn-gold btn-full" data-sale-req="' + esc(c.id) + '">💸 გაყიდვის დადასტურება (50 თეთრი)</button>' : '') +
             '</div></article>';
         }).join('');
 
@@ -1354,6 +1524,22 @@
             const url = location.origin + location.pathname + '?car=' + encodeURIComponent(b.getAttribute('data-share-id'));
             if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function() {});
             toast('ლინკი დაკოპირდა 🔗');
+          });
+        });
+        box.querySelectorAll('[data-sale-req]').forEach(function(b) {
+          b.addEventListener('click', async function() {
+            if (!verifiedUser || !verifiedUser.verified) { openAuth(); toast('50 თეთრის მოთხოვნისთვის გაიარე ავტორიზაცია', true); return; }
+            const carId = b.getAttribute('data-sale-req');
+            const car = approved.find(function(c) { return c.id === carId; });
+            if (!car) return;
+            const userKey = sanitizeKey(verifiedUser.gmail);
+            if (hasActivePendingRequest(userKey, 'sale_fee')) {
+              toast('უკვე გაქვს აქტიური 50-თეთრიანი pending მოთხოვნა (30 წთ ვადა)!', true);
+              return;
+            }
+            const req = await createPaymentRequest('sale_fee', verifiedUser.gmail, userKey, carId, 0.5, (car.brand || '') + ' ' + (car.model || ''));
+            toast('მოთხოვნა შეიქმნა • კოდი: ' + req.id + ' (50 თეთრი)');
+            if (adminOk) renderAdmin();
           });
         });
       };
@@ -1385,6 +1571,7 @@
             '<div><div class="detail-top-label">ფასი</div><div class="detail-top-val" style="color:var(--sky);">' + esc(car.price) + '</div></div>' +
             '<div><div class="detail-top-label">ნახვები</div><div class="detail-top-val">👁️ ' + Number(car.views || 0) + '</div></div>' +
           '</div>' +
+          (car.saleVerified ? '<div class="contact-card" style="margin-bottom:12px;">✅ <strong>დადასტურებული გაყიდვა (50 თეთრი)</strong> • კოდი: <code>' + esc(car.saleCode || '') + '</code></div>' : '') +
           '<div class="detail-desc-box"><h4>აღწერა</h4><p>' + esc(car.spec || 'აღწერა არ არის.') + '</p></div>' +
           '<div class="spec-table-box"><h4>ტექნიკური მახასიათებლები</h4>' +
             rows.map(function(r) { return '<div class="spec-row"><span class="spec-key">' + esc(r[0]) + '</span><span class="spec-val">' + esc(r[1] || '—') + '</span></div>'; }).join('') +
@@ -1524,6 +1711,43 @@
 
         $('admAucCar').innerHTML = approved.map(function(c) { return '<option value="' + esc(c.id) + '">' + esc(c.brand + ' ' + c.model + ' (' + c.price + ')') + '</option>'; }).join('');
 
+        // Payment requests panel (search + status filter + receipt log)
+        const payQ = ($('paySearchInp').value || '').toLowerCase().trim();
+        const paySt = $('payStatusFilter').value;
+        const payList = Object.values(paymentRequests || {})
+          .filter(function(r) {
+            if (!r) return false;
+            if (paySt !== 'all' && r.status !== paySt) return false;
+            if (!payQ) return true;
+            return ((r.id || '') + ' ' + (r.user || '') + ' ' + (r.note || '') + ' ' + (r.targetId || '')).toLowerCase().includes(payQ);
+          })
+          .sort(function(a, b) { return Number(b.createdAt || 0) - Number(a.createdAt || 0); });
+
+        $('admPaymentsList').innerHTML = payList.length ? payList.map(function(r) {
+          const kindLbl = r.type === 'auction_deposit' ? '1 ₾ აუქციონი' : '0.50 ₾ გაყიდვა';
+          const stColor = r.status === 'approved' ? '#34d399' : (r.status === 'pending' ? '#fbbf24' : '#f87171');
+          return '<div class="pending-item">' +
+            '<div>' +
+              '<strong><code>' + esc(r.id) + '</code></strong> • <span class="pill">' + esc(kindLbl) + '</span> • <span style="color:' + stColor + ';font-weight:900;">' + esc(r.status) + '</span>' +
+              '<div class="hint">' + esc(r.user) + (r.note ? ' • ' + esc(r.note) : '') + (r.reason ? ' • ' + esc(r.reason) : '') + '</div>' +
+            '</div>' +
+            '<div class="pending-actions">' +
+              (r.status === 'pending' ? '<button type="button" class="btn btn-ok" data-pay-ok="' + esc(r.id) + '">დადასტურება</button>' : '') +
+              (r.status === 'pending' ? '<button type="button" class="btn btn-del" data-pay-no="' + esc(r.id) + '">უარყოფა</button>' : '') +
+            '</div></div>';
+        }).join('') : '<div class="hint">გადახდის ჩანაწერები არ მოიძებნა.</div>';
+
+        $('admPaymentsList').querySelectorAll('[data-pay-ok]').forEach(function(b) {
+          b.addEventListener('click', function() { resolvePayment(b.getAttribute('data-pay-ok'), true, ''); });
+        });
+        $('admPaymentsList').querySelectorAll('[data-pay-no]').forEach(function(b) {
+          b.addEventListener('click', function() {
+            const custom = ($('payRejectReasonCustom').value || '').trim();
+            const preset = $('payRejectReasonPreset').value;
+            resolvePayment(b.getAttribute('data-pay-no'), false, custom || preset);
+          });
+        });
+
         $('admGuardLogsList').innerHTML = guardLogs.length ? guardLogs.slice(0, 12).map(function(g) {
           return '<div class="rev-item" style="border-color:rgba(225,29,72,0.4);"><strong>' + esc(g.time) + ' • ' + esc(g.source) + '</strong> (' + esc(g.user) + ')<div style="color:#fda4af;">' + esc(g.risks) + '</div><div class="hint">' + esc(g.text) + '</div></div>';
         }).join('') : '<div class="hint">უსაფრთხოების ლოგები ცარიელია ✅</div>';
@@ -1536,6 +1760,18 @@
           b.addEventListener('click', async function() {
             siteConfig.verifiedSellers = vs.filter(function(x) { return x !== b.getAttribute('data-rm-vs'); });
             writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); renderAdmin(); renderMarket();
+          });
+        });
+
+        const warns = siteConfig.warnings && typeof siteConfig.warnings === 'object' ? siteConfig.warnings : {};
+        const warnEntries = Object.entries(warns);
+        $('warnListBox').innerHTML = warnEntries.length ? warnEntries.map(function(kv) {
+          return '<div class="auc-hist-item"><span>⚠️ ' + esc(kv[0]) + ' (' + Number(kv[1]) + ' warn)</span><button type="button" class="btn btn-sec" style="padding:4px 8px;font-size:11px;" data-rm-warn="' + esc(kv[0]) + '">გასუფთავება</button></div>';
+        }).join('') : '';
+        $('warnListBox').querySelectorAll('[data-rm-warn]').forEach(function(b) {
+          b.addEventListener('click', async function() {
+            delete siteConfig.warnings[b.getAttribute('data-rm-warn')];
+            writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); renderAdmin();
           });
         });
 
@@ -1553,7 +1789,7 @@
         const depEntries = Object.entries(auctionDeposits || {});
         $('admAucDepositsList').innerHTML = depEntries.length ? depEntries.map(function(kv) {
           const k = kv[0], d = kv[1];
-          return '<div class="pending-item"><div><strong>' + esc(d.name || d.email) + '</strong> (' + esc(d.status) + ')<div class="hint">' + esc(d.note) + '</div></div>' +
+          return '<div class="pending-item"><div><strong>' + esc(d.name || d.email) + '</strong> (' + esc(d.status) + ')' + (d.code ? ' • <code>' + esc(d.code) + '</code>' : '') + '<div class="hint">' + esc(d.note) + '</div></div>' +
             '<div class="pending-actions">' +
               (!d.approved ? '<button type="button" class="btn btn-ok" data-dep-ok="' + esc(k) + '">დადასტურება</button>' : '') +
               '<button type="button" class="btn btn-del" data-dep-del="' + esc(k) + '">წაშლა</button></div></div>';
@@ -1597,7 +1833,7 @@
         });
 
         $('adminActiveList').innerHTML = approved.length ? approved.map(function(c) {
-          return '<div class="pending-item"><div><strong>' + esc(c.brand + ' ' + c.model) + '</strong> — ' + esc(c.price) + '</div>' +
+          return '<div class="pending-item"><div><strong>' + esc(c.brand + ' ' + c.model) + '</strong> — ' + esc(c.price) + (c.saleVerified ? ' <span class="pill pill-live">50 თეთრი ✅</span>' : '') + '</div>' +
             '<div class="pending-actions">' +
               '<button type="button" class="btn btn-gold" data-vip-id="' + esc(c.id) + '">' + (c.vip ? 'VIP OFF' : 'VIP ON') + '</button>' +
               '<button type="button" class="btn btn-sky" data-pin-id="' + esc(c.id) + '">' + (c.pinned ? 'UNPIN' : 'PIN') + '</button>' +
@@ -1622,6 +1858,9 @@
           });
         });
       };
+
+      $('paySearchInp').addEventListener('input', renderAdmin);
+      $('payStatusFilter').addEventListener('change', renderAdmin);
 
       document.querySelectorAll('.m-toggle-tech').forEach(function(btn) {
         btn.addEventListener('click', function() {
@@ -1716,6 +1955,13 @@
         if (!siteConfig.verifiedSellers.includes(em)) siteConfig.verifiedSellers.push(em);
         writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); $('admVerSellerInp').value = ''; render(); toast('სანდო გამყიდველი დაემატა ✅');
       });
+      $('addWarnBtn').addEventListener('click', async function() {
+        const target = $('admBanTarget').value.trim().toLowerCase();
+        if (!target) return;
+        if (!siteConfig.warnings || typeof siteConfig.warnings !== 'object') siteConfig.warnings = {};
+        siteConfig.warnings[target] = Number(siteConfig.warnings[target] || 0) + 1;
+        writeLS(KEYS.config, siteConfig); await fbPut('site_config', siteConfig); $('admBanTarget').value = ''; renderAdmin(); toast('გაფრთხილება ჩაიწერა ⚠️');
+      });
       $('addBanBtn').addEventListener('click', async function() {
         const target = $('admBanTarget').value.trim();
         if (!target) return;
@@ -1765,16 +2011,24 @@
       $('closeDetailBtn').addEventListener('click', function() { setModal('detailModal', false); });
       $('closeDetailX').addEventListener('click', function() { setModal('detailModal', false); });
 
-      $('navAdmin').addEventListener('click', function() { if (adminOk) showTab('admin'); else setModal('pinModal', true); });
-      $('maintAdminBypass').addEventListener('click', function() { setModal('pinModal', true); });
+      $('navAdmin').addEventListener('click', function() { if (adminOk) showTab('admin'); else openPinModal(); });
+      $('maintAdminBypass').addEventListener('click', openPinModal);
       $('closePinBtn').addEventListener('click', function() { setModal('pinModal', false); });
       $('closePinX').addEventListener('click', function() { setModal('pinModal', false); });
       $('okPinBtn').addEventListener('click', function() {
-        if ($('pinInp').value === ADMIN_PIN) {
+        const entered = String($('pinInp').value || '').trim();
+        if (entered === ADMIN_PIN) {
           adminOk = true; localStorage.setItem('nsr_admin_ok_v1', '1');
           setModal('pinModal', false); $('pinInp').value = '';
+          $('maintScreen').classList.remove('show');
           render(); showTab('admin'); toast('ადმინ-პანელი გაიხსნა 👑');
         } else toast('არასწორი PIN კოდი!', true);
+      });
+      $('pinInp').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          $('okPinBtn').click();
+        }
       });
       $('logoutBtn').addEventListener('click', function() {
         adminOk = false; localStorage.removeItem('nsr_admin_ok_v1'); render(); showTab('market'); toast('გამოხვედი ადმინ-პანელიდან');
@@ -1826,10 +2080,11 @@
         if (isSyncing) return;
         isSyncing = true;
         try {
-          const [fbApp, fbPen, fbChat, fbDms, fbCfg, fbAuc, fbDep, fbFb, fbLogs] = await Promise.all([
+          const [fbApp, fbPen, fbChat, fbDms, fbCfg, fbAuc, fbDep, fbFb, fbLogs, fbPay] = await Promise.all([
             fbGet('approved', approved), fbGet('pending', pending), fbGet('chat', chat),
             fbGet('private_dms', dms), fbGet('site_config', siteConfig), fbGet('active_auction', activeAuction),
-            fbGet('auction_deposits', auctionDeposits), fbGet('site_feedback', siteFeedback), fbGet('guard_logs', guardLogs)
+            fbGet('auction_deposits', auctionDeposits), fbGet('site_feedback', siteFeedback), fbGet('guard_logs', guardLogs),
+            fbGet('payment_requests', paymentRequests)
           ]);
           approved = fbApp; pending = fbPen;
           if (fbChat.length > lastChatCount && currentTab !== 'chat') {
@@ -1840,10 +2095,15 @@
           }
           lastChatCount = fbChat.length;
           chat = fbChat; dms = fbDms; siteConfig = fbCfg; activeAuction = fbAuc;
-          auctionDeposits = fbDep; siteFeedback = fbFb; guardLogs = fbLogs;
+          auctionDeposits = fbDep; siteFeedback = fbFb; guardLogs = fbLogs; paymentRequests = fbPay;
+
+          await expireOldPayments(true);
+          await pruneOldChat(true);
+
           writeLS(KEYS.approved, approved); writeLS(KEYS.pending, pending); writeLS(KEYS.chat, chat);
           writeLS(KEYS.dms, dms); writeLS(KEYS.config, siteConfig); writeLS(KEYS.auction, activeAuction);
           writeLS(KEYS.deposits, auctionDeposits); writeLS(KEYS.feedback, siteFeedback); writeLS(KEYS.guardLogs, guardLogs);
+          writeLS(KEYS.payments, paymentRequests);
           render();
         } finally {
           isSyncing = false;
