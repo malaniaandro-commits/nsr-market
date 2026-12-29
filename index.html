@@ -1275,7 +1275,7 @@
         await fbPut('site_feedback', siteFeedback); renderSiteFeedback(); toast('მადლობა შეფასებისთვის! ❤️');
       });
       const renderSiteFeedback = function() {
-        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 😎.map(function(f) {
+        $('siteFbList').innerHTML = siteFeedback.length ? siteFeedback.slice(0, 8).map(function(f) {
           return '<div class="rev-item"><strong>⭐ ' + Number(f.stars) + '/5</strong> • <span style="color:var(--sky);">' + esc(f.by) + '</span> <span style="color:#6b7280;font-size:11px;">' + esc(f.time) + '</span><div style="margin-top:3px;">' + esc(f.text) + '</div></div>';
         }).join('') : '<div class="hint">იყავი პირველი, ვინც საიტს შეაფასებს!</div>';
       };
